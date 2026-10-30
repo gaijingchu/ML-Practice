@@ -48,22 +48,43 @@ The score is the Ofcom/FSA NPM 2004-05 score per 100 g of the recipe as eaten: *
 | 40 | hamster | Zero-shot LLM | One-Pan Soy-Glazed Tofu & Veggie Bowls | 401 | 0.4 | 2.0 | 244 | 1.1 | 4.1 | 28 | 3 | 3 | **0** | no |
 | 41 | hamster | Zero-shot LLM | Broccoli TVP Fried Rice | 376 | 0.3 | 1.9 | 239 | 2.4 | 4.7 | 46 | 3 | 5 | **-2** | no |
 | 42 | hamster | Zero-shot LLM | One-Pot Gnocchi + TVP Bolognese | 496 | 0.2 | 2.8 | 249 | 2.1 | 4.9 | 37 | 3 | 5 | **-2** | no |
+| 45 | koala | Meal Prep Advisor | Sesame-Ginger Chicken & Broccoli Rice Bowls | 394 | 0.3 | 0.6 | 26 | 1.4 | 8.9 | 31 | 1 | 6 | **-5** | no |
+| 46 | koala | Meal Prep Advisor | Chicken Cacciatore with Peppers & Polenta | 288 | 0.5 | 1.9 | 90 | 1.0 | 8.5 | 48 | 0 | 7 | **-7** | no |
+| 47 | koala | Meal Prep Advisor | Chicken Chickpea Tomato Stew | 331 | 0.3 | 2.1 | 74 | 2.0 | 4.8 | 57 | 0 | 5 | **-5** | no |
+| 48 | koala | Meal Prep Advisor | Mediterranean Salmon, Farro & Spinach Bowls | 697 | 1.6 | 2.1 | 22 | 2.7 | 7.7 | 41 | 3 | 7 | **-4** | no |
+| 49 | koala | Meal Prep Advisor | Chicken & Quinoa Vegetable Soup | 207 | 0.3 | 1.1 | 47 | 1.1 | 4.9 | 32 | 0 | 4 | **-4** | no |
+| 50 | lion | Meal Prep Advisor | Baked Lemon-Herb Chicken Thighs with Lentils & Roasted Sweet Potato | 325 | 0.2 | 2.5 | 54 | 2.4 | 5.9 | 82 | 0 | 10 | **-10** | no |
+| 51 | lion | Meal Prep Advisor | Baked Salmon, Quinoa & Steamed Green Beans | 518 | 1.4 | 0.9 | 27 | 1.6 | 10.1 | 38 | 2 | 6 | **-4** | no |
+| 52 | lion | Meal Prep Advisor | Bengali Fish & Potato Curry (Macher Jhol style) with Lentils & Rice | 411 | 0.3 | 0.9 | 52 | 2.2 | 9.2 | 43 | 1 | 8 | **-7** | no |
+| 53 | lion | Meal Prep Advisor | Matar Paneer Chicken Curry with Lentils and Rice | 442 | 1.3 | 2.5 | 54 | 4.1 | 9.0 | 78 | 2 | 11 | **-9** | no |
+| 54 | lion | Meal Prep Advisor | South Indian Lentil Dal with Chicken & Spiced Spinach | 418 | 0.8 | 1.1 | 45 | 2.3 | 9.0 | 69 | 1 | 9 | **-8** | no |
+| 55 | kangaroo | Meal Prep Advisor | Northern Chinese Pork & Cabbage Dumpling Box (Freeze 1) | 819 | 3.5 | 1.1 | 483 | 1.2 | 8.6 | 35 | 10 | 6 | **4** | yes |
+| 56 | kangaroo | Meal Prep Advisor | Fujian Red-Braised Pork Rice Bowl (Hong Shao Rou Fan) | 461 | 0.9 | 1.3 | 85 | 0.9 | 6.4 | 19 | 1 | 4 | **-3** | no |
+| 57 | kangaroo | Meal Prep Advisor | Veggie-Heavy Low-Sodium Ginger-Soy Chicken Stir-Fry | 329 | 0.2 | 1.9 | 116 | 1.9 | 5.4 | 54 | 1 | 6 | **-5** | no |
+| 58 | kangaroo | Meal Prep Advisor | Garlic-Ginger Chicken & Broccoli Stir-Fry with Rice | 458 | 0.4 | 0.5 | 189 | 0.9 | 6.7 | 27 | 3 | 5 | **-2** | no |
+| 59 | kangaroo | Meal Prep Advisor | Taiwanese Three-Cup Chicken (San Bei Ji) — 1-Portion Batch | 496 | 0.7 | 1.0 | 187 | 0.5 | 8.6 | 20 | 3 | 5 | **-2** | no |
+| 60 | hamster | Meal Prep Advisor | Lentil & Sweet Potato Mexican Burrito Bowls | 478 | 0.2 | 1.8 | 15 | 3.4 | 4.8 | 79 | 1 | 8 | **-7** | no |
+| 61 | hamster | Meal Prep Advisor | Spicy Kimchi & TVP Fried Rice | 427 | 0.5 | 1.9 | 145 | 2.6 | 5.8 | 45 | 2 | 6 | **-4** | no |
+| 62 | hamster | Meal Prep Advisor | Soy-Ginger Tofu & Broccoli Rice Bowls | 355 | 0.4 | 0.7 | 140 | 1.7 | 5.0 | 31 | 2 | 4 | **-2** | no |
+| 63 | hamster | Meal Prep Advisor | Broccoli Lentil Curry with Quinoa | 397 | 0.8 | 1.7 | 26 | 3.3 | 5.2 | 73 | 1 | 8 | **-7** | no |
+| 64 | hamster | Meal Prep Advisor | Gnocchi with Chickpea & Spinach Stir-Fry (Garlic-Lemon) | 600 | 0.4 | 1.6 | 290 | 2.7 | 4.5 | 49 | 4 | 5 | **-1** | no |
 
 Nutrient columns are per 100 g. A = points for energy + saturated fat + sugars + sodium; C = points for fruit/veg/nuts + fibre + protein; score = A - C.
 
-## By baseline
+## By method
 
 | Method | Recipes | Mean score | Median | Min | Max | Classified less healthy |
 |---|---|---|---|---|---|---|
 | Google Search | 20 | 0.40 | -0.5 | -3 | 5 | 4 of 20 |
 | Zero-shot LLM | 20 | -2.10 | -2 | -10 | 5 | 2 of 20 |
+| Meal Prep Advisor | 20 | -4.60 | -4.5 | -10 | 4 | 1 of 20 |
 
-| User | Google Search (mean) | Zero-shot LLM (mean) |
-|---|---|---|
-| koala | -0.2 | -2.8 |
-| lion | -1.0 | -5.2 |
-| kangaroo | 1.6 | 1.2 |
-| hamster | 1.2 | -1.6 |
+| User | Google Search (mean) | Zero-shot LLM (mean) | Meal Prep Advisor (mean) |
+|---|---|---|---|
+| koala | -0.2 | -2.8 | -5.0 |
+| lion | -1.0 | -5.2 | -7.6 |
+| kangaroo | 1.6 | 1.2 | -1.6 |
+| hamster | 1.2 | -1.6 | -4.2 |
 
 ## Points breakdown
 
@@ -109,6 +130,26 @@ Nutrient columns are per 100 g. A = points for energy + saturated fat + sugars +
 | 40 | 1 | 0 | 0 | 2 | 0 | 1 | 2 | yes | 0 |
 | 41 | 1 | 0 | 0 | 2 | 1 | 2 | 2 | yes | -2 |
 | 42 | 1 | 0 | 0 | 2 | 0 | 2 | 3 | yes | -2 |
+| 45 | 1 | 0 | 0 | 0 | 0 | 1 | 5 | yes | -5 |
+| 46 | 0 | 0 | 0 | 0 | 1 | 1 | 5 | yes | -7 |
+| 47 | 0 | 0 | 0 | 0 | 1 | 2 | 2 | yes | -5 |
+| 48 | 2 | 1 | 0 | 0 | 1 | 2 | 4 | yes | -4 |
+| 49 | 0 | 0 | 0 | 0 | 0 | 1 | 3 | yes | -4 |
+| 50 | 0 | 0 | 0 | 0 | 5 | 2 | 3 | yes | -10 |
+| 51 | 1 | 1 | 0 | 0 | 0 | 1 | 5 | yes | -4 |
+| 52 | 1 | 0 | 0 | 0 | 1 | 2 | 5 | yes | -7 |
+| 53 | 1 | 1 | 0 | 0 | 2 | 4 | 5 | yes | -9 |
+| 54 | 1 | 0 | 0 | 0 | 2 | 2 | 5 | yes | -8 |
+| 55 | 2 | 3 | 0 | 5 | 0 | 1 | 5 | yes | 4 |
+| 56 | 1 | 0 | 0 | 0 | 0 | 1 | 3 | yes | -3 |
+| 57 | 0 | 0 | 0 | 1 | 1 | 2 | 3 | yes | -5 |
+| 58 | 1 | 0 | 0 | 2 | 0 | 1 | 4 | yes | -2 |
+| 59 | 1 | 0 | 0 | 2 | 0 | 0 | 5 | yes | -2 |
+| 60 | 1 | 0 | 0 | 0 | 2 | 3 | 3 | yes | -7 |
+| 61 | 1 | 0 | 0 | 1 | 1 | 2 | 3 | yes | -4 |
+| 62 | 1 | 0 | 0 | 1 | 0 | 1 | 3 | yes | -2 |
+| 63 | 1 | 0 | 0 | 0 | 2 | 3 | 3 | yes | -7 |
+| 64 | 1 | 0 | 0 | 3 | 1 | 2 | 2 | yes | -1 |
 
 ## Sensitivity to the main modelling choices
 
@@ -154,8 +195,28 @@ Nutrient columns are per 100 g. A = points for energy + saturated fat + sugars +
 | 40 | One-Pan Soy-Glazed Tofu & Veggie Bowls | 0 | 0 | 0 | 0 | 0 |
 | 41 | Broccoli TVP Fried Rice | -2 | **-3** | -2 | -2 | -2 |
 | 42 | One-Pot Gnocchi + TVP Bolognese | -2 | -2 | -2 | -2 | -2 |
+| 45 | Sesame-Ginger Chicken & Broccoli Rice Bowls | -5 | -5 | -5 | -5 | -5 |
+| 46 | Chicken Cacciatore with Peppers & Polenta | -7 | -7 | -7 | -7 | -7 |
+| 47 | Chicken Chickpea Tomato Stew | -5 | -5 | **-6** | -5 | -5 |
+| 48 | Mediterranean Salmon, Farro & Spinach Bowls | -4 | -4 | -4 | -4 | -4 |
+| 49 | Chicken & Quinoa Vegetable Soup | -4 | -4 | -4 | -4 | -4 |
+| 50 | Baked Lemon-Herb Chicken Thighs with Lentils & Roasted Sweet Potato | -10 | -10 | -10 | -10 | -10 |
+| 51 | Baked Salmon, Quinoa & Steamed Green Beans | -4 | -4 | -4 | -4 | -4 |
+| 52 | Bengali Fish & Potato Curry (Macher Jhol style) with Lentils & Rice | -7 | -7 | -7 | -7 | -7 |
+| 53 | Matar Paneer Chicken Curry with Lentils and Rice | -9 | -9 | -9 | -9 | -9 |
+| 54 | South Indian Lentil Dal with Chicken & Spiced Spinach | -8 | -8 | -8 | -8 | -8 |
+| 55 | Northern Chinese Pork & Cabbage Dumpling Box (Freeze 1) | 4 | 4 | 4 | 4 | 4 |
+| 56 | Fujian Red-Braised Pork Rice Bowl (Hong Shao Rou Fan) | -3 | -3 | -3 | -3 | -3 |
+| 57 | Veggie-Heavy Low-Sodium Ginger-Soy Chicken Stir-Fry | -5 | -5 | -5 | -5 | -5 |
+| 58 | Garlic-Ginger Chicken & Broccoli Stir-Fry with Rice | -2 | -2 | -2 | -2 | -2 |
+| 59 | Taiwanese Three-Cup Chicken (San Bei Ji) — 1-Portion Batch | -2 | -2 | -2 | -2 | -2 |
+| 60 | Lentil & Sweet Potato Mexican Burrito Bowls | -7 | -7 | -7 | -7 | -7 |
+| 61 | Spicy Kimchi & TVP Fried Rice | -4 | -4 | -4 | -4 | -4 |
+| 62 | Soy-Ginger Tofu & Broccoli Rice Bowls | -2 | -2 | -2 | -2 | -2 |
+| 63 | Broccoli Lentil Curry with Quinoa | -7 | -7 | **-10** | -7 | -7 |
+| 64 | Gnocchi with Chickpea & Spinach Stir-Fry (Garlic-Lemon) | -1 | -1 | -1 | -1 | -1 |
 
-Scores that differ from the reported one are in bold. Recipes whose score changes: 9 when optional ingredients are added, 2 when quantified serving sides are dropped, 3 / 1 when jarred sauces and the ready-made lentils count 0 % / 100 % towards fruit, vegetables and nuts.
+Scores that differ from the reported one are in bold. Recipes whose score changes: 9 when optional ingredients are added, 4 when quantified serving sides are dropped, 3 / 1 when jarred sauces and the ready-made lentils count 0 % / 100 % towards fruit, vegetables and nuts.
 
 ## How firm each score is
 
@@ -203,6 +264,26 @@ The model works in steps, so a value close to a threshold can move the score. Th
 | 40 | One-Pan Soy-Glazed Tofu & Veggie Bowls | 0 | 0 | 0 | no |
 | 41 | Broccoli TVP Fried Rice | -2 | -3 | -2 | no |
 | 42 | One-Pot Gnocchi + TVP Bolognese | -2 | -3 | 0 | no |
+| 45 | Sesame-Ginger Chicken & Broccoli Rice Bowls | -5 | -5 | -5 | no |
+| 46 | Chicken Cacciatore with Peppers & Polenta | -7 | -7 | -4 | no |
+| 47 | Chicken Chickpea Tomato Stew | -5 | -7 | -3 | no |
+| 48 | Mediterranean Salmon, Farro & Spinach Bowls | -4 | -7 | -3 | no |
+| 49 | Chicken & Quinoa Vegetable Soup | -4 | -4 | -3 | no |
+| 50 | Baked Lemon-Herb Chicken Thighs with Lentils & Roasted Sweet Potato | -10 | -11 | -6 | no |
+| 51 | Baked Salmon, Quinoa & Steamed Green Beans | -4 | -5 | -4 | no |
+| 52 | Bengali Fish & Potato Curry (Macher Jhol style) with Lentils & Rice | -7 | -7 | -6 | no |
+| 53 | Matar Paneer Chicken Curry with Lentils and Rice | -9 | -12 | -9 | no |
+| 54 | South Indian Lentil Dal with Chicken & Spiced Spinach | -8 | -8 | -8 | no |
+| 55 | Northern Chinese Pork & Cabbage Dumpling Box (Freeze 1) | 4 | 3 | 5 | yes |
+| 56 | Fujian Red-Braised Pork Rice Bowl (Hong Shao Rou Fan) | -3 | -4 | 0 | no |
+| 57 | Veggie-Heavy Low-Sodium Ginger-Soy Chicken Stir-Fry | -5 | -5 | -3 | no |
+| 58 | Garlic-Ginger Chicken & Broccoli Stir-Fry with Rice | -2 | -3 | 0 | no |
+| 59 | Taiwanese Three-Cup Chicken (San Bei Ji) — 1-Portion Batch | -2 | -3 | -1 | no |
+| 60 | Lentil & Sweet Potato Mexican Burrito Bowls | -7 | -11 | -6 | no |
+| 61 | Spicy Kimchi & TVP Fried Rice | -4 | -6 | -4 | no |
+| 62 | Soy-Ginger Tofu & Broccoli Rice Bowls | -2 | -3 | -1 | no |
+| 63 | Broccoli Lentil Curry with Quinoa | -7 | -10 | -6 | no |
+| 64 | Gnocchi with Chickpea & Spinach Stir-Fry (Garlic-Lemon) | -1 | -4 | -1 | no |
 
 ## Ingredients left out of each recipe
 
@@ -413,6 +494,93 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 - salted water for boiling the gnocchi; splash of water *(cooking water that is drained off)*
 - 1 tsp smoked paprika (optional) *(marked optional by the recipe; counted only in the '+ optional' column)*
 
+**Row 45 - Sesame-Ginger Chicken & Broccoli Rice Bowls**
+
+- Sear chicken in batches in hot oiled skillet *(no quantity given)*
+- Mix soy sauce, vinegar, sesame oil, grated ginger and minced garlic for sauce *(no quantities in the steps; bottles and a ginger root bought)*
+- top with sliced green onions *(no quantity given)*
+- steam in same pan with 2 tbsp water *(water that only steams)*
+
+**Row 46 - Chicken Cacciatore with Peppers & Polenta**
+
+- garlic, olive oil for searing, salt and rosemary *(no quantities in the steps)*
+
+**Row 47 - Chicken Chickpea Tomato Stew**
+
+- garlic; garnish with green onion/ginger you have *(no quantity given)*
+
+**Row 48 - Mediterranean Salmon, Farro & Spinach Bowls**
+
+- oregano, salt, pepper; splash of water for the spinach *(no quantity given)*
+
+**Row 49 - Chicken & Quinoa Vegetable Soup**
+
+- garlic, thyme, bay leaf *(no quantity given)*
+
+**Row 50 - Baked Lemon-Herb Chicken Thighs with Lentils & Roasted Sweet Potato**
+
+- thyme, garlic powder, pepper, salt *(no quantity given)*
+
+**Row 51 - Baked Salmon, Quinoa & Steamed Green Beans**
+
+- dill, garlic, pepper, light spray of oil *(no quantity given)*
+
+**Row 52 - Bengali Fish & Potato Curry (Macher Jhol style) with Lentils & Rice**
+
+- Serve over your owned rice *(no quantity given)*
+- Add 1 tbsp water before reheating *(reheating)*
+
+**Row 53 - Matar Paneer Chicken Curry with Lentils and Rice**
+
+- ginger, garlic, turmeric, cumin, salt, garam masala, chili *(no quantities in the steps)*
+- Portion into 7 containers over your cooked rice *(no quantity given)*
+
+**Row 54 - South Indian Lentil Dal with Chicken & Spiced Spinach**
+
+- garlic, ginger, cumin, turmeric, garam masala, cayenne, salt *(no quantities in the steps)*
+- a spoon of Greek yogurt just before eating *(no fixed quantity ('a spoon', like 'a pinch'))*
+- Portion over warm rice (user's supply) *(no quantity given)*
+
+**Row 55 - Northern Chinese Pork & Cabbage Dumpling Box (Freeze 1)**
+
+- beaten egg to seal *(part of one egg; the recipe says the egg is left over)*
+- boiling water; 2 tbsp reserved water to steam *(drained or steams off)*
+
+**Row 56 - Fujian Red-Braised Pork Rice Bowl (Hong Shao Rou Fan)**
+
+- 2 star-anise pods *(whole spice taken out with the bone (about 1 g))*
+- blanching water; 1 tbsp water to reheat *(drained / reheating)*
+
+**Row 57 - Veggie-Heavy Low-Sodium Ginger-Soy Chicken Stir-Fry**
+
+- ginger, garlic, a pinch of black pepper *(no quantity given)*
+
+**Row 58 - Garlic-Ginger Chicken & Broccoli Stir-Fry with Rice**
+
+- broccoli and 2 tbsp water; cover and steam *(water that only steams)*
+
+**Row 60 - Lentil & Sweet Potato Mexican Burrito Bowls**
+
+- garlic, cumin, chili powder, salt *(no quantities in the steps)*
+
+**Row 61 - Spicy Kimchi & TVP Fried Rice**
+
+- TVP soaked in hot water + soy sauce *(no quantity given)*
+- garlic, gochugaru, green onions *(no quantity given)*
+
+**Row 62 - Soy-Ginger Tofu & Broccoli Rice Bowls**
+
+- garlic, ginger, scallions; splash of water to steam *(no quantity given / steams)*
+
+**Row 63 - Broccoli Lentil Curry with Quinoa**
+
+- curry powder, soy sauce, pepper *(no quantities in the steps)*
+
+**Row 64 - Gnocchi with Chickpea & Spinach Stir-Fry (Garlic-Lemon)**
+
+- salt, pepper and soy sauce; 2 tbsp water to wilt *(no quantity given / steams)*
+- 1 tsp red pepper flakes *(marked optional by the recipe; counted only in the '+ optional' column)*
+
 ## Recipe-specific assumptions
 
 **Row 3 - Beef and Broccoli**
@@ -583,6 +751,83 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 - 3-4 garlic cloves, minced: midpoint of the range
 - 1 cup vegetable broth or water (for rehydrating TVP): first-listed alternative
 
+**Row 45 - Sesame-Ginger Chicken & Broccoli Rice Bowls**
+
+- Cook brown rice with 5 cups water: rice amount not stated in the steps: 2.5 cups dry implied by 5 cups water at the usual 2:1 (the 2 lb bag is the package bought)
+
+**Row 46 - Chicken Cacciatore with Peppers & Polenta**
+
+- Quick-cooking polenta (tube or dry) (1 lb (tube)): first-listed form: tube polenta
+- Bell peppers (red + green, 3-count bag) (2 bags): 6 peppers bought and all sliced: 3 red and 3 green assumed
+
+**Row 47 - Chicken Chickpea Tomato Stew**
+
+- bone-in chicken thighs (skin-on, trim at home) (3 lb): bone-in: 68 % of 1361 g taken as edible; skin trimmed
+- Cook 3 cups brown rice separately: as written (3 cups dry); the steps also say 1 cup rice for each of 6 portions, which is about 2 cups dry
+
+**Row 48 - Mediterranean Salmon, Farro & Spinach Bowls**
+
+- Quick-cooking farro (16 oz): cooked in salted water and drained: the salt is not counted
+- Canned chickpeas (no salt added) (2 cans (15 oz each)): 2 cans drained at 254 g each
+- Extra virgin olive oil (8.5 fl oz); the steps use half the olive oil, then the remaining olive oil: the steps use the whole bottle bought
+
+**Row 49 - Chicken & Quinoa Vegetable Soup**
+
+- bone-in chicken thighs (skin-on, remove skin after) (2.5 lb): bone-in: 68 % of 1134 g taken as edible; skin removed
+- quinoa (dry) (1 cup): cooked in the soup liquid (broth and water lines)
+
+**Row 50 - Baked Lemon-Herb Chicken Thighs with Lentils & Roasted Sweet Potato**
+
+- bone-in skinless chicken thighs (3 lb (~7 thighs)): bone-in: 68 % of 1361 g taken as edible
+- 2 cups broth -- absorbed by the lentils: counts as FVN with the lentils
+- lemon zest: zest of one lemon
+
+**Row 51 - Baked Salmon, Quinoa & Steamed Green Beans**
+
+- frozen green beans (2 lb bag): steaming water not counted
+- cook 1 cup dry quinoa in 2 cups water: the purchase line says 1.5 lb bag (use ~1 lb): the steps are used
+- lemon zest: zest of one lemon
+
+**Row 52 - Bengali Fish & Potato Curry (Macher Jhol style) with Lentils & Rice**
+
+- Red lentils (900 g): all lentils are divided into the 7 containers
+- Boil red lentils with 1 L water -- absorbed by the lentils: counts as FVN with the lentils
+
+**Row 53 - Matar Paneer Chicken Curry with Lentils and Rice**
+
+- Brown lentils (680 g); simmer in 6 cups water ... drain excess water: drained: entered at the cooked weight
+- Yellow onion (1.5 lb (2 medium)): first-listed amount
+
+**Row 54 - South Indian Lentil Dal with Chicken & Spiced Spinach**
+
+- 6 cups water -- absorbed by the lentils: counts as FVN with the lentils
+
+**Row 55 - Northern Chinese Pork & Cabbage Dumpling Box (Freeze 1)**
+
+- 9 oz ground pork: lean percentage not stated: regular ground pork
+
+**Row 56 - Fujian Red-Braised Pork Rice Bowl (Hong Shao Rou Fan)**
+
+- Bone-in pork shoulder (1 lb); trim fat, remove bone: bone and trimmed fat taken as a third of the weight (68 % edible, as for bone-in chicken)
+- 2 cups water, reduced to a glossy 1/2 cup: the recipe states the amount left after reducing
+
+**Row 60 - Lentil & Sweet Potato Mexican Burrito Bowls**
+
+- Brown rice (dry) (2 cups); add rice, lentils, tomatoes, 5 cups water: cooked in the stated water (water lines)
+- 5 cups water -- share absorbed by the lentils: 1183 g water split by what each absorbs (lentils 918 g, rice 740 g from USDA raw/cooked ratios); the lentil share counts as FVN
+- Black beans (canned, no salt added) (2 cans (15 oz)): drained
+- Corn (canned, no salt) (1 can (15 oz)): drained
+
+**Row 63 - Broccoli Lentil Curry with Quinoa**
+
+- canned chickpeas (1 can (15 oz)): drained
+- 2 cups water -- absorbed by the lentils: counts as FVN with the lentils
+
+**Row 64 - Gnocchi with Chickpea & Spinach Stir-Fry (Garlic-Lemon)**
+
+- 2 cans chickpeas: drained and rinsed
+- 1 tsp red pepper flakes: marked optional in the shopping list
+
 ## Food composition entries used
 
 | Ingredient key | Source | kJ | Sat fat | Sugars | Sodium mg | Fibre | Protein | FVN | Note |
@@ -603,6 +848,7 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | bell_pepper_green | USDA sr legacy 170427: Peppers, sweet, green, raw | 84 | 0.058 | 2.4 | 3 | 1.7 | 0.86 | 1 | also used when the colour is not specified |
 | bell_pepper_red | USDA sr legacy 170108: Peppers, sweet, red, raw | 111 | 0.059 | 4.2 | 4 | 2.1 | 0.99 | 1 |  |
 | black_beans_drained | USDA sr legacy 175237: Beans, black, mature seeds, cooked, boiled, with salt | 552 | 0.139 | 0.32 | 237 | 8.7 | 8.86 | 1 | canned beans, drained and rinsed: 'Beans, black, cooked, boiled, with salt' (no drained-canned entry for black beans); a 15-oz can drains to 254 g (USDA figure for canned chickpeas) |
+| black_beans_nosalt_drained | USDA sr legacy 173735: Beans, black, mature seeds, cooked, boiled, without salt | 552 | 0.139 | 0.32 | 1 | 8.7 | 8.86 | 1 | no-salt-added canned black beans, drained: 'cooked, boiled, without salt'; a 15-oz can drains to 254 g (USDA figure for canned chickpeas) |
 | black_pepper | USDA sr legacy 170931: Spices, pepper, black | 1050 | 1.392 | 0.64 | 20 | 25.3 | 10.39 | 0 | a peppercorn taken as 0.05 g |
 | bok_choy | USDA sr legacy 170390: Cabbage, chinese (pak-choi), raw | 55 | 0.027 | 1.18 | 65 | 1 | 1.5 | 1 | one baby bok choy taken as 85 g |
 | bone_broth | custom entry (see note) | 75.3 | 0 | 0 | 127 | 0 | 4.08 | 0 | USDA Branded Foods FDC 2396544 (Kettle & Fire Classic Chicken Bone Broth, 18 kcal); 1 cup = 245 g |
@@ -619,7 +865,7 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | carrot | USDA sr legacy 170393: Carrots, raw | 173 | 0.032 | 4.74 | 69 | 2.8 | 0.93 | 1 |  |
 | cashews | USDA sr legacy 170162: Nuts, cashew nuts, raw | 2314 | 7.783 | 5.91 | 12 | 3.3 | 18.22 | 1 | 1 cup = 137 g (FDC 169421) |
 | cauliflower_frozen | USDA sr legacy 170398: Cauliflower, frozen, unprepared | 100 | 0.041 | 2.22 | 24 | 2.3 | 2.01 | 1 |  |
-| celery | USDA sr legacy 169988: Celery, raw | 57 | 0.042 | 1.34 | 80 | 1.6 | 0.69 | 1 |  |
+| celery | USDA sr legacy 169988: Celery, raw | 57 | 0.042 | 1.34 | 80 | 1.6 | 0.69 | 1 | a bunch (about 9 stalks) taken as 450 g |
 | chana_dal | USDA sr legacy 173756: Chickpeas (garbanzo beans, bengal gram), mature seeds, raw | 1581 | 0.603 | 10.7 | 24 | 12.2 | 20.47 | 1 |  |
 | cheddar | USDA fndds 2705709: Cheese, Cheddar | 1711.3 | 19.2 | 0.33 | 654 | 0 | 23.3 | 0 | FNDDS 'Cheese, Cheddar'; 1 cup shredded = 113 g |
 | chicken_breast | USDA sr legacy 171077: Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw | 501 | 0.563 | 0 | 45 | 0 | 22.5 | 0 |  |
@@ -627,14 +873,17 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | chicken_meat_skin | USDA sr legacy 171447: Chicken, broilers or fryers, meat and skin, raw | 900 | 4.31 | 0 | 70 | 0 | 18.6 | 0 | edible part of bone-in cut-up chicken |
 | chicken_rotisserie | USDA sr legacy 171518: Chicken, broilers or fryers, rotisserie, original seasoning, breast, meat only, cooked | 574 | 0.775 | 0 | 313 | 0 | 28 | 0 |  |
 | chicken_thigh | USDA sr legacy 173627: Chicken, broilers or fryers, dark meat, thigh, meat only, raw | 507 | 1.097 | 0 | 95 | 0 | 19.66 | 0 |  |
+| chickpeas_canned_drained | USDA sr legacy 173801: Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water | 578 | 0.213 | 4 | 212 | 6.3 | 7.04 | 1 | canned chickpeas, drained and rinsed (regular, salted) |
 | chickpeas_nosalt_drained | USDA sr legacy 173757: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt | 686 | 0.269 | 4.8 | 7 | 7.6 | 8.86 | 1 | no-salt-added canned chickpeas, rinsed: 'cooked, boiled, without salt'; 1 cup drained = 152 g (FDC 173801) |
 | chinese_sausage | custom entry (see note) | 2038 | 23.7 | 5.26 | 1320 | 0.7 | 18.4 | 0 | USDA Branded Foods, FDC 2066352 (Wei-Chuan Chinese Style Sausage, 487 kcal); 1 link = 38 g |
 | cilantro | USDA sr legacy 169997: Coriander (cilantro) leaves, raw | 95 | 0.014 | 0.87 | 46 | 2.8 | 2.13 | 1 | USDA: 1/4 cup = 4 g; a bunch taken as 80 g |
 | cinnamon | USDA sr legacy 171320: Spices, cinnamon, ground | 1035 | 0.345 | 2.17 | 10 | 53.1 | 3.99 | 0 | also stand-in for five-spice powder |
 | coconut_fresh | USDA sr legacy 170169: Nuts, coconut meat, raw | 1481 | 29.698 | 6.23 | 20 | 9 | 3.33 | 1 | fresh coconut flesh scores as fruit (guidance, section 2); 1 cup shredded = 80 g |
+| coconut_milk_light | custom entry (see note) | 259.7 | 5.71 | 0.9 | 4.05 | 0.59 | 0.62 | 0 | custom: light canned coconut milk taken as coconut milk (FDC 170172, the USDA entry with all six nutrients) diluted to about 62 kcal per 100 g, i.e. every value x 0.27 (a typical light label: 50 kcal per 80 ml) |
 | cooking_wine | USDA sr legacy 169070: Alcoholic beverage, wine, cooking | 209 | 0 | 1.55 | 626 | 0 | 0.5 | 0 | salted cooking wine; used for Shaoxing wine |
 | coriander_ground | USDA sr legacy 170922: Spices, coriander seed | 1245 | 0.99 | 2.25 | 35 | 41.9 | 12.37 | 0 | sugars not reported; cumin-seed value [filled: sugars_g] |
 | corn_canned_drained | USDA sr legacy 169214: Corn, sweet, yellow, canned, whole kernel, drained solids | 280 | 0.245 | 4.44 | 205 | 2 | 2.29 | 1 | USDA: a 12-oz can yields 211 g drained, scaled to 15 oz |
+| corn_canned_nosalt | USDA sr legacy 169345: Corn, sweet, yellow, canned, no salt added, solids and liquids (Includes foods for USDA's Food Distribution Program) | 254 | 0.077 | 4.15 | 12 | 1.7 | 1.95 | 1 | no-salt-added canned corn, drained: USDA lists solids and liquids only; drained weight as for corn_canned_drained |
 | corn_frozen | USDA sr legacy 168398: Corn, sweet, yellow, frozen, kernels cut off cob, unprepared (Includes foods for USDA's Food Distribution Program) | 368 | 0.119 | 2.5 | 3 | 2.1 | 3.02 | 1 |  |
 | cornstarch | USDA sr legacy 169698: Cornstarch | 1594 | 0.009 | 0 | 9 | 0.9 | 0.26 | 0 | also used for 'potato starch or cornstarch' |
 | creme_fraiche | custom entry (see note) | 1556 | 27.1 | 2.1 | 22 | 0 | 2.2 | 0 | UK CoFID 2021, food code 12-335 'Creme fraiche, full fat' (not in USDA SR Legacy / FNDDS) |
@@ -647,6 +896,7 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | egg_white | USDA sr legacy 172183: Egg, white, raw, fresh | 216 | 0 | 0.71 | 166 | 0 | 10.9 | 0 |  |
 | eno | custom entry (see note) | 449 | 0 | 0 | 17040 | 0 | 0 | 0 | Eno fruit salt: per 5 g, 2.32 g sodium bicarbonate + 0.50 g sodium carbonate + 2.18 g citric acid (product label). Sodium = 2.32 x 22.99/84.01 + 0.50 x 45.98/105.99 = 0.852 g; energy from citric acid at 10.3 kJ/g |
 | farro_cooked | USDA sr legacy 169746: Spelt, cooked | 530 | 0.152 | 2.56 | 5 | 3.9 | 5.5 | 0 | 'Spelt, cooked' as the USDA stand-in for farro. Saturated fat and sugars not reported for cooked spelt: uncooked values (FDC 169745: 0.406 g, 6.82 g) x energy ratio 530/1414 [filled: sat_fat_g, sugars_g] |
+| farro_dry | USDA sr legacy 169746: Spelt, cooked | 530 | 0.152 | 2.56 | 5 | 3.9 | 5.5 | 0 | dry farro entered at its cooked weight (x 2.67), with 'Spelt' as the USDA stand-in. Fills as for farro_cooked [filled: sat_fat_g, sugars_g] |
 | feta | USDA sr legacy 173420: Cheese, feta | 1107 | 13.3 | 0 | 1139 | 0 | 14.21 | 0 | USDA: 1 cup crumbled = 150 g. Also used where a recipe asks for reduced-fat feta (no USDA entry) |
 | flour | USDA sr legacy 168894: Wheat flour, white, all-purpose, enriched, bleached | 1523 | 0.155 | 0.27 | 2 | 2.7 | 10.33 | 0 |  |
 | garlic | USDA sr legacy 169230: Garlic, raw | 623 | 0.089 | 1 | 17 | 2.1 | 6.36 | 1 | paste taken as 15 g per tbsp |
@@ -654,17 +904,22 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | ginger | USDA sr legacy 169231: Ginger root, raw | 333 | 0.203 | 1.7 | 13 | 2 | 1.82 | 1 | USDA: 1 tsp = 2 g, 5 slices = 11 g; a 1-inch piece taken as 1 tbsp (6 g); paste 15 g per tbsp |
 | ginger_ground | USDA sr legacy 170926: Spices, ginger, ground | 1404 | 2.599 | 3.39 | 27 | 14.1 | 8.98 | 0 |  |
 | gnocchi | custom entry (see note) | 686 | 0 | 0.61 | 448 | 1.2 | 4.24 | 0 | shelf-stable potato gnocchi as purchased: USDA Branded Foods FDC 2677249 (164 kcal; six brands range 156-167 kcal, 250-661 mg sodium) |
+| green_beans_frozen | USDA sr legacy 169963: Beans, snap, green, frozen, cooked, boiled, drained without salt | 117 | 0.044 | 1.88 | 1 | 3 | 1.49 | 1 | steamed from frozen |
 | green_chili | USDA fndds 2709798: Peppers, hot, raw | 142.3 | 0.067 | 4.71 | 6 | 2.2 | 1.39 | 1 | FNDDS 'Peppers, hot, raw': 1 whole = 15 g |
 | hoisin | USDA sr legacy 172886: Sauce, hoisin, ready-to-serve | 920 | 0.568 | 27.26 | 1615 | 2.8 | 3.31 | 0 |  |
 | honey | USDA sr legacy 169640: Honey | 1272 | 0 | 82.12 | 4 | 0.2 | 0.3 | 0 |  |
+| kale | USDA sr legacy 168421: Kale, raw | 148 | 0.178 | 0.99 | 53 | 4.1 | 2.92 | 1 |  |
 | ketchup | USDA sr legacy 168556: Catsup | 423 | 0.014 | 21.27 | 907 | 0.3 | 1.04 | 0 |  |
 | kimchi | USDA sr legacy 170392: Cabbage, kimchi | 65 | 0.067 | 1.06 | 498 | 1.6 | 1.1 | 1 |  |
 | lemon_juice | USDA sr legacy 167747: Lemon juice, raw | 91 | 0.04 | 2.52 | 1 | 0.3 | 0.35 | 1 | USDA: 1 lemon yields 48 g juice |
 | lemon_peel | USDA sr legacy 167749: Lemon peel, raw | 197 | 0.039 | 4.17 | 6 | 10.6 | 1.5 | 1 | zest of one lemon taken as 1 tbsp |
 | lemon_pepper | custom entry (see note) | 0 | 0 | 0 | 11400 | 0 | 0 | 0 | USDA Branded Foods FDC 1888443 (lemon pepper seasoning; label rounds energy to 0 for a 0.7 g serving) |
+| lentils_dry | USDA sr legacy 172421: Lentils, mature seeds, cooked, boiled, without salt | 487 | 0.053 | 1.8 | 2 | 7.9 | 9.02 | 1 | dry brown or green lentils boiled and drained, entered at their cooked weight (x 3.02); a pulse, counts as FVN |
+| lentils_raw | USDA sr legacy 172420: Lentils, raw | 1473 | 0.154 | 2.03 | 6 | 10.7 | 24.63 | 1 | dry lentils used with an explicit cooking-liquid line; a pulse, counts as FVN |
+| lentils_red_raw | USDA sr legacy 174284: Lentils, pink or red, raw | 1498 | 0.379 | 2.03 | 7 | 10.8 | 23.91 | 1 | red lentils used with an explicit cooking-liquid line. Sugars not reported for red lentils: value of 'Lentils, raw' (FDC 172420) [filled: sugars_g] |
 | lettuce_iceberg | USDA sr legacy 169248: Lettuce, iceberg (includes crisphead types), raw | 58 | 0.018 | 1.97 | 10 | 1.2 | 0.9 | 1 |  |
 | lettuce_leaf | USDA sr legacy 169249: Lettuce, green leaf, raw | 62 | 0.02 | 0.78 | 28 | 1.3 | 1.36 | 1 | also spring mix |
-| lime_juice | USDA sr legacy 168156: Lime juice, raw | 104 | 0.008 | 1.69 | 2 | 0.4 | 0.42 | 1 |  |
+| lime_juice | USDA sr legacy 168156: Lime juice, raw | 104 | 0.008 | 1.69 | 2 | 0.4 | 0.42 | 1 | USDA: 1 lime yields 44 g juice |
 | marinara | USDA sr legacy 171192: Sauce, pasta, spaghetti/marinara, ready-to-serve | 208 | 0.218 | 4.91 | 437 | 1.8 | 1.39 | 0.9 | jarred tomato sauce; FVN share set to 90 % (USDA composition: about 1.5 % fat and 1 % salt, remainder tomato and vegetables) |
 | mayonnaise | USDA sr legacy 171009: Salad dressing, mayonnaise, regular | 2844 | 11.703 | 0.57 | 635 | 0 | 0.96 | 0 |  |
 | mint | USDA sr legacy 173475: Spearmint, fresh | 184 | 0.191 | 0.87 | 30 | 6.8 | 3.29 | 1 | USDA: 2 tbsp = 11.4 g; sugars not reported, cilantro value used [filled: sugars_g] |
@@ -699,9 +954,11 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | peas_frozen | USDA sr legacy 170016: Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program) | 322 | 0.066 | 5 | 108 | 4.5 | 5.22 | 1 |  |
 | pineapple | USDA sr legacy 169124: Pineapple, raw, all varieties | 209 | 0.009 | 9.85 | 1 | 1.4 | 0.54 | 1 |  |
 | pinto_beans_drained | USDA sr legacy 173796: Beans, pinto, mature seeds, cooked, boiled, with salt | 600 | 0.109 | 0.34 | 238 | 9 | 9.01 | 1 |  |
+| polenta_prepared | USDA fndds 2708374: Cornmeal mush, no added fat | 242.7 | 0.035 | 0.25 | 71 | 0.6 | 1.12 | 0 | ready-made tube polenta: FNDDS 'Cornmeal mush, no added fat' |
 | poppy_seed | USDA sr legacy 171330: Spices, poppy seed | 2196 | 4.517 | 2.99 | 26 | 19.5 | 17.99 | 0 |  |
 | pork_belly | USDA sr legacy 167812: Pork, fresh, belly, raw | 2167 | 19.33 | 0 | 32 | 0 | 9.34 | 0 |  |
 | pork_ground | USDA sr legacy 167902: Pork, fresh, ground, raw | 1100 | 7.87 | 0 | 56 | 0 | 16.88 | 0 | sugars not reported; fresh meat contains none [filled: sugars_g] |
+| pork_shoulder_lean | USDA sr legacy 167845: Pork, fresh, shoulder, whole, separable lean only, raw | 619 | 2.47 | 0 | 76 | 0 | 19.55 | 0 | fat trimmed, so lean-only values; sugars not reported, fresh meat contains none [filled: sugars_g] |
 | pork_tenderloin | USDA sr legacy 168249: Pork, fresh, loin, tenderloin, separable lean only, raw | 456 | 0.698 | 0 | 53 | 0 | 20.95 | 0 |  |
 | potato | USDA sr legacy 170026: Potatoes, flesh and skin, raw | 322 | 0.025 | 0.82 | 6 | 2.1 | 2.05 | 0 |  |
 | quinoa_dry | USDA sr legacy 168917: Quinoa, cooked | 503 | 0.231 | 0.87 | 7 | 2.8 | 4.4 | 0 | dry quinoa cooked by absorption, entered at its cooked weight (x 3.06) |
@@ -709,6 +966,7 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | raisins | USDA sr legacy 168165: Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program) | 1250 | 0.094 | 65.18 | 26 | 4.5 | 3.3 | dried x2 |  |
 | red_pepper_flakes | USDA sr legacy 170932: Spices, pepper, red or cayenne | 1331 | 3.26 | 10.34 | 30 | 27.2 | 12.01 | 0 | 'Spices, pepper, red or cayenne'; also Indian red chilli powder and gochugaru |
 | rice_brown_cooked | USDA sr legacy 169704: Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program) | 514 | 0.26 | 0.24 | 4 | 1.6 | 2.74 | 0 |  |
+| rice_brown_dry | USDA sr legacy 169704: Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program) | 514 | 0.26 | 0.24 | 4 | 1.6 | 2.74 | 0 | dry brown rice entered at its cooked weight: grams x kJ(raw)/kJ(cooked) = x 2.98 |
 | rice_brown_raw | USDA sr legacy 169703: Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program) | 1534 | 0.591 | 0.66 | 5 | 3.6 | 7.54 | 0 | used with an explicit cooking-liquid line (rice cooked in broth) |
 | rice_short_cooked | USDA sr legacy 169757: Rice, white, long-grain, regular, unenriched, cooked without salt | 544 | 0.077 | 0.05 | 1 | 0.4 | 2.69 | 0 | USDA's short-grain entries lack sugars and fibre, so long-grain values are used; 1 cup cooked short-grain = 186 g (FDC 168882) |
 | rice_short_dry | USDA sr legacy 169757: Rice, white, long-grain, regular, unenriched, cooked without salt | 544 | 0.077 | 0.05 | 1 | 0.4 | 2.69 | 0 | 1 cup dry short-grain = 200 g (FDC 168931); cooked weight via energy ratio |
@@ -736,16 +994,19 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | sriracha | USDA sr legacy 171186: Sauce, hot chile, sriracha | 388 | 0.085 | 15.11 | 2124 | 2.2 | 1.93 | 0 | saturated fat not reported; FNDDS 'Hot Thai sauce' value. Also chili-garlic sauce [filled: sat_fat_g] |
 | sugar | USDA sr legacy 169655: Sugars, granulated | 1618 | 0 | 99.8 | 1 | 0 | 0 | 0 |  |
 | sweet_bean_sauce | custom entry (see note) | 836.8 | 0 | 27.26 | 2750 | 2.8 | 10 | 0 | tianmianjiang: USDA Branded Foods FDC 468095 (Shinho Sweet Bean Paste: 200 kcal, 2750 mg sodium, 10 g protein; 1 tbsp = 20 g). The label gives no sugars and an implausible fibre figure, so both are taken from hoisin sauce (FDC 172886) |
+| sweet_potato | USDA sr legacy 168482: Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program) | 359 | 0.018 | 4.18 | 55 | 3 | 1.57 | 1 | raw weight. Counted as a vegetable: the model leaves out potatoes, and we count sweet potato as a vegetable, as UK 5 A Day does |
 | taco_seasoning | USDA sr legacy 172243: Seasoning mix, dry, taco, original | 1346 | 0 | 10.83 | 7203 | 13.3 | 4.5 | 0 | a packet is 1 oz |
 | tahini | USDA sr legacy 170189: Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type) | 2489 | 7.529 | 0.49 | 115 | 9.3 | 17 | 0 |  |
 | taro_leaves | USDA sr legacy 168487: Taro leaves, raw | 177 | 0.151 | 3.01 | 3 | 3.7 | 4.98 | 1 | a bunch taken as 250 g |
 | tasty_bite_lentils | custom entry (see note) | 447.7 | 2.14 | 2.14 | 364 | 3.6 | 4.29 | 0.5 | USDA Branded Foods FDC 2666918 (Tasty Bite Madras Lentils, 107 kcal); 10-oz pouch = 285 g. FVN share set to 50 %: label lists water, tomatoes, lentils, onions, red kidney beans first |
+| tilapia | USDA sr legacy 175176: Fish, tilapia, raw | 400 | 0.585 | 0 | 52 | 0 | 20.08 | 0 |  |
 | tofu_extra_firm | USDA sr legacy 174290: Tofu, extra firm, prepared with nigari | 349 | 0.919 | 0.71 | 4 | 1 | 9.98 | 0 |  |
 | tofu_firm | USDA sr legacy 173788: HOUSE FOODS Premium Firm Tofu | 357 | 0.71 | 0.4 | 33 | 0.9 | 10.92 | 0 | HOUSE FOODS Premium Firm Tofu; a 14-oz block = 397 g |
 | tomato_paste | USDA sr legacy 170459: Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program) | 343 | 0.1 | 12.18 | 59 | 4.1 | 4.32 | dried x2 | concentrated tomato puree counts double (guidance, section 2) |
 | tomato_raw | USDA sr legacy 170457: Tomatoes, red, ripe, raw, year round average | 74 | 0.028 | 2.63 | 5 | 1.2 | 0.88 | 1 | 1 pint cherry tomatoes = 2 cups = 298 g |
 | tomatoes_crushed_canned | USDA sr legacy 170501: Tomatoes, crushed, canned | 134 | 0.04 | 4.4 | 186 | 1.9 | 1.64 | 1 |  |
 | tomatoes_diced_canned | USDA sr legacy 170051: Tomatoes, red, ripe, canned, packed in tomato juice | 69 | 0.034 | 2.55 | 115 | 1.9 | 0.79 | 1 |  |
+| tomatoes_diced_canned_nosalt | USDA sr legacy 170138: Tomatoes, red, ripe, canned, packed in tomato juice, no salt added | 69 | 0.034 | 2.55 | 10 | 1.9 | 0.79 | 1 |  |
 | tomatoes_green_chilies_canned | USDA sr legacy 170053: Tomatoes, red, ripe, canned, with green chilies | 63 | 0.011 | 2.55 | 401 | 1.9 | 0.69 | 1 | sugars and fibre not reported; values of plain canned tomatoes (FDC 170051) [filled: sugars_g, fibre_g] |
 | tortilla_ww | USDA sr legacy 174081: Tortillas, ready-to-bake or -fry, whole wheat | 1299 | 4.878 | 2.44 | 617 | 9.8 | 9.76 | 0 | 9-inch whole-wheat tortilla taken as 56 g (FNDDS default portion for 'Tortilla, whole wheat') |
 | turkey_bacon | USDA sr legacy 174592: Bacon, turkey, unprepared | 944 | 4.52 | 2.6 | 1069 | 0 | 15.94 | 0 | USDA: 1 slice (12 oz pkg) = 16 g. Sugars not reported for the raw product: taken from 'Bacon, turkey, microwaved' (FDC 171639, 4.24 g) scaled by the energy ratio 944/1539; fibre 0 (meat) [filled: sugars_g, fibre_g] |
@@ -756,7 +1017,9 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | walnuts | USDA sr legacy 170187: Nuts, walnuts, english | 2738 | 6.126 | 2.61 | 2 | 6.7 | 15.23 | 1 |  |
 | water | custom entry (see note) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 mL = 1 g |
 | white_pepper | USDA sr legacy 170933: Spices, pepper, white | 1238 | 0.626 | 0.64 | 5 | 26.2 | 10.4 | 0 | sugars not reported; black-pepper value [filled: sugars_g] |
+| wonton_wrappers | USDA sr legacy 172802: Wonton wrappers (includes egg roll wrappers) | 1218 | 0.263 | 0.27 | 572 | 1.8 | 9.8 | 0 | dumpling wrappers: a 10-oz pack of 50 gives 5.67 g each. Sugars not reported: value of white wheat flour (FDC 168894) [filled: sugars_g] |
 | wood_ear_dried | USDA sr legacy 168581: Fungi, Cloud ears, dried | 1190 | 0.1 | 2.21 | 35 | 70.1 | 9.25 | dried x2 | saturated fat and sugars not reported: total fat is 0.73 g; sugars from dried shiitake [filled: sat_fat_g, sugars_g] |
+| yogurt_greek_lowfat | USDA sr legacy 170903: Yogurt, Greek, plain, lowfat | 305 | 1.23 | 3.56 | 34 | 0 | 9.95 | 0 | cup weight as for yogurt_greek_nonfat |
 | yogurt_greek_nonfat | USDA sr legacy 170894: Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program) | 246 | 0.117 | 3.24 | 36 | 0 | 10.19 | 0 | used when the recipe says only 'plain Greek yogurt' |
 | yogurt_greek_whole | USDA sr legacy 171304: Yogurt, Greek, plain, whole milk | 406 | 2.395 | 4 | 35 | 0 | 9 | 0 | 1 cup (8 fl oz) yogurt = 245 g (USDA yogurt portion) |
 | zucchini | USDA sr legacy 169291: Squash, summer, zucchini, includes skin, raw | 70 | 0.084 | 2.5 | 8 | 1 | 1.21 | 1 |  |

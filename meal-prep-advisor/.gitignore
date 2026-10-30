@@ -1,0 +1,17 @@
+# secrets and local data
+.env
+data/
+
+# python / tooling
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+uv.lock
+
+# agent config
+.agents/
+AGENTS.md
+
+# os
+.DS_Store

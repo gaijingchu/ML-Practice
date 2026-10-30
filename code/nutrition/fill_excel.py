@@ -1,7 +1,7 @@
-"""Write the Ofcom NPM scores into the 'Nutritional value' column (K) of the baselines spreadsheet.
+"""Write the Ofcom NPM scores into the 'Nutritional value' column (K) of the results spreadsheet.
 
 Usage:
-    python fill_excel.py [--xlsx ../../Baselines.xlsx]
+    python fill_excel.py [--xlsx ../../Baselines_10_29.xlsx]
 Reads output/nutrition_scores.csv (run compute_nutrition.py first). Only column K is touched.
 """
 import argparse
@@ -17,7 +17,7 @@ HEADER_NOTE = "UK Ofcom Nutrient Profiling Model score per 100 g (lower = health
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--xlsx", default=str(HERE.parent.parent / "Baselines.xlsx"))
+    ap.add_argument("--xlsx", default=str(HERE.parent.parent / "Baselines_10_29.xlsx"))
     args = ap.parse_args()
 
     with open(HERE / "output" / "nutrition_scores.csv", newline="", encoding="utf-8") as fh:

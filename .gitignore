@@ -7,8 +7,15 @@
 !/data/
 !/results/
 !/report/
+!/Baselines_10_29.xlsx
+!/meal-prep-advisor/
+!/results_ml/
+!/report_ml/
 
 .DS_Store
+.env
+/meal-prep-advisor/data/
+/meal-prep-advisor/.venv/
 __pycache__/
 .pytest_cache/
 ~$*

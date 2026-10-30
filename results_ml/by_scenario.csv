@@ -1,0 +1,21 @@
+user,anon_id,scenario,pref_score_google,pref_score_deepseek,pref_score_advisor,pareto_advisor_vs_google,pareto_advisor_vs_deepseek,pareto_deepseek_vs_google
+User 1,koala,Asian,0.6154,0.7065,0.6517,tradeoff,tradeoff,tradeoff
+User 1,koala,Italian,0.8212,0.7536,0.6142,tradeoff,tradeoff,tradeoff
+User 1,koala,Green onion and ginger,0.6958,0.6794,0.5152,tradeoff,tradeoff,tradeoff
+User 1,koala,Fish,0.6601,0.7188,0.6261,tradeoff,tradeoff,tradeoff
+User 1,koala,Tasty and filling,0.7426,0.7483,0.6129,tradeoff,tradeoff,tradeoff
+User 2,lion,"American, no beef",0.5893,0.7837,0.6951,tradeoff,tradeoff,tradeoff
+User 2,lion,Body building,0.5173,0.7397,0.6231,tradeoff,tradeoff,tradeoff
+User 2,lion,"Bengali, healthy",0.4844,0.5721,0.5976,tradeoff,tradeoff,tradeoff
+User 2,lion,"North Indian, high protein",0.701,0.6657,0.7035,tradeoff,tradeoff,tradeoff
+User 2,lion,"South Indian, high protein",0.5974,0.7982,0.6802,tradeoff,tradeoff,tradeoff
+User 3,kangaroo,Northern Chinese,0.2392,0.6925,0.7219,advisor,tradeoff,deepseek
+User 3,kangaroo,Southeast Chinese,0.6331,0.5671,0.7983,tradeoff,tradeoff,tradeoff
+User 3,kangaroo,"Chinese, more vegetables",0.3626,0.5155,0.7493,tradeoff,tradeoff,tradeoff
+User 3,kangaroo,"U.S.-style Chinese, tasty",0.3883,0.4237,0.8145,advisor,tradeoff,tradeoff
+User 3,kangaroo,Taiwanese,0.5056,0.4626,0.7549,tradeoff,tradeoff,tradeoff
+User 4,hamster,"Mexican, high protein",0.7227,0.6743,0.6598,tradeoff,tradeoff,tradeoff
+User 4,hamster,"Korean vegetarian, kimchi",0.6391,0.4062,0.6584,tradeoff,tradeoff,tradeoff
+User 4,hamster,Tofu and soy sauce,0.6961,0.701,0.742,tradeoff,tradeoff,tradeoff
+User 4,hamster,Broccoli-based vegetarian,0.6064,0.4831,0.7906,advisor,advisor,tradeoff
+User 4,hamster,Gnocchi,0.6328,0.7983,0.8717,tradeoff,tradeoff,tradeoff

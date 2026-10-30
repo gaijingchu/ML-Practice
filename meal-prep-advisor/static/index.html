@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meal Prep Advisor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF6; --cream: #FCF0DA; --olive: #AEAC78; --mustard: #F2C46A;
+    --ink: #4C4541; --card: #FFFFFE; --line: rgba(76, 69, 65, .22);
+    --soft: rgba(76, 69, 65, .68); --olive-soft: #E9E8D6; --mustard-soft: #FBE6B8;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 "IBM Plex Sans", system-ui, sans-serif; }
+  h1, h2, h3 { font-weight: 600; margin: 0; }
+  main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+  .hidden { display: none !important; }
+  .soft { color: var(--soft); }
+  .small { font-size: 13px; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 5; background: var(--ink);
+           color: var(--cream); }
+  header .bar { max-width: 1120px; margin: 0 auto; padding: 0 16px; display: flex;
+                align-items: stretch; gap: 20px; flex-wrap: wrap; min-height: 52px; }
+  .brand { display: flex; align-items: center; margin-right: auto; }
+  .brand h1 { font-size: 17px; font-weight: 700; }
+  .tabs { display: flex; gap: 4px; }
+  .tabs button { background: transparent; color: var(--cream); border-radius: 0;
+                 padding: 0 10px; border-bottom: 3px solid transparent; }
+  .tabs button.on { border-bottom-color: var(--mustard); font-weight: 600; }
+  header button.ghost { color: var(--cream); border-color: rgba(252, 240, 218, .35);
+                        align-self: center; padding: 6px 12px; }
+
+  /* Controls */
+  button { font: inherit; font-weight: 500; cursor: pointer; border: 0;
+           border-radius: 4px; padding: 10px 18px; color: var(--ink);
+           background: var(--mustard); }
+  button:hover { filter: brightness(.95); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.ghost { background: transparent; border: 1px solid var(--line); }
+  button.dark { background: var(--ink); color: var(--cream); }
+  input, textarea, select { font: inherit; width: 100%; padding: 9px 11px;
+           border: 1px solid var(--line); border-radius: 4px; background: var(--card);
+           color: var(--ink); }
+  input:focus, select:focus { outline: 2px solid var(--mustard); outline-offset: -1px; }
+  label { display: block; font-weight: 500; font-size: 14px; }
+  label > input, label > select { margin-top: 6px; }
+  .field { margin-bottom: 14px; }
+
+  .panel { background: var(--card); border: 1px solid var(--line);
+           border-radius: 6px; padding: 22px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+           gap: 14px; }
+  .section-title { display: flex; align-items: baseline; gap: 12px; margin: 32px 0 14px;
+                   flex-wrap: wrap; }
+  .section-title h2 { font-size: 22px; }
+  .step-no { font-size: 13px; font-weight: 600; color: var(--soft); }
+
+  /* Request form */
+  .hero { display: grid; grid-template-columns: 1fr 1.3fr; gap: 28px; align-items: start; }
+  .hero h2 { font-size: 28px; line-height: 1.2; margin: 4px 0 8px; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+  .drop { border: 1px dashed var(--ink); border-radius: 4px; padding: 14px;
+          cursor: pointer; background: var(--card); display: block; }
+  .drop:hover { background: var(--olive-soft); }
+  .drop input { display: none; }
+  .previews { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .previews img { width: 72px; height: 72px; object-fit: cover; border-radius: 4px; }
+  .status { margin: 0 0 18px; background: var(--card); border: 1px solid var(--line);
+            border-radius: 6px; padding: 14px 18px; }
+  .status .row { display: flex; justify-content: space-between; gap: 12px;
+                 font-size: 14px; margin-bottom: 10px; }
+  #statusEta { font-family: var(--mono); font-size: 13px; }
+  .progress { height: 6px; background: var(--olive-soft); overflow: hidden; }
+  .progress div { height: 100%; width: 0; background: var(--ink);
+                  transition: width .25s linear; }
+  .status.error { background: #F6DCD3; }
+  .status.error .progress, .status.error #statusEta, .status.error .game { display: none; }
+  .game { text-align: center; margin-top: 16px; }
+  .game canvas { width: 288px; height: 336px; max-width: 100%; border-radius: 4px;
+                 image-rendering: pixelated; touch-action: none; cursor: pointer;
+                 border: 1px solid var(--line); }
+  .game p { margin: 8px 0 0; }
+  .count { display: flex; justify-content: space-between; }
+  .count b { font-family: var(--mono); }
+  input[type=range] { padding: 0; border: 0; background: transparent;
+                      accent-color: var(--ink); }
+  .switch { display: flex; align-items: center; gap: 12px; cursor: pointer;
+            font-weight: 500; }
+  .switch input { display: none; }
+  .switch .track-ui { flex: none; width: 36px; height: 20px; border-radius: 999px;
+                      background: var(--olive-soft); border: 1px solid var(--line);
+                      position: relative; }
+  .switch .track-ui::after { content: ""; position: absolute; top: 2px; left: 2px;
+                             width: 14px; height: 14px; border-radius: 50%;
+                             background: var(--ink); transition: transform .12s; }
+  .switch input:checked + .track-ui { background: var(--mustard);
+                                      border-color: var(--mustard); }
+  .switch input:checked + .track-ui::after { transform: translateX(16px); }
+
+  /* Recipe cards */
+  .recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+             gap: 16px; }
+  .recipe { display: flex; flex-direction: column; background: var(--card);
+            border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .recipe .top { padding: 18px 20px 0; }
+  .recipe .tag { display: block; font-size: 13px; font-weight: 600; color: var(--soft);
+                 margin-bottom: 6px; }
+  .recipe h3 { font-size: 20px; line-height: 1.25; margin-bottom: 8px; }
+  .recipe .summary { color: var(--soft); margin: 0 0 16px; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr);
+           border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { padding: 10px 6px; text-align: center; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat svg { width: 15px; height: 15px; color: var(--soft); }
+  .stat b { display: block; font: 500 15px var(--mono); }
+  .stat span { font-size: 12px; color: var(--soft); }
+  .body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px;
+          flex: 1; }
+  .macros .bar { display: flex; height: 8px; overflow: hidden;
+                 background: var(--olive-soft); margin: 6px 0 6px; }
+  .macros .legend { display: flex; gap: 14px; font-size: 12px; color: var(--soft);
+                    flex-wrap: wrap; }
+  .dot { display: inline-block; width: 8px; height: 8px; margin-right: 5px; }
+  .p { background: var(--ink); } .c { background: var(--mustard); } .f { background: var(--olive); }
+  .fit { font-size: 13px; background: var(--cream); border-radius: 4px;
+         padding: 8px 12px; }
+  details { border-top: 1px solid var(--line); padding-top: 10px; }
+  summary { cursor: pointer; font-weight: 500; list-style: none; display: flex;
+            justify-content: space-between; }
+  summary::after { content: "+"; font-family: var(--mono); }
+  details[open] summary::after { content: "−"; }
+  .list { margin: 10px 0 0; padding: 0; list-style: none; }
+  .list li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0;
+             font-size: 14px; border-bottom: 1px dotted var(--line); }
+  .list li:last-child { border-bottom: 0; }
+  .est { font-size: 11px; color: var(--soft); }
+  ol.steps { margin: 10px 0 0; padding-left: 22px; font-size: 14px; }
+  ol.steps li { margin-bottom: 6px; }
+  ol.steps li::marker { font-family: var(--mono); color: var(--soft); }
+  .recipe .cta { margin-top: auto; width: 100%; }
+  .recipes.decided { grid-template-columns: 1fr; }
+  .recipe.chosen { border: 1.5px solid var(--ink); }
+  .recipe.chosen .top { padding: 22px 28px 16px; background: var(--cream);
+                        border-bottom: 1px solid var(--line); }
+  .recipe.chosen h3 { font-size: 26px; }
+  .recipe.chosen .summary { max-width: 70ch; margin-bottom: 0; }
+  .wide { display: grid; grid-template-columns: 1fr 1.7fr; gap: 32px;
+          padding: 24px 28px 28px; }
+  .wide .side { display: flex; flex-direction: column; gap: 14px; }
+  .wide h4 { font-size: 14px; font-weight: 600; margin: 0 0 10px; }
+  .wide ol.steps { margin: 0; font-size: 15px; }
+  .wide ol.steps li { margin-bottom: 10px; padding-left: 4px; }
+  ol.steps.big { font-size: 16px; line-height: 1.6; margin: 0; }
+  ol.steps.big li { margin-bottom: 12px; padding-left: 6px; }
+  h4.step-no { margin: 0; }
+  @media (max-width: 760px) { .wide { grid-template-columns: 1fr; } }
+
+  /* Shopping route */
+  .route { display: grid; gap: 14px; }
+  .store { display: grid; grid-template-columns: 32px 1fr; gap: 14px; }
+  .store .num { width: 32px; height: 32px; border-radius: 4px; background: var(--ink);
+                color: var(--cream); display: grid; place-items: center;
+                font: 500 16px var(--mono); }
+  .store .head { display: flex; justify-content: space-between; align-items: baseline;
+                 gap: 10px; flex-wrap: wrap; }
+  .store h3 { font-size: 18px; }
+  .check li { cursor: pointer; justify-content: flex-start; }
+  .check li .price { margin-left: auto; font-family: var(--mono); }
+  .check li .box { width: 16px; height: 16px; border-radius: 3px; flex: none;
+                   border: 1.5px solid var(--ink); margin-top: 3px; }
+  .check li.done { color: var(--soft); text-decoration: line-through; }
+  .check li.done .box { background: var(--olive); border-color: var(--olive); }
+  .total { display: flex; justify-content: space-between; align-items: center;
+           gap: 12px; flex-wrap: wrap; background: var(--ink); color: var(--cream);
+           border-radius: 4px; padding: 14px 18px; }
+  .total b { font: 500 22px var(--mono); }
+
+  /* Screens */
+  .topline { display: flex; justify-content: space-between; align-items: center;
+             gap: 12px; flex-wrap: wrap; margin-bottom: 22px;
+             border-bottom: 1px solid var(--line); }
+  .topline select { width: auto; min-width: 240px; margin-bottom: 8px; }
+  .stepper { display: flex; gap: 2px; flex-wrap: wrap; }
+  .stepper button { background: transparent; border-radius: 0; padding: 10px 12px;
+                    display: flex; align-items: center; gap: 8px; font-size: 14px;
+                    border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .stepper button i { font: 500 13px var(--mono); font-style: normal; color: var(--soft); }
+  .stepper button.done i { color: var(--olive); }
+  .stepper button.on { border-bottom-color: var(--ink); font-weight: 600; }
+  .stepper button.on i { color: var(--ink); }
+  .stepper button:disabled { opacity: .4; }
+  .screen.hidden-screen { display: none; }
+  .split { display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px;
+           align-items: start; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; }
+                              .split aside { order: -1; } }
+  .sticky { position: sticky; top: 68px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+  .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
+  .narrow { max-width: 620px; margin: 0 auto; }
+  .narrow h2 { font-size: 24px; margin-bottom: 6px; }
+  .clock { font: 500 40px/1 var(--mono); margin: 14px 0; }
+  .likert { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 4px;
+            margin: 10px 0 4px; }
+  .likert button { background: var(--card); border: 1px solid var(--line);
+                   padding: 8px 4px; font: 500 15px var(--mono); }
+  .likert button small { display: block; margin-top: 4px;
+                         font: 400 11px/1.3 "IBM Plex Sans", system-ui, sans-serif; }
+  .likert button.on { background: var(--mustard); border-color: var(--ink); }
+  .q { font-weight: 500; margin-top: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <h1>Meal Prep Advisor</h1>
+    </div>
+    <div class="tabs">
+      <button id="tab-plan" class="on" onclick="show('plan')">Plan</button>
+      <button id="tab-settings" onclick="show('settings')">Settings</button>
+    </div>
+    <button class="ghost" onclick="exportCsv()">Copy CSV</button>
+    <button class="ghost" onclick="exportBaselines()">Copy Baselines rows</button>
+  </div>
+</header>
+
+<main>
+<section id="settings" class="hidden">
+  <div class="section-title"><h2>Settings</h2>
+    <span class="soft">Set once, used for every plan</span></div>
+  <div class="panel">
+    <div class="grid2">
+      <label class="field">Name <input id="name" placeholder="e.g. User 1"></label>
+      <label class="field">User ID <input id="user_id" placeholder="e.g. koala"></label>
+      <label class="field">Zip code <input id="zip" placeholder="15213"></label>
+      <label class="field">Cook once every (days)
+        <input id="frequency_days" type="number"></label>
+      <label class="field">Number of meals <input id="n_meals" type="number"></label>
+      <label class="field">Budget from ($) <input id="budget_min" type="number"></label>
+      <label class="field">Budget to ($) <input id="budget_max" type="number"></label>
+      <label class="field">Cooking time from (min)
+        <input id="time_min" type="number"></label>
+      <label class="field">Cooking time to (min)
+        <input id="time_max" type="number"></label>
+    </div>
+    <label class="field">Diet restrictions and preferences
+      <input id="diet" placeholder="e.g. vegetarian, no peanuts"></label>
+    <button class="dark" onclick="saveSettings()">Save settings</button>
+    <span id="saved" class="soft small" style="margin-left: 10px"></span>
+    <button class="ghost" onclick="resetAll()">Reset all data</button>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="topline">
+    <nav id="stepper" class="stepper"></nav>
+    <select id="sessionPicker" onchange="openSession(this.value)"></select>
+  </div>
+
+  <div id="status" class="status hidden">
+    <div class="row"><span id="statusText"></span>
+      <span id="statusEta" class="soft"></span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div id="gameWrap" class="game hidden">
+      <canvas id="game" width="96" height="112"></canvas>
+      <p class="soft small">While you wait: ← → switch lanes, ↑ or space to jump.
+        Swipe on a phone.</p>
+    </div>
+  </div>
+
+  <div class="screen" data-screen="plan">
+    <div class="panel">
+      <div class="hero">
+        <div>
+          <span class="step-no">New plan</span>
+          <p id="replanNote" class="small hidden">These are the answers of the open
+            plan. Change them and suggest again to start a new plan from them.</p>
+          <h2>What should we prep this week?</h2>
+          <p class="soft">Tell us what you feel like and snap your fridge. We suggest
+            a few recipes, priced at Aldi and Giant Eagle.</p>
+        </div>
+        <div>
+          <label class="field">What are you craving?
+            <input id="craving" placeholder="something spicy, Korean, comfort food"></label>
+          <div class="field">
+            <label>What do you already have?</label>
+            <label class="drop" style="margin-top: 6px">
+              <input id="photos" type="file" accept="image/*" multiple
+                     onchange="previewPhotos(this.files)">
+              <b>Add photos of your fridge and cupboards</b><br>
+              <span class="soft small">We spot the ingredients for you</span>
+            </label>
+            <div id="previews" class="previews"></div>
+            <input id="have" style="margin-top: 8px"
+                   placeholder="or type them: rice, eggs, soy sauce">
+          </div>
+          <label class="field">Your cooking experience
+            <input id="experience" placeholder="beginner, comfortable with stir fries"></label>
+          <div class="field">
+            <label for="n_recipes" class="count">How many recipes?
+              <b id="nOut">3</b></label>
+            <input id="n_recipes" type="range" min="1" max="5" value="3"
+                   oninput="setCount(this.value)">
+          </div>
+          <label class="switch field">
+            <input id="live_prices" type="checkbox">
+            <span class="track-ui"></span>
+            <span>Fetch live store prices<br>
+              <span class="soft small">Slower. Off uses typical prices.</span></span>
+          </label>
+          <div class="field">
+            <label>Stages</label>
+            <p class="soft small">This is a test instance. Turn off the stages you
+              want to skip, for example to evaluate only the suggestions. Plan and
+              Pick always run.</p>
+            <label class="switch field"><input id="stage_shop" type="checkbox" checked
+              onchange="render()"><span class="track-ui"></span>
+              <span>Shop<br><span class="soft small">Off also skips building the
+                shopping list.</span></span></label>
+            <label class="switch field"><input id="stage_cook" type="checkbox" checked
+              onchange="render()"><span class="track-ui"></span><span>Cook</span></label>
+            <label class="switch field"><input id="stage_rate" type="checkbox" checked
+              onchange="render()"><span class="track-ui"></span><span>Rate</span></label>
+          </div>
+          <button id="generate" class="dark" onclick="generate()">Suggest 3 recipes</button>
+        </div>
+      </div>
+    </div>
+    <div class="nav" data-nav="plan"></div>
+  </div>
+
+  <div class="screen hidden-screen" data-screen="pick">
+    <div class="section-title"><h2>Pick your recipe</h2>
+      <span class="soft">Compare and choose the one to cook</span></div>
+    <div id="recipes" class="recipes"></div>
+    <div class="nav" data-nav="pick"></div>
+  </div>
+
+  <div class="screen hidden-screen" data-screen="shop">
+    <div class="section-title"><h2>Go shopping</h2>
+      <span id="shopFor" class="soft"></span></div>
+    <div class="split">
+      <div class="panel"><div id="route" class="route"></div></div>
+      <aside class="panel sticky">
+        <h3>Shopping time</h3>
+        <div id="shopTimer"></div>
+        <hr>
+        <label class="field">Receipt total ($)
+          <input id="receipt_total" type="number" step="0.01" placeholder="0.00"
+                 onchange="patch({receipt_total: this.value})"></label>
+        <label class="drop"><input type="file" accept="image/*,.pdf"
+                 onchange="uploadReceipt(this.files[0])">
+          <b>Upload receipt photo</b><br>
+          <span id="receiptPath" class="soft small">optional</span></label>
+      </aside>
+    </div>
+    <div class="nav" data-nav="shop"></div>
+  </div>
+
+  <div class="screen hidden-screen" data-screen="cook">
+    <div class="split">
+      <div id="cookRecipe"></div>
+      <aside class="panel sticky">
+        <h3>Cooking time</h3>
+        <div id="cookTimer"></div>
+      </aside>
+    </div>
+    <div class="nav" data-nav="cook"></div>
+  </div>
+
+  <div class="screen hidden-screen" data-screen="rate">
+    <div class="split">
+      <div class="panel">
+        <h2>How did it go?</h2>
+        <p class="soft">Rate the cooking now and the taste once you have eaten it. You
+          can find this plan again in the menu at the top.</p>
+        <div class="q">How complex was the cooking and prep?</div>
+        <div data-field="complexity"></div>
+        <hr>
+        <div class="q">How much did you enjoy eating it?</div>
+        <div data-field="tastiness"></div>
+        <hr>
+        <div class="q">Did the meal break your diet?</div>
+        <div data-field="diet_violation"></div>
+      </div>
+      <aside id="rateRecipe"></aside>
+    </div>
+    <div class="nav" data-nav="rate"></div>
+  </div>
+</section>
+</main>
+
+<script>
+const SETTINGS = ["name", "user_id", "frequency_days", "n_meals", "budget_min", "budget_max",
+                  "time_min", "time_max", "diet", "zip"];
+const SCALES = {
+  complexity: ["Trivial", "Very easy", "Easy", "Moderate", "Hard", "Very hard"],
+  tastiness: ["Inedible", "Bad", "Neutral", "Okay, but I wouldn't keep cooking it",
+          "I would cook it again", "Amazing"],
+  diet_violation: ["No", "Yes"],
+};
+const ICONS = {
+  clock: '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',
+  cart: '<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/>' +
+        '<circle cx="17" cy="19" r="1.4"/>',
+  cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  bowl: '<path d="M3 11h18a9 9 0 0 1-18 0zM8 7h8"/>',
+  flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1.5 1 2 2 2 3 0-3 1-5 1-7z"/>',
+};
+const STEPS = [["plan", "Plan"], ["pick", "Pick"], ["shop", "Shop"], ["cook", "Cook"],
+               ["rate", "Rate"]];
+let session = null;
+let screen = "plan";
+let choosing = null;  // recipe index while its choice is being saved
+const done = new Set();  // ticked shopping items, only for this visit
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g,
+  c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+const money = x => `$${Number(x).toFixed(2)}`;
+const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+
+async function api(path, body) {
+  const opts = body === undefined ? {} : body instanceof FormData
+    ? {method: "POST", body}
+    : {method: "POST", headers: {"Content-Type": "application/json"},
+       body: JSON.stringify(body)};
+  const res = await fetch(path, opts);
+  if (!res.ok) throw new Error(res.headers.get("content-type").includes("json")
+    ? (await res.json()).error : `${path} failed: ${res.status}`);
+  return res.headers.get("content-type").includes("json") ? res.json() : res.text();
+}
+
+function show(id) {
+  for (const s of ["plan", "settings"]) {
+    document.getElementById(s).classList.toggle("hidden", s !== id);
+    document.getElementById(`tab-${s}`).classList.toggle("on", s === id);
+  }
+}
+
+// The agent reports no progress, so the bar follows the expected duration:
+// linear to 90% at `expected` seconds, then it creeps until the answer arrives.
+let progressTimer = null;
+
+// Only the first, longest wait (generating recipes) gets the game.
+function progress(text, expected, withGame = false) {
+  const status = document.getElementById("status");
+  status.classList.remove("hidden", "error");
+  document.getElementById("statusText").textContent = text;
+  const start = Date.now();
+  clearInterval(progressTimer);
+  const update = () => {
+    const t = (Date.now() - start) / 1000;
+    const frac = t < expected ? 0.9 * t / expected
+      : 0.9 + 0.09 * (1 - Math.exp(-(t - expected) / expected));
+    document.getElementById("progressFill").style.width = `${frac * 100}%`;
+    const left = Math.round(expected - t);
+    document.getElementById("statusEta").textContent =
+      left > 0 ? `about ${left}s left` : "almost done";
+  };
+  update();
+  progressTimer = setInterval(update, 250);
+  document.getElementById("gameWrap").classList.toggle("hidden", !withGame);
+  if (withGame) startGame();
+}
+
+function finish() {
+  clearInterval(progressTimer);
+  stopGame();
+  document.getElementById("progressFill").style.width = "100%";
+  setTimeout(() => document.getElementById("status").classList.add("hidden"), 300);
+}
+
+function fail(e) {
+  clearInterval(progressTimer);
+  stopGame();
+  const status = document.getElementById("status");
+  status.classList.remove("hidden");
+  status.classList.add("error");
+  document.getElementById("statusText").textContent =
+    `Something went wrong, please try again. (${e.message})`;
+}
+
+function setCount(n) {
+  document.getElementById("nOut").textContent = n;
+  document.getElementById("generate").textContent =
+    `Suggest ${n} recipe${n == 1 ? "" : "s"}`;
+}
+
+async function loadSettings() {
+  const s = await api("/api/settings");
+  for (const f of SETTINGS) document.getElementById(f).value = s[f] ?? "";
+  if (!s.user_id) show("settings");
+}
+
+async function saveSettings() {
+  const s = Object.fromEntries(SETTINGS.map(f => [f, document.getElementById(f).value]));
+  await api("/api/settings", s);
+  document.getElementById("saved").textContent = "Saved";
+  show("plan");
+}
+
+async function exportCsv() {
+  const csv = await api("/api/export.csv");
+  await navigator.clipboard.writeText(csv);
+  alert("CSV copied to clipboard");
+}
+
+async function exportBaselines() {
+  const tsv = await api("/api/export_baselines.tsv");
+  await navigator.clipboard.writeText(tsv);
+  alert("Rows copied. Paste them into the Main sheet of Baselines.xlsx");
+}
+
+async function resetAll() {
+  if (!confirm("Delete all plans, settings and photos? This cannot be undone.")) return;
+  await api("/api/reset", {});
+  location.reload();
+}
+
+async function loadSessions(selected) {
+  const list = await api("/api/sessions");
+  document.getElementById("sessionPicker").innerHTML =
+    `<option value="">+ New plan</option>` + list.map(s =>
+      `<option value="${s.id}" ${s.id == selected ? "selected" : ""}>
+       ${esc(s.created_at.slice(0, 10))} · ${esc(s.name)}</option>`).join("");
+}
+
+async function openSession(id) {
+  session = id ? await api(`/api/sessions/${id}`) : null;
+  document.getElementById("sessionPicker").value = id ?? "";
+  done.clear();
+  if (session) {
+    // Fill the plan form, so going back to it shows what this plan asked for.
+    const req = session.request;
+    for (const f of ["craving", "have", "experience", "n_recipes"])
+      document.getElementById(f).value = req[f];
+    setCount(req.n_recipes);
+    document.getElementById("live_prices").checked = req.live_prices;
+    for (const id of ["shop", "cook", "rate"])
+      document.getElementById(`stage_${id}`).checked = req.stages.includes(id);
+  }
+  go(firstOpenStep());
+}
+
+// Steps of the current plan, or of the next one while on the plan screen.
+function stageIds() {
+  const later = session && screen !== "plan" ? session.request.stages
+    : ["shop", "cook", "rate"].filter(
+      id => document.getElementById(`stage_${id}`).checked);
+  return ["plan", "pick", ...later];
+}
+
+// The first step of the current plan that still needs doing.
+function firstOpenStep() {
+  if (!session) return "plan";
+  if (!session.chosen_at) return "pick";
+  const later = stageIds().slice(2);
+  return later.find(id => id === "rate" || !session[`${id}_stop`])
+    ?? later.at(-1) ?? "pick";
+}
+
+// Every step can be revisited. The steps after pick open once a recipe is chosen.
+function reachable(step) {
+  if (step === "plan") return true;
+  if (step === "pick") return !!session;
+  return !!session?.chosen_at && session.request.stages.includes(step);
+}
+
+function navHtml(step) {
+  const labels = {plan: "plan", pick: "recipes", shop: "shopping", cook: "cooking",
+                  rate: "rate"};
+  const ids = stageIds();
+  const i = ids.indexOf(step);
+  const back = i > 0 ? `<button class="ghost" onclick="go('${ids[i - 1]}')">
+    Back: ${labels[ids[i - 1]]}</button>` : "<span></span>";
+  const nextId = ids[i + 1];
+  const next = !nextId ? (session?.chosen_at
+    ? `<button class="dark" onclick="openSession('')">Start a new plan</button>`
+    : "<span></span>")
+    : reachable(nextId) ? `<button class="dark" onclick="go('${nextId}')">
+      Next: ${labels[nextId]}</button>` : "<span></span>";
+  return back + next;
+}
+
+function go(step) {
+  screen = step;
+  render();
+  window.scrollTo({top: 0});
+}
+
+function renderStepper() {
+  const steps = STEPS.filter(([id]) => stageIds().includes(id));
+  const order = steps.map(([id]) => id);
+  const progressAt = order.indexOf(firstOpenStep());
+  document.getElementById("stepper").innerHTML = steps.map(([id, label], i) => {
+    const cls = id === screen ? "on" : i < progressAt ? "done" : "";
+    return `<button class="${cls}" ${reachable(id) ? "" : "disabled"}
+      onclick="go('${id}')"><i>${i < progressAt ? "✓" : i + 1}</i>${label}</button>`;
+  }).join("");
+}
+
+function previewPhotos(files) {
+  document.getElementById("previews").innerHTML = [...files]
+    .map(f => `<img src="${URL.createObjectURL(f)}" alt="${esc(f.name)}">`).join("");
+}
+
+// Re-encode a photo as a JPEG at most 1600px wide, so phone photos stay small.
+async function shrink(file) {
+  const img = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(img.width * scale);
+  canvas.height = Math.round(img.height * scale);
+  canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+  return new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.85));
+}
+
+async function generate() {
+  const btn = document.getElementById("generate");
+  btn.disabled = true;
+  const form = new FormData();
+  for (const f of ["craving", "have", "experience", "n_recipes"])
+    form.append(f, document.getElementById(f).value);
+  const live = document.getElementById("live_prices").checked;
+  form.append("live_prices", live);
+  form.append("stages", JSON.stringify(stageIds().slice(2)));
+  // Measured: about 15s plus 8s per recipe, and live prices add roughly 25s.
+  const n = Number(document.getElementById("n_recipes").value);
+  progress(live ? "Reading your fridge and checking store prices"
+    : "Reading your fridge and picking recipes", 15 + 8 * n + (live ? 25 : 0), true);
+  try {
+    for (const file of document.getElementById("photos").files)
+      form.append("photos", await shrink(file));
+    const {id} = await api("/api/recommend", form);
+    finish();
+    await loadSessions(id);
+    await openSession(id);  // lands on the pick screen
+  } catch (e) {
+    fail(e);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function choose(index) {
+  // Show only the picked recipe right away, and bring back the others on failure.
+  choosing = index;
+  render();
+  // Without the shop stage there is no shopping list to wait for.
+  const shop = session.request.stages.includes("shop");
+  if (shop) progress("Planning your shopping route", session.request.live_prices ? 45 : 25);
+  try {
+    session = await api(`/api/sessions/${session.id}/choose`, {index});
+  } catch (e) {
+    fail(e);
+    return;
+  } finally {
+    choosing = null;
+    render();
+  }
+  if (shop) finish();
+  await loadSessions(session.id);
+  go(firstOpenStep());
+}
+
+async function patch(fields) {
+  session = await api(`/api/sessions/${session.id}`, fields);
+  render();
+}
+
+async function uploadReceipt(file) {
+  const form = new FormData();
+  form.append("receipt", file);
+  session = await api(`/api/sessions/${session.id}/receipt`, form);
+  render();
+}
+
+function recipeHead(r, tag) {
+  const n = r.nutrition_per_meal;
+  return `<div class="top">
+      <span class="tag">${tag}</span>
+      <h3>${esc(r.name)}</h3>
+      <p class="summary">${esc(r.summary)}</p>
+    </div>
+    <div class="stats">
+      <div class="stat">${icon("bowl")}<b>${r.portions ?? "–"}</b><span>portions</span></div>
+      <div class="stat">${icon("clock")}<b>${r.cook_time_min}</b><span>min cook</span></div>
+      <div class="stat">${icon("cart")}<b>${r.shop_time_min}</b><span>min shop</span></div>
+      <div class="stat">${icon("cash")}<b>${money(r.cost_usd)}</b><span>total</span></div>
+      <div class="stat">${icon("flame")}<b>${n.calories}</b><span>kcal/meal</span></div>
+    </div>`;
+}
+
+function nutrition(r) {
+  const n = r.nutrition_per_meal;
+  const kcal = n.protein_g * 4 + n.carbs_g * 4 + n.fat_g * 9;
+  const pct = g => `${(100 * g / kcal).toFixed(1)}%`;
+  return `<div class="macros">
+      <div class="bar"><div class="p" style="width:${pct(n.protein_g * 4)}"></div>
+        <div class="c" style="width:${pct(n.carbs_g * 4)}"></div>
+        <div class="f" style="width:${pct(n.fat_g * 9)}"></div></div>
+      <div class="legend"><span><i class="dot p"></i>Protein ${n.protein_g}g</span>
+        <span><i class="dot c"></i>Carbs ${n.carbs_g}g</span>
+        <span><i class="dot f"></i>Fat ${n.fat_g}g</span></div>
+    </div>
+    <div class="fit">${esc(r.diet_fit)}</div>`;
+}
+
+// The picked recipe while its shopping list is being planned.
+function chosenCard(r) {
+  return `<article class="recipe chosen">
+    ${recipeHead(r, "Your pick")}
+    <div class="wide">
+      <div class="side"><h4>Nutrition per meal</h4>${nutrition(r)}</div>
+      <div><h4>Recipe · ${r.steps.length} steps</h4>
+        <ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
+    </div>
+  </article>`;
+}
+
+// Cook screen: the recipe to follow, with large readable steps.
+function cookCard(r) {
+  return `<article class="recipe chosen">
+    ${recipeHead(r, "Cooking")}
+    <div class="body">
+      <h4 class="step-no">Recipe · ${r.steps.length} steps</h4>
+      <ol class="steps big">${r.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+      <details><summary>Nutrition per meal</summary>
+        <div style="margin-top: 10px">${nutrition(r)}</div></details>
+    </div>
+  </article>`;
+}
+
+function recipeCard(r, i) {
+  return `<article class="recipe">
+    ${recipeHead(r, `Option ${i + 1}`)}
+    <div class="body">
+      ${nutrition(r)}
+      ${buyList(r)}
+      <details><summary>Recipe · ${r.steps.length} steps</summary>
+        <ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+      </details>
+      ${i === session.chosen && session.chosen_at
+        ? `<button class="cta" onclick="go(firstOpenStep())">Your pick, continue</button>`
+        : `<button class="cta dark" onclick="choose(${i})">${session.chosen_at
+          ? "Cook this instead" : "Cook this"}</button>`}
+    </div>
+  </article>`;
+}
+
+function buyList(r, open = false) {
+  return `<details ${open ? "open" : ""}>
+    <summary>To buy · ${r.ingredients_to_buy.length} items</summary>
+    <ul class="list">${r.ingredients_to_buy.map(x => `<li>
+      <span>${esc(x.item)} <span class="soft">${esc(x.quantity)}</span><br>
+        <span class="est">${esc(x.store)}${
+          x.price_source === "estimated" ? " · estimated" : ""}</span></span>
+      <span>${money(x.price_usd)}</span></li>`).join("")}</ul>
+  </details>`;
+}
+
+// Rate screen: everything from the pick screen, to refer to while rating.
+function refCard(r) {
+  return `<article class="recipe">
+    ${recipeHead(r, "Your pick")}
+    <div class="body">
+      ${nutrition(r)}
+      ${buyList(r, true)}
+      <details open><summary>Recipe · ${r.steps.length} steps</summary>
+        <ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+      </details>
+    </div>
+  </article>`;
+}
+
+function routeHtml(sh) {
+  return sh.stores.map((s, i) => `<div class="store">
+      <div class="num">${i + 1}</div>
+      <div>
+        <div class="head"><h3>${esc(s.store)}</h3>
+          <span class="soft small">${esc(s.address)}</span></div>
+        <ul class="list check">${s.items.map((x, j) => {
+          const key = `${i}-${j}`;
+          return `<li class="${done.has(key) ? "done" : ""}" onclick="tick('${key}')">
+            <span class="box"></span>
+            <span>${esc(x.item)} <span class="soft">${esc(x.quantity)}</span></span>
+            <span class="price">${money(x.price_usd)}</span></li>`;
+        }).join("")}</ul>
+        <div class="soft small" style="text-align: right">Subtotal
+          ${money(s.subtotal_usd)}</div>
+      </div>
+    </div>`).join("") + `<div class="total"><span>${esc(sh.route_note)}</span>
+      <b>${money(sh.total_usd)}</b></div>`;
+}
+
+function tick(key) {
+  done.has(key) ? done.delete(key) : done.add(key);
+  document.getElementById("route").innerHTML = routeHtml(session.shopping);
+}
+
+function timer(name) {
+  const start = session[`${name}_start`], stop = session[`${name}_stop`];
+  const label = name === "shop" ? "shopping" : "cooking";
+  const button = !start
+    ? `<button class="dark" onclick="patch({${name}_start: new Date().toISOString()})">
+       Start ${label}</button>`
+    : !stop ? `<button onclick="patch({${name}_stop: new Date().toISOString()})">
+       Stop ${label}</button>` : `<span class="soft small">Done</span>`;
+  return `<div class="clock" data-start="${start ?? ""}" data-stop="${stop ?? ""}">
+          00:00</div>${button}`;
+}
+
+function likert(el) {
+  const field = el.dataset.field;
+  const labels = SCALES[field];
+  const value = session[field];
+  el.innerHTML = `<div class="likert">${labels.map((l, v) =>
+    `<button class="${value == v ? "on" : ""}"
+      onclick="patch({${field}: ${v}})">${v}<small>${l}</small></button>`).join("")}
+    </div>`;
+}
+
+function render() {
+  if (!reachable(screen)) screen = firstOpenStep();
+  document.querySelectorAll(".screen").forEach(el =>
+    el.classList.toggle("hidden-screen", el.dataset.screen !== screen));
+  renderStepper();
+  document.querySelectorAll("[data-nav]").forEach(el =>
+    el.innerHTML = navHtml(el.dataset.nav));
+  document.getElementById("replanNote").classList.toggle("hidden", !session);
+  if (!session) return;
+  const wrap = document.getElementById("recipes");
+  wrap.classList.toggle("decided", choosing !== null);
+  wrap.innerHTML = choosing !== null ? chosenCard(session.recipes[choosing])
+    : session.recipes.map(recipeCard).join("");
+  if (!session.chosen_at) return;
+  const r = session.recipes[session.chosen];
+  document.getElementById("shopFor").textContent =
+    `for ${r.name}${r.portions ? `, ${r.portions} portions` : ""}`;
+  document.getElementById("route").innerHTML =
+    session.shopping ? routeHtml(session.shopping) : "";
+  document.getElementById("cookRecipe").innerHTML = cookCard(r);
+  document.getElementById("rateRecipe").innerHTML = refCard(r);
+  document.getElementById("shopTimer").innerHTML = timer("shop");
+  document.getElementById("cookTimer").innerHTML = timer("cook");
+  document.getElementById("receipt_total").value = session.receipt_total ?? "";
+  document.getElementById("receiptPath").textContent =
+    session.receipt_path ? `Uploaded ${session.receipt_path}` : "optional";
+  document.querySelectorAll("[data-field]").forEach(likert);
+  tickClocks();
+}
+
+function tickClocks() {
+  document.querySelectorAll(".clock").forEach(el => {
+    if (!el.dataset.start) return;
+    const end = el.dataset.stop ? new Date(el.dataset.stop) : new Date();
+    const s = Math.floor((end - new Date(el.dataset.start)) / 1000);
+    el.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${
+      String(s % 60).padStart(2, "0")}`;
+  });
+}
+setInterval(tickClocks, 1000);
+
+render();
+loadSettings();
+loadSessions();
+</script>
+
+<script>
+// A tiny top-down lane runner to play while the agent works. Dodge trains, jump
+// over barriers, grab carrots. Speeds up over time.
+const GAME_W = 96, GAME_H = 112, LANE_X = [24, 48, 72], PLAYER_Y = 90;
+const COLORS = {W: "#ffffff", S: "#f1c9a5", K: "#4C4541", I: "#4C4541",
+                O: "#e8893a", G: "#7d8f3c", M: "#F2C46A"};
+const CHEF = ["..WWWW..", ".WWWWWW.", "..WWWW..", "..SSSS..", "..SKSK..",
+              "..SSSS..", ".IIIIII.", "I.IIII.I", "..I..I..", "..I..I.."];
+const CARROT = [".G.G.", "..G..", ".OOO.", ".OOO.", "..O..", "..O.."];
+let game = null;
+
+function bestScore() {
+  try { return Number(localStorage.getItem("runnerBest") ?? 0); } catch { return 0; }
+}
+
+function saveBest(score) {
+  try { localStorage.setItem("runnerBest", String(score)); } catch {}
+}
+
+function startGame() {
+  if (game && !game.stopped) return;
+  const ctx = document.getElementById("game").getContext("2d");
+  game = {ctx, stopped: false, last: performance.now()};
+  resetGame();
+  requestAnimationFrame(gameLoop);
+}
+
+function resetGame() {
+  Object.assign(game, {lane: 1, x: LANE_X[1], jump: 0, items: [], score: 0,
+                       t: 0, spawnIn: 0.5, over: false,
+                       best: Math.max(game.best ?? 0, bestScore())});
+}
+
+function stopGame() {
+  if (game) game.stopped = true;
+}
+
+function sprite(ctx, rows, x, y, scale = 1) {
+  rows.forEach((row, j) => [...row].forEach((ch, i) => {
+    if (ch === ".") return;
+    ctx.fillStyle = COLORS[ch];
+    ctx.fillRect(x + i * scale, y + j * scale, scale, scale);
+  }));
+}
+
+function gameLoop(now) {
+  if (game.stopped) return;
+  const dt = Math.min(0.05, (now - game.last) / 1000);
+  game.last = now;
+  if (!game.over) stepGame(dt);
+  drawGame();
+  requestAnimationFrame(gameLoop);
+}
+
+function stepGame(dt) {
+  const g = game;
+  g.t += dt;
+  const speed = Math.min(150, 45 + g.t * 3);
+  g.score += dt * 10;
+  g.jump = Math.max(0, g.jump - dt);
+  g.x += (LANE_X[g.lane] - g.x) * Math.min(1, dt * 18);
+  // Spawn: trains never in all lanes at once near the top, so a path stays open.
+  g.spawnIn -= dt;
+  if (g.spawnIn <= 0) {
+    g.spawnIn = (0.55 + Math.random() * 0.5) * 60 / speed;
+    const lane = Math.floor(Math.random() * 3);
+    const roll = Math.random();
+    const trainsNearTop = g.items.filter(it => it.kind === "train" && it.y < 30).length;
+    const kind = roll < 0.35 && trainsNearTop < 1 ? "train"
+      : roll < 0.65 ? "barrier" : "carrot";
+    const h = {train: 34, barrier: 5, carrot: 6}[kind];
+    g.items.push({kind, lane, y: -h, h});
+  }
+  for (const it of g.items) it.y += speed * dt;
+  g.items = g.items.filter(it => it.y < GAME_H + 4);
+  // Collisions with whatever shares the player's lane and rows.
+  const lane = LANE_X.indexOf(LANE_X.reduce((a, b) =>
+    Math.abs(b - g.x) < Math.abs(a - g.x) ? b : a));
+  for (const it of g.items) {
+    if (it.lane !== lane || it.y + it.h < PLAYER_Y || it.y > PLAYER_Y + 10) continue;
+    if (it.kind === "carrot") { g.score += 10; it.y = GAME_H + 10; continue; }
+    if (it.kind === "barrier" && g.jump > 0) continue;
+    g.over = true;
+    if (Math.floor(g.score) > g.best) { g.best = Math.floor(g.score); saveBest(g.best); }
+  }
+}
+
+function drawGame() {
+  const {ctx, items, t} = game;
+  ctx.fillStyle = "#efe2c4";
+  ctx.fillRect(0, 0, GAME_W, GAME_H);
+  // Rails with scrolling sleepers.
+  const offset = (t * Math.min(150, 45 + t * 3)) % 8;
+  for (const x of LANE_X) {
+    ctx.fillStyle = "#d9c9a3";
+    for (let y = -8 + offset; y < GAME_H; y += 8) ctx.fillRect(x - 9, y, 18, 2);
+    ctx.fillStyle = "#AEAC78";
+    ctx.fillRect(x - 7, 0, 1, GAME_H);
+    ctx.fillRect(x + 6, 0, 1, GAME_H);
+  }
+  for (const it of items) {
+    const x = LANE_X[it.lane];
+    if (it.kind === "train") {
+      ctx.fillStyle = "#4C4541";
+      ctx.fillRect(x - 9, it.y, 18, it.h);
+      ctx.fillStyle = "#F2C46A";
+      ctx.fillRect(x - 6, it.y + 3, 4, 3);
+      ctx.fillRect(x + 2, it.y + 3, 4, 3);
+      ctx.fillRect(x - 6, it.y + 12, 12, 1);
+    } else if (it.kind === "barrier") {
+      for (let i = 0; i < 18; i += 2) {
+        ctx.fillStyle = i % 4 ? "#4C4541" : "#F2C46A";
+        ctx.fillRect(x - 9 + i, it.y, 2, it.h);
+      }
+    } else {
+      sprite(ctx, CARROT, x - 2, it.y);
+    }
+  }
+  // Player, raised with a shadow while jumping.
+  const lift = game.jump > 0 ? Math.sin(Math.PI * game.jump / 0.6) * 7 : 0;
+  ctx.fillStyle = "rgba(76, 69, 65, .25)";
+  ctx.fillRect(Math.round(game.x) - 4, PLAYER_Y + 10, 8, 2);
+  sprite(ctx, CHEF, Math.round(game.x) - 4, Math.round(PLAYER_Y - lift));
+  ctx.fillStyle = "#4C4541";
+  ctx.font = "8px monospace";
+  ctx.textAlign = "left";
+  ctx.fillText(String(Math.floor(game.score)), 3, 9);
+  ctx.textAlign = "right";
+  ctx.fillText(`best ${game.best}`, GAME_W - 3, 9);
+  if (game.over) {
+    ctx.fillStyle = "rgba(252, 240, 218, .85)";
+    ctx.fillRect(0, 40, GAME_W, 30);
+    ctx.fillStyle = "#4C4541";
+    ctx.textAlign = "center";
+    ctx.fillText("CRASH!", GAME_W / 2, 52);
+    ctx.fillText("tap or space", GAME_W / 2, 64);
+  }
+}
+
+function gameInput(action) {
+  if (!game || game.stopped) return;
+  if (game.over) { if (action === "jump") resetGame(); return; }
+  if (action === "left") game.lane = Math.max(0, game.lane - 1);
+  if (action === "right") game.lane = Math.min(2, game.lane + 1);
+  if (action === "jump" && game.jump === 0) game.jump = 0.6;
+}
+
+document.addEventListener("keydown", e => {
+  if (!game || game.stopped || e.target.matches("input, textarea, select")) return;
+  const action = {ArrowLeft: "left", a: "left", ArrowRight: "right", d: "right",
+                  ArrowUp: "jump", w: "jump", " ": "jump"}[e.key];
+  if (!action) return;
+  e.preventDefault();
+  gameInput(action);
+});
+
+let touchStart = null;
+const canvas = document.getElementById("game");
+canvas.addEventListener("touchstart", e => {
+  touchStart = [e.touches[0].clientX, e.touches[0].clientY];
+}, {passive: true});
+canvas.addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - touchStart[0];
+  const dy = e.changedTouches[0].clientY - touchStart[1];
+  gameInput(Math.abs(dx) > 20 && Math.abs(dx) > Math.abs(dy)
+    ? (dx < 0 ? "left" : "right") : "jump");
+  e.preventDefault();
+});
+canvas.addEventListener("click", () => gameInput("jump"));
+</script>
+</body>
+</html>

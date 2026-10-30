@@ -1,8 +1,9 @@
 # Nutritional value of the baseline recipes
 
 This folder computes the **"Nutritional value"** column of the baselines sheet: the
-**UK Ofcom / FSA Nutrient Profiling Model (NPM 2004-05) score** of each of the 40 recipes
-(4 users x 5 scenarios x 2 baselines: Google Search and a zero-shot LLM).
+**UK Ofcom / FSA Nutrient Profiling Model (NPM 2004-05) score** of each of the 60 recipes
+(4 users x 5 scenarios x 3 methods: Google Search, a zero-shot LLM, and our Meal Prep Advisor).
+Sheet rows 3-42 are the baselines and rows 45-64 the Meal Prep Advisor, as in `Baselines_10_29.xlsx`.
 
 The score is computed per 100 g of the recipe as eaten. **Lower is healthier.** A food that
 scores 4 or more is classified "less healthy" by the model.
@@ -18,7 +19,7 @@ pip install -r requirements.txt
 python test_npm_score.py          # 9 tests, incl. the six worked examples of the official guidance
 python build_usda_table.py        # only needed once: downloads USDA data, writes data/usda_*.csv
 python compute_nutrition.py       # writes output/
-python fill_excel.py              # writes the scores into column K of ../../Baselines.xlsx
+python fill_excel.py              # writes the scores into column K of ../../Baselines_10_29.xlsx
 ```
 
 `data/usda_per100g.csv` and `data/usda_portions.csv` are committed, so `compute_nutrition.py`
@@ -85,6 +86,11 @@ The recipe text in the sheet is free text, so each recipe was read and transcrib
 9. **Deep-frying oil** that is poured off: 10 % of the raw weight of the fried food is counted as absorbed.
    Egg washes, dredges and marinades are counted in full.
 10. **Bone-in chicken:** 68 % of the weight is taken as edible (about a third of a cut-up chicken is bone).
+    The same share is used for the one bone-in pork shoulder (bone and trimmed fat removed).
+11. **Meal Prep Advisor recipes** list amounts to buy as well as amounts in the steps. The amount in the steps
+    is used if there is one. Otherwise the amount bought is used for food bought for this dish by weight or count
+    (meat, vegetables, grains, pulses, cans). A whole bottle, jar or bunch of a sauce, oil, spice or herb whose amount
+    the steps do not give is left out, like "salt to taste".
 
 Assumptions that apply to one recipe (the weight of "a bunch", a stand-in ingredient) are in the `note`
 column of `recipes.csv` and under "Recipe-specific assumptions" in the report.

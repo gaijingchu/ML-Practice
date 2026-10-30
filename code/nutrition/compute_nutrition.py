@@ -1,9 +1,10 @@
-"""Score every baseline recipe with the UK Ofcom Nutrient Profiling Model.
+"""Score every recipe of the evaluation with the UK Ofcom Nutrient Profiling Model.
 
 Inputs (data/):
     usda_per100g.csv    built by build_usda_table.py from USDA FoodData Central
     foods.csv           ingredient key -> USDA entry (or a documented custom entry), unit weights, FVN class
-    recipes.csv         one line per ingredient of each recipe (sheet row 3..42), with quantity and unit
+    recipes.csv         one line per ingredient of each recipe, with quantity and unit. Sheet rows 3..42 are
+                        the two baselines, rows 45..64 the Meal Prep Advisor (Baselines_10_29.xlsx)
     recipe_titles.csv   sheet row -> dish name
 
 Outputs (output/):
@@ -12,7 +13,7 @@ Outputs (output/):
     nutrition_report.md         the same results as a readable report
 
 Usage:
-    python compute_nutrition.py [--xlsx ../../Baselines.xlsx]
+    python compute_nutrition.py [--xlsx ../../Baselines_10_29.xlsx]
 The spreadsheet is only read for the user / method / scenario labels.
 """
 import argparse
@@ -27,7 +28,8 @@ DATA, OUT = HERE / "data", HERE / "output"
 NUTRIENTS = ["energy_kj", "sat_fat_g", "sugars_g", "sodium_mg", "fibre_g", "protein_g"]
 MASS_G = {"g": 1.0, "kg": 1000.0, "oz": 28.3495, "lb": 453.592}
 VOLUME_TSP = {"tsp": 1.0, "tbsp": 3.0, "fl_oz": 6.0, "cup": 48.0, "ml": 48.0 / 236.588}
-FIRST_ROW, LAST_ROW = 3, 42
+ROWS = list(range(3, 43)) + list(range(45, 65))     # baselines, then the Meal Prep Advisor
+METHODS = ("Google Search", "Zero-shot LLM", "Meal Prep Advisor")
 
 # Which ingredient lines each variant counts. "base" is the reported score.
 VARIANTS = {
@@ -117,7 +119,7 @@ def load_recipes(foods):
         recipes[row].append(dict(row=row, role=r["role"], food=r["food"], qty=r["qty"], unit=r["unit"], grams=grams,
                                  fvn_share=share, dried=dried, composite=food["composite"] and r["fvn"] == "",
                                  text=r["text"], note=r["note"]))
-    assert sorted(recipes) == list(range(FIRST_ROW, LAST_ROW + 1)), "every sheet row needs a recipe"
+    assert sorted(recipes) == ROWS, "every sheet row needs a recipe"
     return recipes, excluded
 
 
@@ -160,9 +162,12 @@ def sheet_labels(xlsx):
     try:
         import openpyxl
         ws = openpyxl.load_workbook(xlsx, read_only=True)["Main"]
-        for i, row in enumerate(ws.iter_rows(min_row=FIRST_ROW, max_row=LAST_ROW, max_col=4, values_only=True), FIRST_ROW):
+        for i in ROWS:
+            row = [ws.cell(i, c).value for c in range(1, 5)]
             method = (row[3] or "").strip()
-            labels[i] = dict(user=row[1] or "", method="Google Search" if method.startswith("Google") else "Zero-shot LLM",
+            method = ("Google Search" if method.startswith("Google")
+                      else "Meal Prep Advisor" if method.startswith("Meal Prep") else "Zero-shot LLM")
+            labels[i] = dict(user=row[1] or "", method=method,
                              scenario=(row[2] or "").strip().strip('"“”'))
     except Exception as exc:                      # the scores do not depend on the sheet
         print(f"note: labels not read from {xlsx} ({exc})")
@@ -229,24 +234,24 @@ def write_report(results, recipes, excluded, foods, labels, titles):
         "C = points for fruit/veg/nuts + fibre + protein; score = A - C.\n")
 
     if labels:
-        add("## By baseline\n")
+        add("## By method\n")
         add("| Method | Recipes | Mean score | Median | Min | Max | Classified less healthy |")
         add("|---|---|---|---|---|---|---|")
-        for method in ("Google Search", "Zero-shot LLM"):
+        for method in METHODS:
             s = sorted(results[row]["base"]["res"].score for row in results if labels[row]["method"] == method)
             n = len(s)
             med = (s[n // 2] + s[(n - 1) // 2]) / 2
             lh = sum(x >= 4 for x in s)
             add(f"| {method} | {n} | {sum(s) / n:.2f} | {med:g} | {s[0]} | {s[-1]} | {lh} of {n} |")
-        add("\n| User | Google Search (mean) | Zero-shot LLM (mean) |")
-        add("|---|---|---|")
+        add("\n| User | " + " | ".join(f"{m} (mean)" for m in METHODS) + " |")
+        add("|---|---|---|---|")
         for user in dict.fromkeys(labels[row]["user"] for row in sorted(results)):
             cells = []
-            for method in ("Google Search", "Zero-shot LLM"):
+            for method in METHODS:
                 s = [results[row]["base"]["res"].score for row in results
                      if labels[row]["user"] == user and labels[row]["method"] == method]
                 cells.append(f"{sum(s) / len(s):.1f}")
-            add(f"| {user} | {cells[0]} | {cells[1]} |")
+            add(f"| {user} | " + " | ".join(cells) + " |")
         add("")
 
     add("## Points breakdown\n")
@@ -328,7 +333,7 @@ def write_report(results, recipes, excluded, foods, labels, titles):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--xlsx", default=str(HERE.parent.parent / "Baselines.xlsx"))
+    ap.add_argument("--xlsx", default=str(HERE.parent.parent / "Baselines_10_29.xlsx"))
     args = ap.parse_args()
 
     foods = load_foods()

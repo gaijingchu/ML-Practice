@@ -1,9 +1,28 @@
-# Meal Prep Advisor: baselines
+# Meal Prep Advisor
 
 Team J2IS (Jeremy, Jingchu, Ignacy, Souraja), 10-718.
 
-This repository holds the baselines assignment: the data we collected, the code that turns it into
-results, and the writeup.
+This repository holds two assignments: our ML solution compared with the baselines (first section), and the
+baselines assignment it builds on (second section).
+
+## ML solution vs. baselines
+
+| Path | What it is |
+|---|---|
+| [`report_ml/ml_writeup.pdf`](report_ml/ml_writeup.pdf) | The writeup (LaTeX source next to it) |
+| [`meal-prep-advisor/`](meal-prep-advisor/) | The agent: a web app in which a foundation model with tools plans meal preps. How to run it is in its [README](meal-prep-advisor/README.md) |
+| [`Baselines_10_29.xlsx`](Baselines_10_29.xlsx) | The final data: 60 runs = 20 scenarios x 3 methods (Google Search, zero-shot DeepSeek, our agent), and each user's preference weights (sheet *Preferences*) |
+| [`code/evaluation/`](code/evaluation/) | Compares the agent with the baselines: scorecard, per-scenario Pareto comparison, preference score, figure |
+| [`results_ml/`](results_ml/) | The results: [`RESULTS.md`](results_ml/RESULTS.md) and the same tables as CSV |
+| [`code/nutrition/`](code/nutrition/) | The Ofcom nutrition score, now for all 60 recipes (rule 11 in its README covers the agent's recipes) |
+
+```bash
+cd code/nutrition && python compute_nutrition.py    # Ofcom score of all 60 recipes
+cd ../evaluation && python analyze.py               # results_ml/, report_ml/generated, report_ml/figures
+cd ../../report_ml && pdflatex ml_writeup.tex && pdflatex ml_writeup.tex
+```
+
+## Baselines
 
 | Path | What it is |
 |---|---|
@@ -21,8 +40,7 @@ pip install -r code/nutrition/requirements.txt matplotlib
 
 cd code/nutrition
 python test_npm_score.py        # the model reproduces the six worked examples of the official guidance
-python compute_nutrition.py     # scores all 40 recipes -> output/
-python fill_excel.py            # writes the scores into column K of Baselines.xlsx
+python compute_nutrition.py     # scores all recipes -> output/
 
 cd ../results
 python analyze_baselines.py     # scorecard, Pareto comparison, figure -> results/, report/generated, report/figures

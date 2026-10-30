@@ -1,0 +1,8 @@
+metric,unit,better,mean_google,mean_deepseek,mean_advisor,advisor_vs_google_win_tie_loss,advisor_vs_deepseek_win_tie_loss,deepseek_vs_google_win_tie_loss
+Grocery shopping time,min,lower,37.75,37.7,33.75,10/2/8,11/4/5,6/3/11
+Meal preparation time,min,lower,39.05,42.875,65.5,5/1/14,3/2/15,6/1/13
+Price,US$,lower,34.525,39.338,27.36,11/0/9,13/0/7,6/0/14
+Tastiness,0-5,higher,3.225,3.325,3.75,11/4/5,12/2/6,7/6/7
+Nutritional value,Ofcom score,lower,0.4,-2.1,-4.6,19/1/0,15/1/4,17/2/1
+Diet violation,0/1,lower,0.05,0.0,0.0,1/19/0,0/20/0,1/19/0
+Time to decision,min,lower,2.973,1.504,1.837,16/0/4,11/0/9,18/0/2

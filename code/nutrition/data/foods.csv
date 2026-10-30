@@ -73,7 +73,7 @@ carrot,170393,,1,medium=61;cup=128;cup_grated=110;cup_sliced=122,,,,,,,,
 cucumber,168409,,1,each=201;small=158;cup=120,,,,,,,,"USDA: medium 201 g, small 158 g (FDC 169225); 1 cup = 120 g (FNDDS)"
 mushroom,169251,,1,cup=70,,,,,,,,
 parsley,170416,,1,cup=60;tbsp=3.8,,,,,,,,
-celery,169988,,1,stalk=40,,,,,,,,
+celery,169988,,1,stalk=40;bunch=450,,,,,,,,a bunch (about 9 stalks) taken as 450 g
 zucchini,169291,,1,medium=196,,,,,,,,
 tomato_raw,170457,,1,cup_cherry=149;pint_cherry=298;medium=123;plum=62,,,,,,,,1 pint cherry tomatoes = 2 cups = 298 g
 tomatoes_crushed_canned,170501,,1,cup=242,,,,,,,,
@@ -96,7 +96,7 @@ corn_canned_drained,169214,,1,cup=164;can15=264,,,,,,,,"USDA: a 12-oz can yields
 baby_corn,,,1,cup=150,,108.8,0.0,3.04,226,1.7,1.3,"USDA Branded Foods FDC 2597854 (canned whole baby corn, drained, 26 kcal); 1 cup taken as 150 g"
 avocado,171705,,1,each=150;large=201,,,,,,,,"1 fruit = 150 g (FNDDS); large = 201 g (USDA 'avocado, NS as to variety')"
 lemon_juice,167747,,1,cup=244;lemon=48,,,,,,,,USDA: 1 lemon yields 48 g juice
-lime_juice,168156,,1,cup=242,,,,,,,,
+lime_juice,168156,,1,cup=242;lime=44,,,,,,,,USDA: 1 lime yields 44 g juice
 orange_juice,169098,,1,cup=248,,,,,,,,
 lemon_peel,167749,,1,tbsp=6,,,,,,,,zest of one lemon taken as 1 tbsp
 orange_peel,169103,,1,tbsp=6,sugars_g=4.17,,,,,,,"zest of one orange taken as 2 tbsp; sugars not reported, lemon-peel value used"
@@ -172,3 +172,21 @@ ginger_ground,170926,,0,tsp=1.8,,,,,,,,
 poppy_seed,171330,,0,tbsp=8.8,,,,,,,,
 mustard_seed,170929,,0,tbsp=6.3,,,,,,,,USDA lists ground mustard seed only
 sesame_seeds,170150,,0,tbsp=9,,,,,,,,
+rice_brown_dry,169704,169703,0,cup=185,,,,,,,,dry brown rice entered at its cooked weight: grams x kJ(raw)/kJ(cooked) = x 2.98
+lentils_dry,172421,172420,1,cup=192,,,,,,,,"dry brown or green lentils boiled and drained, entered at their cooked weight (x 3.02); a pulse, counts as FVN"
+lentils_raw,172420,,1,cup=192,,,,,,,,"dry lentils used with an explicit cooking-liquid line; a pulse, counts as FVN"
+lentils_red_raw,174284,,1,cup=192,sugars_g=2.03,,,,,,,"red lentils used with an explicit cooking-liquid line. Sugars not reported for red lentils: value of 'Lentils, raw' (FDC 172420)"
+sweet_potato,168482,,1,medium=130;large=180,,,,,,,,"raw weight. Counted as a vegetable: the model leaves out potatoes, and we count sweet potato as a vegetable, as UK 5 A Day does"
+kale,168421,,1,,,,,,,,,
+tilapia,175176,,0,,,,,,,,,
+polenta_prepared,2708374,,0,,,,,,,,,"ready-made tube polenta: FNDDS 'Cornmeal mush, no added fat'"
+pork_shoulder_lean,167845,,0,,sugars_g=0,,,,,,,"fat trimmed, so lean-only values; sugars not reported, fresh meat contains none"
+wonton_wrappers,172802,,0,each=5.67,sugars_g=0.27,,,,,,,dumpling wrappers: a 10-oz pack of 50 gives 5.67 g each. Sugars not reported: value of white wheat flour (FDC 168894)
+green_beans_frozen,169963,,1,,,,,,,,,steamed from frozen
+coconut_milk_light,,,0,,,259.7,5.71,0.90,4.05,0.59,0.62,"custom: light canned coconut milk taken as coconut milk (FDC 170172, the USDA entry with all six nutrients) diluted to about 62 kcal per 100 g, i.e. every value x 0.27 (a typical light label: 50 kcal per 80 ml)"
+chickpeas_canned_drained,173801,,1,can15=254;cup=152,,,,,,,,"canned chickpeas, drained and rinsed (regular, salted)"
+black_beans_nosalt_drained,173735,,1,can15=254,,,,,,,,"no-salt-added canned black beans, drained: 'cooked, boiled, without salt'; a 15-oz can drains to 254 g (USDA figure for canned chickpeas)"
+corn_canned_nosalt,169345,,1,can15=264,,,,,,,,"no-salt-added canned corn, drained: USDA lists solids and liquids only; drained weight as for corn_canned_drained"
+tomatoes_diced_canned_nosalt,170138,,1,,,,,,,,,
+yogurt_greek_lowfat,170903,,0,cup=245,,,,,,,,cup weight as for yogurt_greek_nonfat
+farro_dry,169746,169745,0,,sat_fat_g=0.152;sugars_g=2.56,,,,,,,"dry farro entered at its cooked weight (x 2.67), with 'Spelt' as the USDA stand-in. Fills as for farro_cooked"

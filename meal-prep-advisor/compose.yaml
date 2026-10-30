@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      # The container is the sandbox, so the agent may run curl without approval.
+      DSH_PERMISSION_MODE: danger-full-access
+    volumes:
+      - ./data:/app/data
+      # Mounted so edits apply without a rebuild.
+      - ./PREFERENCES.md:/app/PREFERENCES.md:ro

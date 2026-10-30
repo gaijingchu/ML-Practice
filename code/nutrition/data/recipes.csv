@@ -624,3 +624,201 @@ row,role,qty,unit,food,fvn,text,note
 42,excluded,,,,,"Salt, pepper, chili flakes to taste","to taste / pinch, no quantity"
 42,excluded,,,,,"Optional add-ins: handful of spinach, diced zucchini, or roasted red peppers",no quantity given
 42,excluded,,,,,salted water for boiling the gnocchi; splash of water,cooking water that is drained off
+45,main,2.5,lb,chicken_breast,,"Chicken breast, boneless skinless (2.5 lb)",
+45,main,2.5,cup,rice_brown_dry,,Cook brown rice with 5 cups water,rice amount not stated in the steps: 2.5 cups dry implied by 5 cups water at the usual 2:1 (the 2 lb bag is the package bought)
+45,main,2.5,lb,broccoli,,Broccoli crowns (2.5 lb),
+45,excluded,,,,,Sear chicken in batches in hot oiled skillet,no quantity given
+45,excluded,,,,,"Mix soy sauce, vinegar, sesame oil, grated ginger and minced garlic for sauce",no quantities in the steps; bottles and a ginger root bought
+45,excluded,,,,,top with sliced green onions,no quantity given
+45,excluded,,,,,steam in same pan with 2 tbsp water,water that only steams
+46,main,3,lb,chicken_thigh,,Boneless skinless chicken thighs (3 lb pack),
+46,main,1,lb,polenta_prepared,,Quick-cooking polenta (tube or dry) (1 lb (tube)),first-listed form: tube polenta
+46,main,3,medium,bell_pepper_red,,"Bell peppers (red + green, 3-count bag) (2 bags)",6 peppers bought and all sliced: 3 red and 3 green assumed
+46,main,3,medium,bell_pepper_green,,"Bell peppers (red + green, 3-count bag) (2 bags)",
+46,main,28,oz,tomatoes_crushed_canned,,Crushed tomatoes (28 oz can),
+46,main,1,large,onion,,Yellow onion (1 large),
+46,excluded,,,,,"garlic, olive oil for searing, salt and rosemary",no quantities in the steps
+47,main,925.3,g,chicken_thigh,,"bone-in chicken thighs (skin-on, trim at home) (3 lb)",bone-in: 68 % of 1361 g taken as edible; skin trimmed
+47,main,1,tbsp,oil_olive,,sear in pot with 1 tbsp oil,
+47,main,1,lb,onion,,yellow onion (1 lb),
+47,main,2,lb,carrot,,carrots (2 lb bag),
+47,main,2,can15,chickpeas_canned_drained,,canned chickpeas (2 cans (15 oz)),
+47,main,56,oz,tomatoes_diced_canned,,canned diced tomatoes (28 oz) (2 cans),
+47,side,3,cup,rice_brown_dry,,Cook 3 cups brown rice separately,"as written (3 cups dry); the steps also say 1 cup rice for each of 6 portions, which is about 2 cups dry"
+47,excluded,,,,,garlic; garnish with green onion/ginger you have,no quantity given
+48,main,1.75,lb,salmon,,Frozen Atlantic salmon fillets (1.75 lb (794 g)),
+48,main,16,oz,farro_dry,,Quick-cooking farro (16 oz),cooked in salted water and drained: the salt is not counted
+48,main,508,g,chickpeas_nosalt_drained,,Canned chickpeas (no salt added) (2 cans (15 oz each)),2 cans drained at 254 g each
+48,main,2,pint_cherry,tomato_raw,,Cherry tomatoes (2 pints),
+48,main,10,oz,spinach,,Fresh baby spinach (10 oz bag),
+48,main,1,large,onion,,Red onion (1 large),
+48,main,8.5,fl_oz,oil_olive,,"Extra virgin olive oil (8.5 fl oz); the steps use half the olive oil, then the remaining olive oil",the steps use the whole bottle bought
+48,excluded,,,,,"oregano, salt, pepper; splash of water for the spinach",no quantity given
+49,main,771.1,g,chicken_thigh,,"bone-in chicken thighs (skin-on, remove skin after) (2.5 lb)",bone-in: 68 % of 1134 g taken as edible; skin removed
+49,main,1,cup,quinoa_raw,,quinoa (dry) (1 cup),cooked in the soup liquid (broth and water lines)
+49,main,1.5,lb,carrot,,carrots (1.5 lb bag),
+49,main,1,bunch,celery,,celery (1 bunch),
+49,main,1,medium,onion,,yellow onion (1),
+49,main,8,oz,kale,,kale bunch (1 (about 8 oz)),
+49,main,6,cup,broth_chicken_low_sodium,,low-sodium chicken broth (48 oz (2 cartons)),
+49,main,3,cup,water,,3 cups water,
+49,excluded,,,,,"garlic, thyme, bay leaf",no quantity given
+50,main,925.3,g,chicken_thigh,,bone-in skinless chicken thighs (3 lb (~7 thighs)),bone-in: 68 % of 1361 g taken as edible
+50,main,1.5,cup,lentils_raw,,Rinse 1.5 cups dry lentils,
+50,main,2,cup,broth_chicken_low_sodium,1,2 cups broth -- absorbed by the lentils,counts as FVN with the lentils
+50,main,3,lb,sweet_potato,,sweet potatoes (3 large (~3 lb)),
+50,main,2,lb,carrot,,carrots (2 lb bag),
+50,main,1,bunch,celery,,celery (1 bunch),
+50,main,2,lemon,lemon_juice,,lemon (2): juice for seasoning and serving,
+50,main,1,tbsp,lemon_peel,,lemon zest,zest of one lemon
+50,main,24,oz,green_beans_frozen,,frozen green beans (steam-in-bag) (2 bags (12 oz each)),
+50,excluded,,,,,"thyme, garlic powder, pepper, salt",no quantity given
+51,main,2.5,lb,salmon,,frozen salmon fillets (skinless) (2.5 lb),
+51,main,2,lb,green_beans_frozen,,frozen green beans (2 lb bag),steaming water not counted
+51,main,1,cup,quinoa_dry,,cook 1 cup dry quinoa in 2 cups water,the purchase line says 1.5 lb bag (use ~1 lb): the steps are used
+51,main,2,lemon,lemon_juice,,lemon (2): lemon juice drizzle,
+51,main,1,tbsp,lemon_peel,,lemon zest,zest of one lemon
+51,main,1,tsp,oil_olive,,1 tsp olive oil from spray,
+51,excluded,,,,,"dill, garlic, pepper, light spray of oil",no quantity given
+52,main,1.75,kg,tilapia,,Tilapia fillets (1.75 kg (7 x 250 g)),
+52,main,900,g,lentils_red_raw,,Red lentils (900 g),all lentils are divided into the 7 containers
+52,main,1000,g,water,1,Boil red lentils with 1 L water -- absorbed by the lentils,counts as FVN with the lentils
+52,main,2,tsp,turmeric,,"1 tsp turmeric (lentils), 1 tsp turmeric (curry)",
+52,main,1,tsp,salt,,1 tsp salt,
+52,main,2,medium,onion,,2 diced onions,
+52,main,4,clove,garlic,,4 crushed garlic,
+52,main,1,tbsp,ginger,,1 tbsp grated ginger,
+52,main,2,each,green_chili,,2 chopped green chillies,
+52,main,1.5,tbsp,oil_vegetable,,1.5 tbsp canola oil,
+52,main,1,tbsp,cumin,,1 tbsp cumin,
+52,main,1,tbsp,coriander_ground,,1 tbsp coriander,
+52,main,680,g,tomato_raw,,Tomatoes (fresh Roma) (680 g),
+52,main,1.5,kg,potato,,Peel and cube potatoes (1.5 kg),
+52,main,500,ml,water,,500 ml water,
+52,excluded,,,,,Serve over your owned rice,no quantity given
+52,excluded,,,,,Add 1 tbsp water before reheating,reheating
+53,main,680,g,lentils_dry,,Brown lentils (680 g); simmer in 6 cups water ... drain excess water,drained: entered at the cooked weight
+53,main,680,g,chicken_thigh,,Boneless skinless chicken thighs (680 g),
+53,main,340,g,paneer,,Paneer (340 g),
+53,main,454,g,peas_frozen,,Frozen green peas (454 g),
+53,main,794,g,tomatoes_crushed_canned,,Canned crushed tomatoes (794 g),
+53,main,1.5,lb,onion,,Yellow onion (1.5 lb (2 medium)),first-listed amount
+53,main,1,tbsp,oil_olive,,1 tbsp olive oil,
+53,main,0.25,cup,yogurt_greek_lowfat,,1/4 cup yogurt,
+53,excluded,,,,,"ginger, garlic, turmeric, cumin, salt, garam masala, chili",no quantities in the steps
+53,excluded,,,,,Portion into 7 containers over your cooked rice,no quantity given
+54,main,2,lb,lentils_red_raw,,Red lentils (masoor dal) (2 lb bag),
+54,main,6,cup,water,1,6 cups water -- absorbed by the lentils,counts as FVN with the lentils
+54,main,3,lb,chicken_thigh,,Boneless skinless chicken thighs (3 lb),
+54,main,3,large,onion,,Large yellow onions (3 ct),
+54,main,10,oz,spinach,,Fresh baby spinach (2 x 5 oz),
+54,main,29,oz,tomatoes_diced_canned,,Canned diced tomatoes (2 x 14.5 oz),
+54,main,13.5,oz,coconut_milk_light,,Coconut milk (light) (1 can 13.5 oz),
+54,main,1,tbsp,oil_olive,,1 tbsp olive oil,
+54,excluded,,,,,"garlic, ginger, cumin, turmeric, garam masala, cayenne, salt",no quantities in the steps
+54,excluded,,,,,a spoon of Greek yogurt just before eating,"no fixed quantity ('a spoon', like 'a pinch')"
+54,excluded,,,,,Portion over warm rice (user's supply),no quantity given
+55,main,9,oz,pork_ground,,9 oz ground pork,lean percentage not stated: regular ground pork
+55,main,8,oz,cabbage,,8 oz cabbage,
+55,main,3,tbsp,scallion,,"2 tbsp scallion (filling), 1 tbsp (dip)",
+55,main,1,tbsp,ginger,,1 tbsp grated ginger (filling),
+55,main,1,tsp,ginger,,1 tsp grated ginger (dip),
+55,main,1,clove,garlic,,1 minced garlic clove,
+55,main,3,tbsp,soy_sauce,,"1 tbsp soy sauce (filling), 2 tbsp (dip)",
+55,main,1.5,tsp,oil_sesame,,"1 tsp sesame oil (filling), 1/2 tsp (dip)",
+55,main,1,tbsp,vinegar,,1 tbsp rice vinegar (dip),
+55,main,22,each,wonton_wrappers,,Fold 22 dumplings,
+55,main,2,tbsp,oil_vegetable,,"Heat 1 tbsp oil (day 1), pan-crisp exactly as above (day 2)",
+55,excluded,,,,,beaten egg to seal,part of one egg; the recipe says the egg is left over
+55,excluded,,,,,boiling water; 2 tbsp reserved water to steam,drained or steams off
+56,main,308.4,g,pork_shoulder_lean,,"Bone-in pork shoulder (1 lb); trim fat, remove bone","bone and trimmed fat taken as a third of the weight (68 % edible, as for bone-in chicken)"
+56,main,1,tbsp,oil_vegetable,,1 tbsp oil (sear),
+56,main,1,tsp,oil_vegetable,,1 tsp oil (bok choy),
+56,main,1,tbsp,soy_sauce_low_sodium,,1 tbsp soy sauce (braise),
+56,main,1,tsp,soy_sauce_low_sodium,,1 tsp soy sauce (bok choy),
+56,main,1,tbsp,sugar,,1 tbsp rock sugar,
+56,main,2,slice,ginger,,2 slices ginger,
+56,main,1,tbsp,ginger,,1 tbsp ginger (bok choy),
+56,main,0.5,cup,water,,"2 cups water, reduced to a glossy 1/2 cup",the recipe states the amount left after reducing
+56,main,1,cup,rice_brown_dry,,1 cup brown rice in 2 cups water,
+56,main,8,oz,bok_choy,,Baby bok choy (1 bunch (~8 oz)),
+56,main,2,clove,garlic,,2 garlic cloves,
+56,excluded,,,,,2 star-anise pods,whole spice taken out with the bone (about 1 g)
+56,excluded,,,,,blanching water; 1 tbsp water to reheat,drained / reheating
+57,main,6,oz,chicken_breast,,chicken breast (6 oz),
+57,main,8,oz,broccoli,,broccoli florets (8 oz),
+57,main,6,oz,snap_peas,,snap peas (6 oz),
+57,main,8,oz,carrot,,carrots (8 oz),
+57,main,4,oz,rice_brown_dry,,brown rice (dry) (4 oz),
+57,main,1,tsp,oil_sesame,,1 tsp sesame oil,
+57,main,2,tbsp,soy_sauce_low_sodium,,2 tbsp low-sodium soy sauce,
+57,excluded,,,,,"ginger, garlic, a pinch of black pepper",no quantity given
+58,main,6,oz,chicken_breast,,6 oz chicken,
+58,main,8,oz,broccoli,,8 oz broccoli,
+58,main,0.75,cup,rice_white_dry,,3/4 cup rice with 1 1/2 cups water,
+58,main,3,clove,garlic,,garlic (3 cloves),
+58,main,1,inch,ginger,,fresh ginger root (1 inch piece),
+58,main,3,tbsp,soy_sauce_low_sodium,,3 tbsp soy sauce,
+58,main,1,tbsp,cornstarch,,1 tbsp cornstarch,
+58,main,2,tbsp,water,,2 tbsp water (sauce),
+58,main,1,tbsp,oil_vegetable,,1 tbsp oil,
+58,excluded,,,,,broccoli and 2 tbsp water; cover and steam,water that only steams
+59,main,10,oz,chicken_thigh,,10 oz chicken thighs,
+59,main,1,tbsp,ginger,,1 tbsp ginger,
+59,main,2,clove,garlic,,2 cloves garlic,
+59,main,1,medium,bell_pepper_green,,1 green bell pepper,
+59,main,1,cup,basil_fresh,,1 cup basil,
+59,main,1,tbsp,oil_sesame,,1 tbsp sesame oil,
+59,main,1.5,tbsp,soy_sauce_low_sodium,,1.5 tbsp low-sodium soy,
+59,main,0.5,tbsp,soy_sauce,,0.5 tbsp dark soy,
+59,main,2,tbsp,sake,,2 tbsp rice wine,
+59,main,1,tsp,brown_sugar,,1 tsp brown sugar,
+59,main,3.5,oz,rice_white_dry,,3.5 oz jasmine rice with 5.5 oz water,
+60,main,2,cup,rice_brown_raw,,"Brown rice (dry) (2 cups); add rice, lentils, tomatoes, 5 cups water",cooked in the stated water (water lines)
+60,main,1,lb,lentils_raw,,Green lentils (dry) (1 lb bag),
+60,main,655,g,water,1,5 cups water -- share absorbed by the lentils,"1183 g water split by what each absorbs (lentils 918 g, rice 740 g from USDA raw/cooked ratios); the lentil share counts as FVN"
+60,main,528,g,water,,5 cups water -- share absorbed by the rice,
+60,main,14.5,oz,tomatoes_diced_canned_nosalt,,"Tomatoes (diced, canned no salt) (1 can (14.5 oz))",
+60,main,2,lb,sweet_potato,,Sweet potatoes (2 lb),
+60,main,2,tbsp,oil_olive,,"1 tbsp oil (roast), 1 tbsp oil (saute)",
+60,main,2,can15,black_beans_nosalt_drained,,"Black beans (canned, no salt added) (2 cans (15 oz))",drained
+60,main,1,can15,corn_canned_nosalt,,"Corn (canned, no salt) (1 can (15 oz))",drained
+60,main,1,medium,onion,,Onion (yellow) (1),
+60,main,2,lime,lime_juice,,Lime (2): lime juice,
+60,excluded,,,,,"garlic, cumin, chili powder, salt",no quantities in the steps
+61,main,2,cup,rice_brown_dry,,Cook 2 cups brown rice,
+61,main,1,cup,tvp,,Rehydrate 1 cup TVP,
+61,main,1,lb,carrot,,carrots (1 lb bag),
+61,main,5,large,egg,,scramble 3 eggs ... remaining 2 eggs,
+61,main,1,tsp,oil_sesame,,1 tsp sesame oil,
+61,main,10,oz,edamame,,fresh edamame (shelled) (10 oz bag),
+61,main,16,oz,kimchi,,kimchi (16 oz jar),
+61,main,1,tbsp,soy_sauce,,1 tbsp soy sauce,
+61,excluded,,,,,TVP soaked in hot water + soy sauce,no quantity given
+61,excluded,,,,,"garlic, gochugaru, green onions",no quantity given
+62,main,28,oz,tofu_firm,,Firm tofu (2 blocks) (28 oz),
+62,main,2,lb,broccoli,,Broccoli crowns (2 lbs),
+62,main,2,cup,rice_brown_dry,,Brown rice (dry) (2 cups),
+62,main,1,tbsp,oil_sesame,,1 tbsp sesame oil,
+62,main,4,tbsp,soy_sauce,,4 tbsp soy sauce,
+62,main,2,tbsp,vinegar,,2 tbsp rice vinegar,
+62,main,2,tbsp,water,,2 tbsp water (sauce),
+62,excluded,,,,,"garlic, ginger, scallions; splash of water to steam",no quantity given / steams
+63,side,1,cup,quinoa_dry,,1 cup quinoa + 2 cups water,
+63,main,2,medium,onion,,yellow onion (2 medium),
+63,main,1.5,lb,broccoli,,broccoli crowns (1.5 lb),
+63,main,1,can15,chickpeas_canned_drained,,canned chickpeas (1 can (15 oz)),drained
+63,main,1,lb,lentils_red_raw,,red lentils (dry) (1 lb bag),
+63,main,2,cup,water,1,2 cups water -- absorbed by the lentils,counts as FVN with the lentils
+63,main,14.5,oz,tomatoes_diced_canned_nosalt,,canned diced tomatoes (no salt added) (14.5 oz),
+63,main,13.5,oz,coconut_milk_light,,coconut milk (light) (13.5 oz),
+63,excluded,,,,,"curry powder, soy sauce, pepper",no quantities in the steps
+64,main,2,lb,gnocchi,,2 lb gnocchi,
+64,main,3,tbsp,oil_olive,,3 tbsp olive oil,
+64,main,2,can15,chickpeas_canned_drained,,2 cans chickpeas,drained and rinsed
+64,main,4,clove,garlic,,4 minced garlic cloves,
+64,optional,1,tsp,red_pepper_flakes,,1 tsp red pepper flakes,marked optional in the shopping list
+64,main,10,oz,spinach,,10 oz spinach,
+64,main,2,lemon,lemon_juice,,juice of 2 lemons,
+64,main,1,tsp,lemon_peel,,1 tsp zest,
+64,excluded,,,,,"salt, pepper and soy sauce; 2 tbsp water to wilt",no quantity given / steams

@@ -1,0 +1,14 @@
+# Adds OpenRouter as a model provider so the harness can run inkling.
+- id: llm-pi-ai
+  config:
+    providers:
+      openrouter:
+        apiKeyEnv: OPENROUTER_KEY
+        api: openai-completions
+        baseURL: https://openrouter.ai/api/v1
+        compat:
+          supportsDeveloperRole: false
+          maxTokensField: max_tokens
+        models:
+          - id: thinkingmachines/inkling:free
+            input: [text, image]
