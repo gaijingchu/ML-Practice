@@ -1,18 +1,38 @@
 import csv
 import io
 import json
+import secrets
 import sqlite3
+import sys
 import uuid
 from datetime import datetime
+from itertools import product
+from time import monotonic
 
-from flask import Flask, Response, abort, request, send_from_directory
+from flask import Flask, Response, abort, g, request, send_from_directory
 from werkzeug.exceptions import HTTPException
 from werkzeug.utils import secure_filename
 
-from app.agent import DATA, ROOT, MealAgent
+from app.agent import (
+    BASELINE_MODEL,
+    DATA,
+    DEEPSEEK_SEARCH_MODEL,
+    GPT_MODELS,
+    ROOT,
+    MealAgent,
+)
+from app.openrouter import MAX_OUTPUT_TOKENS
 
 DB_PATH = DATA / "app.db"
 UPLOADS = DATA / "uploads"
+HARNESSES = ("deepseek", "codex")
+# The GPT model/harness configurations under test, plus the naive DeepSeek
+# baseline arm, drawn uniformly by the blinded trial.
+TRIAL_COMBINATIONS = (
+    *product(GPT_MODELS, HARNESSES),
+    (DEEPSEEK_SEARCH_MODEL, "deepseek"),
+)
+ASSIGNMENT_FIELDS = ("model", "harness", "lookup_method")
 SETTINGS_FIELDS = [
     "name",
     "user_id",
@@ -45,11 +65,16 @@ CREATE TABLE IF NOT EXISTS sessions (
     settings TEXT NOT NULL,
     request TEXT NOT NULL,
     recipes TEXT NOT NULL,
+    generation_status TEXT NOT NULL DEFAULT 'succeeded',
     chosen INTEGER,
     shopping TEXT,
     receipt_path TEXT,
     suggested_at TEXT,
     chosen_at TEXT,
+    recipe_generation_seconds REAL,
+    shopping_generation_seconds REAL,
+    recipe_max_output_tokens INTEGER,
+    shopping_max_output_tokens INTEGER,
     {", ".join(f"{f} TEXT" for f in SESSION_FIELDS)}
 );
 """
@@ -69,8 +94,24 @@ def load_settings(con: sqlite3.Connection) -> dict:
     return json.loads(row["data"])
 
 
+def saved_request(raw: str) -> dict:
+    req = json.loads(raw)
+    if "model" not in req:
+        req.update(
+            model=BASELINE_MODEL,
+            harness="deepseek",
+            lookup_method="curl" if req.get("live_prices") else "estimated",
+        )
+    return req
+
+
 @app.errorhandler(Exception)
 def show_error(e: Exception):
+    if g.get("blinded"):
+        app.logger.exception(e)
+        return {"error": "Unable to complete this request."}, (
+            e.code if isinstance(e, HTTPException) else 500
+        )
     if isinstance(e, HTTPException):
         return e
     # Still logged with the traceback, but the page also gets the message.
@@ -106,45 +147,103 @@ def recommend():
     # Stages after pick the user goes through. Plan and pick always run.
     req["stages"] = json.loads(request.form["stages"])
     assert set(req["stages"]) <= {"shop", "cook", "rate"}, f"bad {req['stages']}"
+    mode = request.form.get("trial_mode", "false")
+    if mode not in ("true", "false"):
+        return {"error": "trial_mode must be true or false."}, 400
+    g.blinded = mode == "true"
+    if not g.blinded:
+        req["model"] = request.form.get("model")
+        req["harness"] = request.form.get("harness", "deepseek")
+        if req["model"] not in GPT_MODELS:
+            return {"error": "Choose GPT-6 Luna or GPT-6.1 Terra for this plan."}, 400
+        if req["harness"] not in HARNESSES:
+            return {"error": "Choose DeepSeek Harness or Codex."}, 400
+        methods = ("estimated",)
+        if req["live_prices"]:
+            methods = ("webpage", "curl") if req["harness"] == "codex" else ("curl",)
+        req["lookup_method"] = request.form.get("lookup_method", methods[0])
+        if req["lookup_method"] not in methods:
+            return {
+                "error": "Invalid price lookup method for the selected harness."
+            }, 400
     # Fridge and cupboard photos, already shrunk to JPEG by the page.
     photos = request.files.getlist("photos")
     stamp = uuid.uuid4().hex
     paths = []
-    for i, photo in enumerate(photos):
-        path = UPLOADS / f"pantry_{stamp}_{i}.jpg"
-        photo.save(path)
-        paths.append(path)
+    sid = None
     with db() as con:
         user_settings = load_settings(con)
-    recipes = MealAgent.recommend(
-        user_settings,
-        req,
-        [str(path) for path in paths],
-        req["n_recipes"],
-        req["live_prices"],
-    )
-    req["pantry_photos"] = [str(path.relative_to(DATA)) for path in paths]
-    with db() as con:
-        cur = con.execute(
-            "INSERT INTO sessions"
-            " (created_at, suggested_at, settings, request, recipes)"
-            " VALUES (?, ?, ?, ?, ?)",
-            [
-                datetime.now().isoformat(timespec="seconds"),
-                suggested_at,
-                json.dumps(user_settings),
-                json.dumps(req),
-                json.dumps(recipes),
-            ],
-        )
-    return {"id": cur.lastrowid, "recipes": recipes}
+    try:
+        for i, photo in enumerate(photos):
+            path = UPLOADS / f"pantry_{stamp}_{i}.jpg"
+            paths.append(path)
+            photo.save(path)
+        req["pantry_photos"] = [str(path.relative_to(DATA)) for path in paths]
+        if g.blinded:
+            req["trial_id"] = stamp
+            req["model"], req["harness"] = secrets.choice(TRIAL_COMBINATIONS)
+            req["lookup_method"] = "curl" if req["live_prices"] else "estimated"
+            with db() as con:
+                sid = con.execute(
+                    "INSERT INTO sessions (created_at, suggested_at, settings,"
+                    " request, recipes, generation_status)"
+                    " VALUES (?, ?, ?, ?, '[]', 'started')",
+                    [
+                        suggested_at,
+                        suggested_at,
+                        json.dumps(user_settings),
+                        json.dumps(req),
+                    ],
+                ).lastrowid
+        start = monotonic()
+        recipes = MealAgent.recommend(user_settings, req, [str(p) for p in paths])
+        seconds = round(monotonic() - start, 3)
+        with db() as con:
+            if g.blinded:
+                updated = con.execute(
+                    "UPDATE sessions SET recipes=?, recipe_generation_seconds=?,"
+                    " recipe_max_output_tokens=?, generation_status='succeeded'"
+                    " WHERE id=? AND json_extract(request, '$.trial_id')=?",
+                    [json.dumps(recipes), seconds, MAX_OUTPUT_TOKENS, sid, stamp],
+                )
+                if not updated.rowcount:
+                    abort(404)
+            else:
+                sid = con.execute(
+                    "INSERT INTO sessions (created_at, suggested_at, settings, request,"
+                    " recipes, recipe_generation_seconds, recipe_max_output_tokens)"
+                    " VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    [
+                        datetime.now().isoformat(timespec="seconds"),
+                        suggested_at,
+                        json.dumps(user_settings),
+                        json.dumps(req),
+                        json.dumps(recipes),
+                        seconds,
+                        MAX_OUTPUT_TOKENS,
+                    ],
+                ).lastrowid
+    except Exception:
+        if g.blinded and sid is not None:
+            with db() as con:
+                con.execute(
+                    "UPDATE sessions SET generation_status='failed',"
+                    " request=json_set(request, '$.pantry_photos', json('[]'))"
+                    " WHERE id=? AND json_extract(request, '$.trial_id')=?",
+                    [sid, stamp],
+                )
+        for path in paths:
+            path.unlink(missing_ok=True)
+        raise
+    return {"id": sid, "recipes": recipes}
 
 
 @app.get("/api/sessions")
 def list_sessions():
     with db() as con:
         rows = con.execute(
-            "SELECT id, created_at, recipes, chosen FROM sessions ORDER BY id DESC"
+            "SELECT id, created_at, recipes, chosen FROM sessions"
+            " WHERE generation_status='succeeded' ORDER BY id DESC"
         ).fetchall()
     return [
         {
@@ -158,15 +257,30 @@ def list_sessions():
     ]
 
 
-@app.get("/api/sessions/<int:sid>")
-def get_session(sid: int):
+def load_session(sid: int) -> dict:
     with db() as con:
-        row = con.execute("SELECT * FROM sessions WHERE id = ?", [sid]).fetchone()
+        row = con.execute(
+            "SELECT * FROM sessions WHERE id=? AND generation_status='succeeded'",
+            [sid],
+        ).fetchone()
     if row is None:
         abort(404)
     row = dict(row)
-    for key in ["settings", "request", "recipes", "shopping"]:
+    row["request"] = saved_request(row["request"])
+    g.blinded = "trial_id" in row["request"]
+    for key in ["settings", "recipes", "shopping"]:
         row[key] = json.loads(row[key]) if row[key] else None
+    return row
+
+
+@app.get("/api/sessions/<int:sid>")
+def get_session(sid: int):
+    row = load_session(sid)
+    if g.blinded:
+        req = row["request"]
+        for field in (*ASSIGNMENT_FIELDS, "trial_id"):
+            del req[field]
+        req["trial_mode"] = True
     return row
 
 
@@ -174,25 +288,36 @@ def get_session(sid: int):
 def choose(sid: int):
     index = int(request.json["index"])
     chosen_at = datetime.now().isoformat(timespec="seconds")
-    with db() as con:
-        row = con.execute("SELECT * FROM sessions WHERE id = ?", [sid]).fetchone()
-    if row is None:
-        abort(404)
-    recipes = json.loads(row["recipes"])
+    row = load_session(sid)
+    recipes = row["recipes"]
     if not 0 <= index < len(recipes):
         abort(400, description="recipe index out of range")
     recipe = recipes[index]
-    req = json.loads(row["request"])
-    shopping = (
-        MealAgent.shopping_list(json.loads(row["settings"]), recipe, req["live_prices"])
-        if "shop" in req["stages"]
-        else None
-    )
+    req = row["request"]
+    shopping = seconds = token_limit = None
+    if "shop" in req["stages"]:
+        start = monotonic()
+        shopping = MealAgent.shopping_list(row["settings"], recipe, req)
+        seconds = round(monotonic() - start, 3)
+        if req["model"] in GPT_MODELS:
+            token_limit = MAX_OUTPUT_TOKENS
     with db() as con:
-        con.execute(
-            "UPDATE sessions SET chosen = ?, shopping = ?, chosen_at = ? WHERE id = ?",
-            [index, json.dumps(shopping), chosen_at, sid],
+        updated = con.execute(
+            "UPDATE sessions SET chosen = ?, shopping = ?, chosen_at = ?,"
+            " shopping_generation_seconds = ?, shopping_max_output_tokens = ?"
+            " WHERE id = ? AND json_extract(request, '$.trial_id') IS ?",
+            [
+                index,
+                json.dumps(shopping),
+                chosen_at,
+                seconds,
+                token_limit,
+                sid,
+                req.get("trial_id"),
+            ],
         )
+        if not updated.rowcount:
+            abort(404)
     return get_session(sid)
 
 
@@ -235,11 +360,16 @@ def reset():
     return {}
 
 
-@app.get("/api/export.csv")
-def export_csv():
+def write_session_csv(out, *, research: bool):
+    selection = (
+        "json_extract(request, '$.trial_id') IS NOT NULL"
+        if research
+        else "chosen IS NOT NULL"
+    )
     with db() as con:
-        rows = con.execute("SELECT * FROM sessions ORDER BY id").fetchall()
-    out = io.StringIO()
+        rows = con.execute(
+            f"SELECT * FROM sessions WHERE {selection} ORDER BY id"
+        ).fetchall()
     writer = csv.writer(out)
     writer.writerow(
         ["session_id", "created_at", *SETTINGS_FIELDS, "craving", "have",
@@ -247,26 +377,59 @@ def export_csv():
          "portions", "est_cook_min", "est_shop_min", "est_cost_usd",
          "shopping_list_total_usd",
          "shop_min", "cook_min", "receipt_total", "receipt_path", "complexity",
-         "tastiness", "diet_violation", "stages", "recipe_json"]
+         "tastiness", "diet_violation", "stages", "recipe_json",
+         *ASSIGNMENT_FIELDS, "recipe_generation_seconds",
+         "shopping_generation_seconds", "recipe_max_output_tokens",
+         "shopping_max_output_tokens", "trial_mode"]
+        + (["generation_status", "chosen_at", "decision_seconds"] if research else [])
     )  # fmt: skip
     for r in rows:
-        if r["chosen"] is None:
-            continue
-        s, req = json.loads(r["settings"]), json.loads(r["request"])
-        recipe = json.loads(r["recipes"])[r["chosen"]]
-        shopping = json.loads(r["shopping"])
+        s, req = json.loads(r["settings"]), saved_request(r["request"])
+        trial = "trial_id" in req
+        recipe = (
+            json.loads(r["recipes"])[r["chosen"]] if r["chosen"] is not None else {}
+        )
+        shopping = json.loads(r["shopping"]) if r["shopping"] else None
+        assignment = (
+            [req[f] for f in ASSIGNMENT_FIELDS] if research or not trial else [None] * 3
+        )
+        extra = []
+        if research:
+            elapsed = None
+            if r["chosen_at"]:
+                elapsed = (
+                    datetime.fromisoformat(r["chosen_at"])
+                    - datetime.fromisoformat(r["suggested_at"])
+                ).total_seconds()
+            extra = [r["generation_status"], r["chosen_at"], elapsed]
         writer.writerow(
             [r["id"], r["created_at"], *[s[f] for f in SETTINGS_FIELDS],
              req["craving"], req["have"], req["experience"],
              ";".join(req["pantry_photos"]), req["n_recipes"],
-             req["live_prices"], recipe["name"], recipe["portions"],
-             recipe["cook_time_min"], recipe["shop_time_min"],
-             recipe["cost_usd"], shopping["total_usd"] if shopping else None,
+             req["live_prices"], recipe.get("name"), recipe.get("portions"),
+             recipe.get("cook_time_min"), recipe.get("shop_time_min"),
+             recipe.get("cost_usd"), shopping["total_usd"] if shopping else None,
              minutes(r["shop_start"], r["shop_stop"]),
              minutes(r["cook_start"], r["cook_stop"]), r["receipt_total"],
              r["receipt_path"], r["complexity"], r["tastiness"],
-             r["diet_violation"], ";".join(req["stages"]), json.dumps(recipe)]
+             r["diet_violation"], ";".join(req["stages"]),
+             json.dumps(recipe) if recipe else None, *assignment,
+             r["recipe_generation_seconds"], r["shopping_generation_seconds"],
+             r["recipe_max_output_tokens"], r["shopping_max_output_tokens"], trial,
+             *extra]
         )  # fmt: skip
+
+
+@app.cli.command("export-trial-csv")
+def export_trial_csv():
+    """Write all trial assignments and available outcomes to stdout."""
+    write_session_csv(sys.stdout, research=True)
+
+
+@app.get("/api/export.csv")
+def export_csv():
+    out = io.StringIO()
+    write_session_csv(out, research=False)
     return Response(out.getvalue(), mimetype="text/csv")
 
 
@@ -286,7 +449,7 @@ def export_baselines():
     out = io.StringIO()
     writer = csv.writer(out, delimiter="\t", lineterminator="\n")
     for r in rows:
-        s, req = json.loads(r["settings"]), json.loads(r["request"])
+        s, req = json.loads(r["settings"]), saved_request(r["request"])
         recipe = json.loads(r["recipes"])[r["chosen"]]
         food = (
             f"{recipe['name']}. {recipe['summary']} Portions: {recipe['portions']}."
@@ -300,9 +463,15 @@ def export_baselines():
             r["suggested_at"]
         )
         mins, secs = divmod(int(decision.total_seconds()), 60)
+        method = (
+            "DeepSeek Search"
+            if req["model"] == DEEPSEEK_SEARCH_MODEL
+            else f"Meal Prep Advisor with {req['harness']} and {req['model']}"
+        )
         writer.writerow(
             [s["name"], s["user_id"], " ".join(req["craving"].split()),
-             "Meal Prep Advisor", " ".join(food.split()),
+             method,
+             " ".join(food.split()),
              # M:SS, which the sheet reads as h:mm like the baseline rows.
              f"{mins}:{secs:02d}", "", "", "", r["tastiness"], "",
              r["diet_violation"], r["id"],
@@ -324,6 +493,25 @@ with db() as _con:
     _con.executescript(SCHEMA)
     # Columns added after a database was first created.
     _have = {c["name"] for c in _con.execute("PRAGMA table_info(sessions)")}
+    if "generation_status" not in _have:
+        _con.execute(
+            "ALTER TABLE sessions ADD COLUMN generation_status TEXT"
+            " NOT NULL DEFAULT 'succeeded'"
+        )
     for _col in ["suggested_at", "chosen_at", *SESSION_FIELDS]:
         if _col not in _have:
             _con.execute(f"ALTER TABLE sessions ADD COLUMN {_col} TEXT")
+    for _col in ["recipe_generation_seconds", "shopping_generation_seconds"]:
+        if _col not in _have:
+            _con.execute(f"ALTER TABLE sessions ADD COLUMN {_col} REAL")
+    # GPT stages completed by the previous release used a fixed 4096-token cap.
+    for _stage in ["recipe", "shopping"]:
+        _col = f"{_stage}_max_output_tokens"
+        if _col not in _have:
+            _con.execute(f"ALTER TABLE sessions ADD COLUMN {_col} INTEGER")
+            _con.execute(
+                f"UPDATE sessions SET {_col} = 4096"
+                f" WHERE {_stage}_generation_seconds IS NOT NULL"
+                " AND json_extract(request, '$.model') IN (?, ?)",
+                GPT_MODELS,
+            )

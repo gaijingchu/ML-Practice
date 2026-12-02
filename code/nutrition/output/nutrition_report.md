@@ -48,26 +48,46 @@ The score is the Ofcom/FSA NPM 2004-05 score per 100 g of the recipe as eaten: *
 | 40 | hamster | Zero-shot LLM | One-Pan Soy-Glazed Tofu & Veggie Bowls | 401 | 0.4 | 2.0 | 244 | 1.1 | 4.1 | 28 | 3 | 3 | **0** | no |
 | 41 | hamster | Zero-shot LLM | Broccoli TVP Fried Rice | 376 | 0.3 | 1.9 | 239 | 2.4 | 4.7 | 46 | 3 | 5 | **-2** | no |
 | 42 | hamster | Zero-shot LLM | One-Pot Gnocchi + TVP Bolognese | 496 | 0.2 | 2.8 | 249 | 2.1 | 4.9 | 37 | 3 | 5 | **-2** | no |
-| 45 | koala | Meal Prep Advisor | Sesame-Ginger Chicken & Broccoli Rice Bowls | 394 | 0.3 | 0.6 | 26 | 1.4 | 8.9 | 31 | 1 | 6 | **-5** | no |
-| 46 | koala | Meal Prep Advisor | Chicken Cacciatore with Peppers & Polenta | 288 | 0.5 | 1.9 | 90 | 1.0 | 8.5 | 48 | 0 | 7 | **-7** | no |
-| 47 | koala | Meal Prep Advisor | Chicken Chickpea Tomato Stew | 331 | 0.3 | 2.1 | 74 | 2.0 | 4.8 | 57 | 0 | 5 | **-5** | no |
-| 48 | koala | Meal Prep Advisor | Mediterranean Salmon, Farro & Spinach Bowls | 697 | 1.6 | 2.1 | 22 | 2.7 | 7.7 | 41 | 3 | 7 | **-4** | no |
-| 49 | koala | Meal Prep Advisor | Chicken & Quinoa Vegetable Soup | 207 | 0.3 | 1.1 | 47 | 1.1 | 4.9 | 32 | 0 | 4 | **-4** | no |
-| 50 | lion | Meal Prep Advisor | Baked Lemon-Herb Chicken Thighs with Lentils & Roasted Sweet Potato | 325 | 0.2 | 2.5 | 54 | 2.4 | 5.9 | 82 | 0 | 10 | **-10** | no |
-| 51 | lion | Meal Prep Advisor | Baked Salmon, Quinoa & Steamed Green Beans | 518 | 1.4 | 0.9 | 27 | 1.6 | 10.1 | 38 | 2 | 6 | **-4** | no |
-| 52 | lion | Meal Prep Advisor | Bengali Fish & Potato Curry (Macher Jhol style) with Lentils & Rice | 411 | 0.3 | 0.9 | 52 | 2.2 | 9.2 | 43 | 1 | 8 | **-7** | no |
-| 53 | lion | Meal Prep Advisor | Matar Paneer Chicken Curry with Lentils and Rice | 442 | 1.3 | 2.5 | 54 | 4.1 | 9.0 | 78 | 2 | 11 | **-9** | no |
-| 54 | lion | Meal Prep Advisor | South Indian Lentil Dal with Chicken & Spiced Spinach | 418 | 0.8 | 1.1 | 45 | 2.3 | 9.0 | 69 | 1 | 9 | **-8** | no |
-| 55 | kangaroo | Meal Prep Advisor | Northern Chinese Pork & Cabbage Dumpling Box (Freeze 1) | 819 | 3.5 | 1.1 | 483 | 1.2 | 8.6 | 35 | 10 | 6 | **4** | yes |
-| 56 | kangaroo | Meal Prep Advisor | Fujian Red-Braised Pork Rice Bowl (Hong Shao Rou Fan) | 461 | 0.9 | 1.3 | 85 | 0.9 | 6.4 | 19 | 1 | 4 | **-3** | no |
-| 57 | kangaroo | Meal Prep Advisor | Veggie-Heavy Low-Sodium Ginger-Soy Chicken Stir-Fry | 329 | 0.2 | 1.9 | 116 | 1.9 | 5.4 | 54 | 1 | 6 | **-5** | no |
-| 58 | kangaroo | Meal Prep Advisor | Garlic-Ginger Chicken & Broccoli Stir-Fry with Rice | 458 | 0.4 | 0.5 | 189 | 0.9 | 6.7 | 27 | 3 | 5 | **-2** | no |
-| 59 | kangaroo | Meal Prep Advisor | Taiwanese Three-Cup Chicken (San Bei Ji) — 1-Portion Batch | 496 | 0.7 | 1.0 | 187 | 0.5 | 8.6 | 20 | 3 | 5 | **-2** | no |
-| 60 | hamster | Meal Prep Advisor | Lentil & Sweet Potato Mexican Burrito Bowls | 478 | 0.2 | 1.8 | 15 | 3.4 | 4.8 | 79 | 1 | 8 | **-7** | no |
-| 61 | hamster | Meal Prep Advisor | Spicy Kimchi & TVP Fried Rice | 427 | 0.5 | 1.9 | 145 | 2.6 | 5.8 | 45 | 2 | 6 | **-4** | no |
-| 62 | hamster | Meal Prep Advisor | Soy-Ginger Tofu & Broccoli Rice Bowls | 355 | 0.4 | 0.7 | 140 | 1.7 | 5.0 | 31 | 2 | 4 | **-2** | no |
-| 63 | hamster | Meal Prep Advisor | Broccoli Lentil Curry with Quinoa | 397 | 0.8 | 1.7 | 26 | 3.3 | 5.2 | 73 | 1 | 8 | **-7** | no |
-| 64 | hamster | Meal Prep Advisor | Gnocchi with Chickpea & Spinach Stir-Fry (Garlic-Lemon) | 600 | 0.4 | 1.6 | 290 | 2.7 | 4.5 | 49 | 4 | 5 | **-1** | no |
+| 45 | koala | Advisor, DeepSeek Harness + Inkling | Sesame-Ginger Chicken & Broccoli Rice Bowls | 394 | 0.3 | 0.6 | 26 | 1.4 | 8.9 | 31 | 1 | 6 | **-5** | no |
+| 46 | koala | Advisor, DeepSeek Harness + Inkling | Chicken Cacciatore with Peppers & Polenta | 288 | 0.5 | 1.9 | 90 | 1.0 | 8.5 | 48 | 0 | 7 | **-7** | no |
+| 47 | koala | Advisor, DeepSeek Harness + Inkling | Chicken Chickpea Tomato Stew | 331 | 0.3 | 2.1 | 74 | 2.0 | 4.8 | 57 | 0 | 5 | **-5** | no |
+| 48 | koala | Advisor, DeepSeek Harness + Inkling | Mediterranean Salmon, Farro & Spinach Bowls | 697 | 1.6 | 2.1 | 22 | 2.7 | 7.7 | 41 | 3 | 7 | **-4** | no |
+| 49 | koala | Advisor, DeepSeek Harness + Inkling | Chicken & Quinoa Vegetable Soup | 207 | 0.3 | 1.1 | 47 | 1.1 | 4.9 | 32 | 0 | 4 | **-4** | no |
+| 50 | lion | Advisor, DeepSeek Harness + Inkling | Baked Lemon-Herb Chicken Thighs with Lentils & Roasted Sweet Potato | 325 | 0.2 | 2.5 | 54 | 2.4 | 5.9 | 82 | 0 | 10 | **-10** | no |
+| 51 | lion | Advisor, DeepSeek Harness + Inkling | Baked Salmon, Quinoa & Steamed Green Beans | 518 | 1.4 | 0.9 | 27 | 1.6 | 10.1 | 38 | 2 | 6 | **-4** | no |
+| 52 | lion | Advisor, DeepSeek Harness + Inkling | Bengali Fish & Potato Curry (Macher Jhol style) with Lentils & Rice | 411 | 0.3 | 0.9 | 52 | 2.2 | 9.2 | 43 | 1 | 8 | **-7** | no |
+| 53 | lion | Advisor, DeepSeek Harness + Inkling | Matar Paneer Chicken Curry with Lentils and Rice | 442 | 1.3 | 2.5 | 54 | 4.1 | 9.0 | 78 | 2 | 11 | **-9** | no |
+| 54 | lion | Advisor, DeepSeek Harness + Inkling | South Indian Lentil Dal with Chicken & Spiced Spinach | 418 | 0.8 | 1.1 | 45 | 2.3 | 9.0 | 69 | 1 | 9 | **-8** | no |
+| 55 | kangaroo | Advisor, DeepSeek Harness + Inkling | Northern Chinese Pork & Cabbage Dumpling Box (Freeze 1) | 819 | 3.5 | 1.1 | 483 | 1.2 | 8.6 | 35 | 10 | 6 | **4** | yes |
+| 56 | kangaroo | Advisor, DeepSeek Harness + Inkling | Fujian Red-Braised Pork Rice Bowl (Hong Shao Rou Fan) | 461 | 0.9 | 1.3 | 85 | 0.9 | 6.4 | 19 | 1 | 4 | **-3** | no |
+| 57 | kangaroo | Advisor, DeepSeek Harness + Inkling | Veggie-Heavy Low-Sodium Ginger-Soy Chicken Stir-Fry | 329 | 0.2 | 1.9 | 116 | 1.9 | 5.4 | 54 | 1 | 6 | **-5** | no |
+| 58 | kangaroo | Advisor, DeepSeek Harness + Inkling | Garlic-Ginger Chicken & Broccoli Stir-Fry with Rice | 458 | 0.4 | 0.5 | 189 | 0.9 | 6.7 | 27 | 3 | 5 | **-2** | no |
+| 59 | kangaroo | Advisor, DeepSeek Harness + Inkling | Taiwanese Three-Cup Chicken (San Bei Ji) — 1-Portion Batch | 496 | 0.7 | 1.0 | 187 | 0.5 | 8.6 | 20 | 3 | 5 | **-2** | no |
+| 60 | hamster | Advisor, DeepSeek Harness + Inkling | Lentil & Sweet Potato Mexican Burrito Bowls | 478 | 0.2 | 1.8 | 15 | 3.4 | 4.8 | 79 | 1 | 8 | **-7** | no |
+| 61 | hamster | Advisor, DeepSeek Harness + Inkling | Spicy Kimchi & TVP Fried Rice | 427 | 0.5 | 1.9 | 145 | 2.6 | 5.8 | 45 | 2 | 6 | **-4** | no |
+| 62 | hamster | Advisor, DeepSeek Harness + Inkling | Soy-Ginger Tofu & Broccoli Rice Bowls | 355 | 0.4 | 0.7 | 140 | 1.7 | 5.0 | 31 | 2 | 4 | **-2** | no |
+| 63 | hamster | Advisor, DeepSeek Harness + Inkling | Broccoli Lentil Curry with Quinoa | 397 | 0.8 | 1.7 | 26 | 3.3 | 5.2 | 73 | 1 | 8 | **-7** | no |
+| 64 | hamster | Advisor, DeepSeek Harness + Inkling | Gnocchi with Chickpea & Spinach Stir-Fry (Garlic-Lemon) | 600 | 0.4 | 1.6 | 290 | 2.7 | 4.5 | 49 | 4 | 5 | **-1** | no |
+| 65 | koala | Advisor, Codex Harness + GPT-6-Luna | Vietnamese-Inspired Peanut-Lime Tofu Bowls | 367 | 0.6 | 2.0 | 59 | 1.8 | 4.8 | 42 | 1 | 5 | **-4** | no |
+| 66 | koala | Advisor, Codex Harness + GPT-6-Luna | Turkey, spinach and whole-wheat pasta skillet | 487 | 1.2 | 1.7 | 121 | 2.3 | 7.6 | 41 | 3 | 7 | **-4** | no |
+| 67 | koala | Advisor, Codex Harness + GPT-6-Luna | Ginger chicken vegetable fried rice (East Asian-inspired, skillet) | 404 | 0.2 | 1.1 | 100 | 0.9 | 8.3 | 31 | 2 | 6 | **-4** | no |
+| 68 | koala | Advisor, Codex Harness + GPT-6-Luna | Ginger-soy salmon, brown rice and edamame bowls | 559 | 1.1 | 1.1 | 76 | 1.8 | 9.2 | 30 | 2 | 6 | **-4** | no |
+| 69 | koala | Advisor, Codex Harness + GPT-6-Luna | Lean turkey, black bean and corn chili | 414 | 0.9 | 1.1 | 148 | 2.6 | 8.7 | 56 | 2 | 8 | **-6** | no |
+| 70 | koala | Advisor, DeepSeek Harness + GPT-6-Luna | Sheet-pan teriyaki chicken, broccoli & brown rice | 416 | 0.3 | 1.9 | 123 | 1.4 | 7.9 | 26 | 2 | 5 | **-3** | no |
+| 71 | koala | Advisor, DeepSeek Harness + GPT-6-Luna | Turkey & lentil whole-wheat bolognese | 401 | 0.5 | 1.9 | 26 | 2.3 | 6.1 | 53 | 1 | 6 | **-5** | no |
+| 72 | koala | Advisor, DeepSeek Harness + GPT-6-Luna | Sheet-pan chicken fajita, black bean and brown-rice bowls | 432 | 0.3 | 1.1 | 202 | 2.7 | 8.5 | 42 | 3 | 8 | **-5** | no |
+| 73 | koala | Advisor, DeepSeek Harness + GPT-6-Luna | Smoky cod, lentil & brown-rice bowls | 330 | 0.2 | 1.0 | 73 | 1.5 | 7.4 | 48 | 0 | 6 | **-6** | no |
+| 74 | koala | Advisor, DeepSeek Harness + GPT-6-Luna | Lemon-Garlic Salmon, Potatoes & Broccoli Tray Bake | 443 | 1.0 | 0.8 | 28 | 1.5 | 7.8 | 24 | 1 | 5 | **-4** | no |
+| 75 | hamster | Advisor, DeepSeek Harness + GPT-6-Luna | Smoky TVP, red lentil & kidney bean chili | 334 | 0.1 | 2.1 | 58 | 3.6 | 5.7 | 78 | 0 | 8 | **-8** | no |
+| 76 | hamster | Advisor, DeepSeek Harness + GPT-6-Luna | Kimchi egg & whole-wheat noodle stir-fry | 475 | 0.9 | 1.3 | 110 | 2.5 | 5.9 | 31 | 2 | 5 | **-3** | no |
+| 77 | hamster | Advisor, DeepSeek Harness + GPT-6-Luna | Korean-inspired sheet-pan soy-garlic tofu with cabbage and bulgur | 270 | 0.3 | 1.7 | 69 | 2.6 | 4.2 | 40 | 0 | 4 | **-4** | no |
+| 78 | hamster | Advisor, DeepSeek Harness + GPT-6-Luna | Ginger-peanut broccoli, tofu & buckwheat soba | 314 | 0.4 | 1.0 | 78 | 1.6 | 6.1 | 38 | 0 | 4 | **-4** | no |
+| 79 | hamster | Advisor, DeepSeek Harness + GPT-6-Luna | Lemon-garlic chicken, white bean & spinach gnocchi skillet | 495 | 0.3 | 0.7 | 243 | 1.9 | 7.2 | 35 | 3 | 5 | **-2** | no |
+| 80 | hamster | Advisor, Codex Harness + GPT-6-Luna | Chicken fajita quinoa and black bean bowls | 440 | 0.3 | 0.9 | 20 | 3.1 | 10.1 | 42 | 1 | 9 | **-8** | no |
+| 81 | hamster | Advisor, Codex Harness + GPT-6-Luna | Kimchi-Tofu Cabbage Rice Bowls | 343 | 0.4 | 1.4 | 101 | 1.3 | 4.7 | 35 | 2 | 3 | **-1** | no |
+| 82 | hamster | Advisor, Codex Harness + GPT-6-Luna | Ginger-soy broccoli tofu whole-wheat noodles | 404 | 0.4 | 1.0 | 31 | 2.6 | 6.3 | 27 | 1 | 5 | **-4** | no |
+| 83 | hamster | Advisor, Codex Harness + GPT-6-Luna | Lemon-Garlic Chicken and Spinach Gnocchi | 455 | 0.2 | 0.7 | 208 | 0.8 | 8.6 | 21 | 3 | 5 | **-2** | no |
+| 84 | hamster | Advisor, Codex Harness + GPT-6-Luna | Ginger-soy tofu, cabbage & whole-wheat noodles | 333 | 0.4 | 2.1 | 52 | 2.5 | 4.8 | 45 | 0 | 6 | **-6** | no |
 
 Nutrient columns are per 100 g. A = points for energy + saturated fat + sugars + sodium; C = points for fruit/veg/nuts + fibre + protein; score = A - C.
 
@@ -77,14 +97,16 @@ Nutrient columns are per 100 g. A = points for energy + saturated fat + sugars +
 |---|---|---|---|---|---|---|
 | Google Search | 20 | 0.40 | -0.5 | -3 | 5 | 4 of 20 |
 | Zero-shot LLM | 20 | -2.10 | -2 | -10 | 5 | 2 of 20 |
-| Meal Prep Advisor | 20 | -4.60 | -4.5 | -10 | 4 | 1 of 20 |
+| Advisor, DeepSeek Harness + Inkling | 20 | -4.60 | -4.5 | -10 | 4 | 1 of 20 |
+| Advisor, DeepSeek Harness + GPT-6-Luna | 10 | -4.40 | -4 | -8 | -2 | 0 of 10 |
+| Advisor, Codex Harness + GPT-6-Luna | 10 | -4.30 | -4 | -8 | -1 | 0 of 10 |
 
-| User | Google Search (mean) | Zero-shot LLM (mean) | Meal Prep Advisor (mean) |
-|---|---|---|---|
-| koala | -0.2 | -2.8 | -5.0 |
-| lion | -1.0 | -5.2 | -7.6 |
-| kangaroo | 1.6 | 1.2 | -1.6 |
-| hamster | 1.2 | -1.6 | -4.2 |
+| User | Google Search (mean) | Zero-shot LLM (mean) | Advisor, DeepSeek Harness + Inkling (mean) | Advisor, DeepSeek Harness + GPT-6-Luna (mean) | Advisor, Codex Harness + GPT-6-Luna (mean) |
+|---|---|---|---|---|---|
+| koala | -0.2 | -2.8 | -5.0 | -4.6 | -4.4 |
+| lion | -1.0 | -5.2 | -7.6 | – | – |
+| kangaroo | 1.6 | 1.2 | -1.6 | – | – |
+| hamster | 1.2 | -1.6 | -4.2 | -4.2 | -4.2 |
 
 ## Points breakdown
 
@@ -150,6 +172,26 @@ Nutrient columns are per 100 g. A = points for energy + saturated fat + sugars +
 | 62 | 1 | 0 | 0 | 1 | 0 | 1 | 3 | yes | -2 |
 | 63 | 1 | 0 | 0 | 0 | 2 | 3 | 3 | yes | -7 |
 | 64 | 1 | 0 | 0 | 3 | 1 | 2 | 2 | yes | -1 |
+| 65 | 1 | 0 | 0 | 0 | 1 | 1 | 3 | yes | -4 |
+| 66 | 1 | 1 | 0 | 1 | 1 | 2 | 4 | yes | -4 |
+| 67 | 1 | 0 | 0 | 1 | 0 | 1 | 5 | yes | -4 |
+| 68 | 1 | 1 | 0 | 0 | 0 | 1 | 5 | yes | -4 |
+| 69 | 1 | 0 | 0 | 1 | 1 | 2 | 5 | yes | -6 |
+| 70 | 1 | 0 | 0 | 1 | 0 | 1 | 4 | yes | -3 |
+| 71 | 1 | 0 | 0 | 0 | 1 | 2 | 3 | yes | -5 |
+| 72 | 1 | 0 | 0 | 2 | 1 | 2 | 5 | yes | -5 |
+| 73 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | yes | -6 |
+| 74 | 1 | 0 | 0 | 0 | 0 | 1 | 4 | yes | -4 |
+| 75 | 0 | 0 | 0 | 0 | 2 | 3 | 3 | yes | -8 |
+| 76 | 1 | 0 | 0 | 1 | 0 | 2 | 3 | yes | -3 |
+| 77 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | yes | -4 |
+| 78 | 0 | 0 | 0 | 0 | 0 | 1 | 3 | yes | -4 |
+| 79 | 1 | 0 | 0 | 2 | 0 | 1 | 4 | yes | -2 |
+| 80 | 1 | 0 | 0 | 0 | 1 | 3 | 5 | yes | -8 |
+| 81 | 1 | 0 | 0 | 1 | 0 | 1 | 2 | yes | -1 |
+| 82 | 1 | 0 | 0 | 0 | 0 | 2 | 3 | yes | -4 |
+| 83 | 1 | 0 | 0 | 2 | 0 | 0 | 5 | yes | -2 |
+| 84 | 0 | 0 | 0 | 0 | 1 | 2 | 3 | yes | -6 |
 
 ## Sensitivity to the main modelling choices
 
@@ -215,8 +257,28 @@ Nutrient columns are per 100 g. A = points for energy + saturated fat + sugars +
 | 62 | Soy-Ginger Tofu & Broccoli Rice Bowls | -2 | -2 | -2 | -2 | -2 |
 | 63 | Broccoli Lentil Curry with Quinoa | -7 | -7 | **-10** | -7 | -7 |
 | 64 | Gnocchi with Chickpea & Spinach Stir-Fry (Garlic-Lemon) | -1 | -1 | -1 | -1 | -1 |
+| 65 | Vietnamese-Inspired Peanut-Lime Tofu Bowls | -4 | -4 | -4 | -4 | -4 |
+| 66 | Turkey, spinach and whole-wheat pasta skillet | -4 | -4 | -4 | -4 | -4 |
+| 67 | Ginger chicken vegetable fried rice (East Asian-inspired, skillet) | -4 | -4 | -4 | -4 | -4 |
+| 68 | Ginger-soy salmon, brown rice and edamame bowls | -4 | -4 | -4 | -4 | -4 |
+| 69 | Lean turkey, black bean and corn chili | -6 | -6 | -6 | -6 | -6 |
+| 70 | Sheet-pan teriyaki chicken, broccoli & brown rice | -3 | -3 | **-4** | -3 | -3 |
+| 71 | Turkey & lentil whole-wheat bolognese | -5 | -5 | -5 | -5 | -5 |
+| 72 | Sheet-pan chicken fajita, black bean and brown-rice bowls | -5 | -5 | -5 | **-4** | -5 |
+| 73 | Smoky cod, lentil & brown-rice bowls | -6 | -6 | -6 | -6 | -6 |
+| 74 | Lemon-Garlic Salmon, Potatoes & Broccoli Tray Bake | -4 | -4 | -4 | -4 | -4 |
+| 75 | Smoky TVP, red lentil & kidney bean chili | -8 | -8 | **-11** | -8 | -8 |
+| 76 | Kimchi egg & whole-wheat noodle stir-fry | -3 | -3 | -3 | -3 | -3 |
+| 77 | Korean-inspired sheet-pan soy-garlic tofu with cabbage and bulgur | -4 | -4 | -4 | -4 | -4 |
+| 78 | Ginger-peanut broccoli, tofu & buckwheat soba | -4 | -4 | -4 | -4 | -4 |
+| 79 | Lemon-garlic chicken, white bean & spinach gnocchi skillet | -2 | -2 | -2 | -2 | -2 |
+| 80 | Chicken fajita quinoa and black bean bowls | -8 | -8 | -8 | -8 | -8 |
+| 81 | Kimchi-Tofu Cabbage Rice Bowls | -1 | -1 | -1 | -1 | -1 |
+| 82 | Ginger-soy broccoli tofu whole-wheat noodles | -4 | -4 | -4 | -4 | -4 |
+| 83 | Lemon-Garlic Chicken and Spinach Gnocchi | -2 | -2 | -2 | -2 | -2 |
+| 84 | Ginger-soy tofu, cabbage & whole-wheat noodles | -6 | -6 | -6 | -6 | -6 |
 
-Scores that differ from the reported one are in bold. Recipes whose score changes: 9 when optional ingredients are added, 4 when quantified serving sides are dropped, 3 / 1 when jarred sauces and the ready-made lentils count 0 % / 100 % towards fruit, vegetables and nuts.
+Scores that differ from the reported one are in bold. Recipes whose score changes: 9 when optional ingredients are added, 6 when quantified serving sides are dropped, 4 / 1 when jarred sauces and the ready-made lentils count 0 % / 100 % towards fruit, vegetables and nuts.
 
 ## How firm each score is
 
@@ -284,6 +346,26 @@ The model works in steps, so a value close to a threshold can move the score. Th
 | 62 | Soy-Ginger Tofu & Broccoli Rice Bowls | -2 | -3 | -1 | no |
 | 63 | Broccoli Lentil Curry with Quinoa | -7 | -10 | -6 | no |
 | 64 | Gnocchi with Chickpea & Spinach Stir-Fry (Garlic-Lemon) | -1 | -4 | -1 | no |
+| 65 | Vietnamese-Inspired Peanut-Lime Tofu Bowls | -4 | -6 | -2 | no |
+| 66 | Turkey, spinach and whole-wheat pasta skillet | -4 | -5 | -3 | no |
+| 67 | Ginger chicken vegetable fried rice (East Asian-inspired, skillet) | -4 | -5 | -2 | no |
+| 68 | Ginger-soy salmon, brown rice and edamame bowls | -4 | -5 | -4 | no |
+| 69 | Lean turkey, black bean and corn chili | -6 | -8 | -5 | no |
+| 70 | Sheet-pan teriyaki chicken, broccoli & brown rice | -3 | -4 | -3 | no |
+| 71 | Turkey & lentil whole-wheat bolognese | -5 | -6 | -5 | no |
+| 72 | Sheet-pan chicken fajita, black bean and brown-rice bowls | -5 | -6 | -3 | no |
+| 73 | Smoky cod, lentil & brown-rice bowls | -6 | -7 | -5 | no |
+| 74 | Lemon-Garlic Salmon, Potatoes & Broccoli Tray Bake | -4 | -5 | -3 | no |
+| 75 | Smoky TVP, red lentil & kidney bean chili | -8 | -12 | -7 | no |
+| 76 | Kimchi egg & whole-wheat noodle stir-fry | -3 | -4 | -3 | no |
+| 77 | Korean-inspired sheet-pan soy-garlic tofu with cabbage and bulgur | -4 | -6 | -4 | no |
+| 78 | Ginger-peanut broccoli, tofu & buckwheat soba | -4 | -6 | -3 | no |
+| 79 | Lemon-garlic chicken, white bean & spinach gnocchi skillet | -2 | -3 | -2 | no |
+| 80 | Chicken fajita quinoa and black bean bowls | -8 | -8 | -6 | no |
+| 81 | Kimchi-Tofu Cabbage Rice Bowls | -1 | -3 | -1 | no |
+| 82 | Ginger-soy broccoli tofu whole-wheat noodles | -4 | -6 | -4 | no |
+| 83 | Lemon-Garlic Chicken and Spinach Gnocchi | -2 | -3 | -1 | no |
+| 84 | Ginger-soy tofu, cabbage & whole-wheat noodles | -6 | -6 | -4 | no |
 
 ## Ingredients left out of each recipe
 
@@ -581,6 +663,60 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 - salt, pepper and soy sauce; 2 tbsp water to wilt *(no quantity given / steams)*
 - 1 tsp red pepper flakes *(marked optional by the recipe; counted only in the '+ optional' column)*
 
+**Row 66 - Turkey, spinach and whole-wheat pasta skillet**
+
+- reserving 1 cup pasta water; loosening with pasta water as needed *(amount used not fixed ('as needed'); the rest is drained)*
+
+**Row 67 - Ginger chicken vegetable fried rice (East Asian-inspired, skillet)**
+
+- cook chicken with a splash of water *(no quantity given / steams)*
+
+**Row 68 - Ginger-soy salmon, brown rice and edamame bowls**
+
+- microwave edamame with a splash of water *(no quantity given / steams)*
+
+**Row 69 - Lean turkey, black bean and corn chili**
+
+- add a splash of water if it gets too thick *(no quantity given)*
+
+**Row 74 - Lemon-Garlic Salmon, Potatoes & Broccoli Tray Bake**
+
+- season with salt and garlic powder: Garlic powder (1 jar); Salt (to taste) *(no quantities in the steps)*
+
+**Row 75 - Smoky TVP, red lentil & kidney bean chili**
+
+- adding a splash of water if thick *(no quantity given)*
+
+**Row 76 - Kimchi egg & whole-wheat noodle stir-fry**
+
+- toss in noodles with a splash of pasta water (1/2 cup reserved) *(no quantity given ('a splash'); the rest of the cooking water is drained)*
+
+**Row 78 - Ginger-peanut broccoli, tofu & buckwheat soba**
+
+- Add broccoli and 1/4 cup water; cover 3-4 minutes *(water that only steams)*
+
+**Row 79 - Lemon-garlic chicken, white bean & spinach gnocchi skillet**
+
+- Add chicken with 2 tbsp water; stir-cook until browned *(water that only steams off)*
+
+**Row 80 - Chicken fajita quinoa and black bean bowls**
+
+- Fresh cilantro (1 small bunch); finish with chopped cilantro *(a bunch of herb whose amount the steps do not give)*
+
+**Row 82 - Ginger-soy broccoli tofu whole-wheat noodles**
+
+- Add broccoli and 1/3 cup water to the skillet, cover and steam *(water that only steams)*
+
+**Row 83 - Lemon-Garlic Chicken and Spinach Gnocchi**
+
+- Flat-leaf parsley (1 small bunch); chop the parsley *(a bunch of herb whose amount the steps do not give)*
+- add a splash of water if it sticks *(no quantity given)*
+
+**Row 84 - Ginger-soy tofu, cabbage & whole-wheat noodles**
+
+- Scallions (1 bunch); finish with scallions *(no quantity in the steps; a bunch bought (as in row 62))*
+- Garlic (1 bulb); Fresh ginger (1 small piece (about 2 oz)); mince the garlic and ginger *(no quantities in the steps; a bulb and a piece of root bought (as in rows 53 and 62))*
+
 ## Recipe-specific assumptions
 
 **Row 3 - Beef and Broccoli**
@@ -828,6 +964,132 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 - 2 cans chickpeas: drained and rinsed
 - 1 tsp red pepper flakes: marked optional in the shopping list
 
+**Row 65 - Vietnamese-Inspired Peanut-Lime Tofu Bowls**
+
+- extra-firm tofu (2 blocks): a block taken as 14 oz (397 g)
+- frozen stir-fry vegetables (2 bags): bag size not given: 20 oz, the size the same app gives for this product in row 67 (40 oz in all); split equally by weight into broccoli, carrots, snap peas and red pepper (as in row 19)
+
+**Row 66 - Turkey, spinach and whole-wheat pasta skillet**
+
+- Whole-wheat penne (16 oz): cooked and drained: entered at its boiled weight
+- Frozen chopped spinach (12 oz): raw-spinach entry used for frozen (USDA frozen, unprepared: 29 vs 23 kcal, 74 vs 79 mg sodium)
+- Italian seasoning (1 tsp): steps give no amount: the shopping-list amount is used
+
+**Row 67 - Ginger chicken vegetable fried rice (East Asian-inspired, skillet)**
+
+- Microwave rice (3 pouches, about 8.8 oz each): ready-cooked: 3 x 8.8 oz taken as plain cooked long-grain white rice (variety not stated); any oil in the pouches is not counted
+- Frozen stir-fry vegetables (1 bag, 20 oz): split equally by weight into broccoli, carrots, snap peas and red pepper (as in row 19)
+
+**Row 68 - Ginger-soy salmon, brown rice and edamame bowls**
+
+- Reduced-sodium soy sauce (2 tbsp): steps give no amount: the shopping-list amount is used
+- mix with soy sauce and 2 tbsp water; brush over salmon: glaze baked on the salmon: counted like a marinade
+
+**Row 69 - Lean turkey, black bean and corn chili**
+
+- Chili powder (2 tbsp): steps give no amount: the shopping-list amount is used
+- Ground cumin (1 tsp): steps give no amount: the shopping-list amount is used
+- Canola oil (1 tbsp): steps give no amount: the shopping-list amount is used
+- Salt (1/2 tsp): steps give no amount: the shopping-list amount is used
+- Black pepper (1/2 tsp): steps give no amount: the shopping-list amount is used
+
+**Row 70 - Sheet-pan teriyaki chicken, broccoli & brown rice**
+
+- start 2 cups brown rice with the package's water ratio: cooked separately and divided with the chicken and broccoli: a side, as in rows 47 and 63
+- Frozen broccoli florets (24 oz): raw-broccoli entry used for frozen (USDA frozen, unprepared: 26 vs 34 kcal)
+- Honey (2 tbsp): steps give no amount: the shopping-list amount is used
+- Cornstarch (1 tbsp): steps give no amount: the shopping-list amount is used
+- Garlic powder (1 tsp): steps give no amount: the shopping-list amount is used
+
+**Row 71 - Turkey & lentil whole-wheat bolognese**
+
+- Whole-wheat spaghetti (12 oz dry): cooked and drained: entered at its boiled weight
+- Red lentils (3/4 cup dry): simmered in the sauce (water lines)
+- 2 cups water -- share absorbed by the lentils: 473 g water: the lentils take up 292 g (144 g x 2.02, USDA raw/boiled lentil ratio), which counts as FVN; the rest stays in the sauce
+- Crushed tomatoes, no-salt-added if available (1 can (28 oz)): no-salt-added, as the recipe asks; USDA has no no-salt crushed tomatoes, so the no-salt tomato puree entry (key passata) stands in
+- Chopped spinach, frozen (6 oz): raw-spinach entry used for frozen
+- Italian seasoning (1 tsp): steps give no amount: the shopping-list amount is used
+
+**Row 72 - Sheet-pan chicken fajita, black bean and brown-rice bowls**
+
+- Black beans (2 cans, drained and rinsed): can size not given: 15 oz
+- Frozen pepper and onion strips (1 bag (12 oz)): frozen blend of peppers and onion: split equally by weight into green pepper, red pepper and onion
+- Salsa (1 cup); top with salsa: USDA: 1 cup = 259 g
+- Taco seasoning (1 packet); toss with taco seasoning: a single-use packet bought for this dish: counted in full (not a jar of which an unknown part is used)
+
+**Row 73 - Smoky cod, lentil & brown-rice bowls**
+
+- Frozen tilapia fillets (1.5 lb used): the title says cod; tilapia is what is bought
+- put 1 cup rice, 1 cup rinsed lentils and 4 cups water in a covered pot: cooked in the stated water (water lines)
+- 4 cups water -- share absorbed by the lentils: 946 g water: lentils take up 389 g and rice 367 g (USDA raw/cooked ratios); the lentil share counts as FVN; the other 558 g (incl. 191 g neither absorbs) is counted, as evaporation is not modelled
+- Frozen pepper-and-onion mix (1 bag (12 oz)): frozen blend of peppers and onion: split equally by weight into green pepper, red pepper and onion
+- Smoked paprika (1 tsp): steps give no amount: the shopping-list amount is used
+- Salt (1/2 tsp): steps give no amount: the shopping-list amount is used
+
+**Row 75 - Smoky TVP, red lentil & kidney bean chili**
+
+- Plain unseasoned TVP (textured vegetable protein) (100 g dry); stir in ... dry TVP; simmer 5 minutes ... until TVP is hydrated: counted dry; hydrated in the chili liquid (water lines)
+- Red lentils, dry (200 g (about 1 cup)); add lentils, tomatoes and 3 cups water; simmer until lentils are tender: first-listed amount; cooked in the chili liquid (water lines)
+- 3 cups water -- share absorbed by the lentils: 710 g water split: the lentils absorb 405 g (200 g x 2.02, from the USDA raw/boiled lentil energy ratio 3.02, as in row 60); the lentil share counts as FVN
+- No-salt-added kidney beans (1 can, 15 oz); stir in drained, rinsed kidney beans: drained
+- Bell pepper (1 medium): colour not stated
+- Corn tortillas (5 small (6-inch)); serve one tortilla with each: served on the side
+- Ground cumin ... (2 tsp cumin); add cumin, chili powder and paprika: amount from the shopping list (the steps give none)
+- chili powder (1 tsp each chili powder and paprika): amount from the shopping list (the steps give none)
+- smoked paprika (1 tsp each chili powder and paprika): amount from the shopping list (the steps give none)
+- salt (1/2 tsp salt): the steps never mention salt; the 1/2 tsp the shopping list gives for this dish is counted
+
+**Row 76 - Kimchi egg & whole-wheat noodle stir-fry**
+
+- Green cabbage (1 small head; use half); shred half the cabbage: half of a small head (USDA: small head = 714 g)
+
+**Row 77 - Korean-inspired sheet-pan soy-garlic tofu with cabbage and bulgur**
+
+- Bulgur wheat (1 bag (use about 1 1/2 cups dry)); simmer bulgur according to its pack directions; drain if needed: 1.5 cups dry, entered at the cooked weight (x 4.12, see foods.csv)
+- Green cabbage (1 small head); slice cabbage thinly: USDA: small head = 714 g
+- Carrots (1 bag); slice carrots thinly: bag size not stated: 1 lb assumed (the bag size the same app lists in rows 91 and 99)
+- Rice vinegar (1 bottle (use 2 tbsp)); stir 1 tbsp soy sauce with rice vinegar: amount from the shopping list
+
+**Row 78 - Ginger-peanut broccoli, tofu & buckwheat soba**
+
+- Broccoli (2 large crowns (about 2 lb), cut into florets): the weight the recipe gives for the two large crowns
+
+**Row 79 - Lemon-garlic chicken, white bean & spinach gnocchi skillet**
+
+- Cannellini beans, no-salt-added (2 x 15 oz cans); drain/rinse the beans: drained
+- lemon zest: zest of one lemon
+- Shredded parmesan (1/2 cup): shredded parmesan entered as grated (1 cup = 100 g)
+
+**Row 80 - Chicken fajita quinoa and black bean bowls**
+
+- Dry quinoa (1.25 cups (about 8 oz)); start it in a pot with 2.5 cups water: first-listed amount; cooked by absorption
+- No-salt-added black beans (2 cans (15 oz each)); stir in drained, rinsed beans: drained
+- Bell peppers (2 medium): colour not stated
+- Ground cumin (1 tsp); cook chicken with cumin and chili powder: amount from the shopping list (the steps give none)
+- Chili powder (1 tsp): amount from the shopping list (the steps give none)
+
+**Row 81 - Kimchi-Tofu Cabbage Rice Bowls**
+
+- Vegan kimchi (1 1/2 cups (about 12 oz)); fold in kimchi: first-listed amount (USDA: 1 cup = 150 g); 'about 12 oz' reads as the volume, 1 1/2 cups = 12 fl oz
+- Green cabbage (1/2 medium head (about 1 lb)): half a USDA medium head (908 g) is the same 1 lb
+
+**Row 82 - Ginger-soy broccoli tofu whole-wheat noodles**
+
+- Extra-firm tofu (2 blocks): block size not stated: 14 oz each (the size given in rows 92, 96 and 99)
+- Fresh ginger (1 thumb-sized piece); stir in finely grated ginger: a thumb-sized piece taken as a 1-inch piece
+
+**Row 83 - Lemon-Garlic Chicken and Spinach Gnocchi**
+
+- Cherry tomatoes (1 pint (about 280 g)); halve the tomatoes: first-listed amount (1 pint = 298 g), as in row 48
+- lemon zest: zest of one lemon
+
+**Row 84 - Ginger-soy tofu, cabbage & whole-wheat noodles**
+
+- Green cabbage (1 small head (about 2 lb)): the weight the recipe gives
+- Reduced-sodium soy sauce (1 bottle (use about 2 tbsp)): amount from the shopping list
+- Rice vinegar (1 bottle (use about 2 tbsp)): amount from the shopping list
+- Canola oil (1 bottle (use about 1 tbsp)); heat the oil: amount from the shopping list
+
 ## Food composition entries used
 
 | Ingredient key | Source | kJ | Sat fat | Sugars | Sodium mg | Fibre | Protein | FVN | Note |
@@ -860,8 +1122,10 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | broth_chicken_low_sodium | USDA sr legacy 171609: Soup, chicken broth, low sodium, canned | 67 | 0.179 | 0.13 | 30 | 0 | 2 | 0 |  |
 | broth_vegetable | USDA sr legacy 171583: Soup, vegetable broth, ready to serve | 22 | 0.028 | 0.55 | 296 | 0 | 0.24 | 0 | 1 cup taken as 240 g |
 | brown_sugar | USDA sr legacy 168833: Sugars, brown | 1590 | 0 | 97.02 | 28 | 0 | 0.12 | 0 |  |
+| bulgur_cooked | USDA sr legacy 170287: Bulgur, cooked | 347 | 0.042 | 0.1 | 5 | 4.5 | 3.08 | 0 | cup_dry = 1 cup dry bulgur (140 g, FDC 170688) at its cooked weight: x 4.12, the energy ratio 1431/347 used for rice (rule 6). Given as a unit because compute_nutrition.py caps a dry_fdc_id factor at 4 |
 | butter | USDA sr legacy 173410: Butter, salted | 2999 | 51.368 | 0.06 | 643 | 0 | 0.85 | 0 |  |
 | cabbage | USDA sr legacy 169975: Cabbage, raw | 103 | 0.034 | 3.2 | 18 | 2.5 | 1.28 | 1 | also coleslaw mix |
+| cannellini_nosalt_drained | USDA sr legacy 175203: Beans, white, mature seeds, cooked, boiled, without salt | 581 | 0.091 | 0.34 | 6 | 6.3 | 9.73 | 1 | no-salt-added canned cannellini beans, drained and rinsed: 'Beans, white, mature seeds, cooked, boiled, without salt' (USDA has no cannellini entry); a 15-oz can drains to 254 g |
 | carrot | USDA sr legacy 170393: Carrots, raw | 173 | 0.032 | 4.74 | 69 | 2.8 | 0.93 | 1 |  |
 | cashews | USDA sr legacy 170162: Nuts, cashew nuts, raw | 2314 | 7.783 | 5.91 | 12 | 3.3 | 18.22 | 1 | 1 cup = 137 g (FDC 169421) |
 | cauliflower_frozen | USDA sr legacy 170398: Cauliflower, frozen, unprepared | 100 | 0.041 | 2.22 | 24 | 2.3 | 2.01 | 1 |  |
@@ -875,6 +1139,7 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | chicken_thigh | USDA sr legacy 173627: Chicken, broilers or fryers, dark meat, thigh, meat only, raw | 507 | 1.097 | 0 | 95 | 0 | 19.66 | 0 |  |
 | chickpeas_canned_drained | USDA sr legacy 173801: Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water | 578 | 0.213 | 4 | 212 | 6.3 | 7.04 | 1 | canned chickpeas, drained and rinsed (regular, salted) |
 | chickpeas_nosalt_drained | USDA sr legacy 173757: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt | 686 | 0.269 | 4.8 | 7 | 7.6 | 8.86 | 1 | no-salt-added canned chickpeas, rinsed: 'cooked, boiled, without salt'; 1 cup drained = 152 g (FDC 173801) |
+| chili_powder | USDA sr legacy 171319: Spices, chili powder | 1179 | 2.462 | 7.19 | 2867 | 34.8 | 13.46 | 0 | US chili powder (a blend with salt and cumin), not cayenne (red_pepper_flakes); USDA: 1 tsp = 2.7 g, 1 tbsp = 8 g |
 | chinese_sausage | custom entry (see note) | 2038 | 23.7 | 5.26 | 1320 | 0.7 | 18.4 | 0 | USDA Branded Foods, FDC 2066352 (Wei-Chuan Chinese Style Sausage, 487 kcal); 1 link = 38 g |
 | cilantro | USDA sr legacy 169997: Coriander (cilantro) leaves, raw | 95 | 0.014 | 0.87 | 46 | 2.8 | 2.13 | 1 | USDA: 1/4 cup = 4 g; a bunch taken as 80 g |
 | cinnamon | USDA sr legacy 171320: Spices, cinnamon, ground | 1035 | 0.345 | 2.17 | 10 | 53.1 | 3.99 | 0 | also stand-in for five-spice powder |
@@ -904,12 +1169,14 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | ginger | USDA sr legacy 169231: Ginger root, raw | 333 | 0.203 | 1.7 | 13 | 2 | 1.82 | 1 | USDA: 1 tsp = 2 g, 5 slices = 11 g; a 1-inch piece taken as 1 tbsp (6 g); paste 15 g per tbsp |
 | ginger_ground | USDA sr legacy 170926: Spices, ginger, ground | 1404 | 2.599 | 3.39 | 27 | 14.1 | 8.98 | 0 |  |
 | gnocchi | custom entry (see note) | 686 | 0 | 0.61 | 448 | 1.2 | 4.24 | 0 | shelf-stable potato gnocchi as purchased: USDA Branded Foods FDC 2677249 (164 kcal; six brands range 156-167 kcal, 250-661 mg sodium) |
+| gochujang | custom entry (see note) | 836.8 | 0 | 15 | 2400 | 5 | 5 | 0 | USDA Branded Foods FDC 2113732 (Chung Jung One Sunchang Gochujang hot pepper paste, 200 kcal; label serving 1 tbsp = 20 g) |
 | green_beans_frozen | USDA sr legacy 169963: Beans, snap, green, frozen, cooked, boiled, drained without salt | 117 | 0.044 | 1.88 | 1 | 3 | 1.49 | 1 | steamed from frozen |
 | green_chili | USDA fndds 2709798: Peppers, hot, raw | 142.3 | 0.067 | 4.71 | 6 | 2.2 | 1.39 | 1 | FNDDS 'Peppers, hot, raw': 1 whole = 15 g |
 | hoisin | USDA sr legacy 172886: Sauce, hoisin, ready-to-serve | 920 | 0.568 | 27.26 | 1615 | 2.8 | 3.31 | 0 |  |
 | honey | USDA sr legacy 169640: Honey | 1272 | 0 | 82.12 | 4 | 0.2 | 0.3 | 0 |  |
 | kale | USDA sr legacy 168421: Kale, raw | 148 | 0.178 | 0.99 | 53 | 4.1 | 2.92 | 1 |  |
 | ketchup | USDA sr legacy 168556: Catsup | 423 | 0.014 | 21.27 | 907 | 0.3 | 1.04 | 0 |  |
+| kidney_beans_nosalt_drained | USDA sr legacy 175194: Beans, kidney, red, mature seeds, cooked, boiled, without salt | 532 | 0.072 | 0.32 | 2 | 7.4 | 8.67 | 1 | no-salt-added canned red kidney beans, drained and rinsed: 'cooked, boiled, without salt'; a 15-oz can drains to 254 g (USDA figure for canned chickpeas) |
 | kimchi | USDA sr legacy 170392: Cabbage, kimchi | 65 | 0.067 | 1.06 | 498 | 1.6 | 1.1 | 1 |  |
 | lemon_juice | USDA sr legacy 167747: Lemon juice, raw | 91 | 0.04 | 2.52 | 1 | 0.3 | 0.35 | 1 | USDA: 1 lemon yields 48 g juice |
 | lemon_peel | USDA sr legacy 167749: Lemon peel, raw | 197 | 0.039 | 4.17 | 6 | 10.6 | 1.5 | 1 | zest of one lemon taken as 1 tbsp |
@@ -950,6 +1217,8 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | parmesan_grated | USDA sr legacy 171247: Cheese, parmesan, grated | 1757 | 15.371 | 0.07 | 1804 | 0 | 28.42 | 0 |  |
 | parsley | USDA sr legacy 170416: Parsley, fresh | 151 | 0.132 | 0.85 | 56 | 3.3 | 2.97 | 1 |  |
 | passata | USDA sr legacy 170460: Tomato products, canned, puree, without salt added | 158 | 0.029 | 4.83 | 28 | 1.9 | 1.65 | 1 | 'Tomato products, canned, puree, without salt added' |
+| peanut_butter | USDA sr legacy 174266: Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program) | 2501 | 10.325 | 10.49 | 426 | 5 | 22.21 | 1 | smooth peanut butter, with salt; USDA: 2 tbsp = 32 g, 1 cup = 258 g. Ground peanuts: counted as nuts, like peanuts |
+| peanut_butter_unsalted | USDA sr legacy 172470: Peanut butter, smooth style, without salt | 2501 | 10.325 | 10.49 | 17 | 5 | 22.21 | 1 | 'Peanut butter, smooth style, without salt'; ground peanuts, counted as nuts like peanuts |
 | peanuts | USDA sr legacy 172430: Peanuts, all types, raw | 2374 | 6.279 | 4.72 | 18 | 8.5 | 25.8 | 1 |  |
 | peas_frozen | USDA sr legacy 170016: Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program) | 322 | 0.066 | 5 | 108 | 4.5 | 5.22 | 1 |  |
 | pineapple | USDA sr legacy 169124: Pineapple, raw, all varieties | 209 | 0.009 | 9.85 | 1 | 1.4 | 0.54 | 1 |  |
@@ -1008,6 +1277,7 @@ Ingredients without a usable quantity cannot be weighed and are not scored.
 | tomatoes_diced_canned | USDA sr legacy 170051: Tomatoes, red, ripe, canned, packed in tomato juice | 69 | 0.034 | 2.55 | 115 | 1.9 | 0.79 | 1 |  |
 | tomatoes_diced_canned_nosalt | USDA sr legacy 170138: Tomatoes, red, ripe, canned, packed in tomato juice, no salt added | 69 | 0.034 | 2.55 | 10 | 1.9 | 0.79 | 1 |  |
 | tomatoes_green_chilies_canned | USDA sr legacy 170053: Tomatoes, red, ripe, canned, with green chilies | 63 | 0.011 | 2.55 | 401 | 1.9 | 0.69 | 1 | sugars and fibre not reported; values of plain canned tomatoes (FDC 170051) [filled: sugars_g, fibre_g] |
+| tortilla_corn | USDA sr legacy 175036: Tortillas, ready-to-bake or -fry, corn | 912 | 0.453 | 0.88 | 45 | 6.3 | 5.7 | 0 | USDA: 1 tortilla = 24 g (a standard 6-inch corn tortilla) |
 | tortilla_ww | USDA sr legacy 174081: Tortillas, ready-to-bake or -fry, whole wheat | 1299 | 4.878 | 2.44 | 617 | 9.8 | 9.76 | 0 | 9-inch whole-wheat tortilla taken as 56 g (FNDDS default portion for 'Tortilla, whole wheat') |
 | turkey_bacon | USDA sr legacy 174592: Bacon, turkey, unprepared | 944 | 4.52 | 2.6 | 1069 | 0 | 15.94 | 0 | USDA: 1 slice (12 oz pkg) = 16 g. Sugars not reported for the raw product: taken from 'Bacon, turkey, microwaved' (FDC 171639, 4.24 g) scaled by the energy ratio 944/1539; fibre 0 (meat) [filled: sugars_g, fibre_g] |
 | turkey_ground_93 | USDA sr legacy 172850: Turkey, ground, 93% lean, 7% fat, raw | 628 | 2.17 | 0 | 69 | 0 | 18.73 | 0 |  |

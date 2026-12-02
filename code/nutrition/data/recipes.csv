@@ -822,3 +822,198 @@ row,role,qty,unit,food,fvn,text,note
 64,main,2,lemon,lemon_juice,,juice of 2 lemons,
 64,main,1,tsp,lemon_peel,,1 tsp zest,
 64,excluded,,,,,"salt, pepper and soy sauce; 2 tbsp water to wilt",no quantity given / steams
+65,main,28,oz,tofu_extra_firm,,extra-firm tofu (2 blocks),a block taken as 14 oz (397 g)
+65,main,1.5,cup,rice_brown_dry,,start 1.5 cups dry brown rice according to the package,
+65,main,10,oz,broccoli,,frozen stir-fry vegetables (2 bags),"bag size not given: 20 oz, the size the same app gives for this product in row 67 (40 oz in all); split equally by weight into broccoli, carrots, snap peas and red pepper (as in row 19)"
+65,main,10,oz,carrot,,frozen stir-fry vegetables (2 bags),
+65,main,10,oz,snap_peas,,frozen stir-fry vegetables (2 bags),
+65,main,10,oz,bell_pepper_red,,frozen stir-fry vegetables (2 bags),
+65,main,0.3333,cup,peanut_butter,,Whisk 1/3 cup peanut butter,
+65,main,2,tbsp,soy_sauce_low_sodium,,2 tablespoons soy sauce,
+65,main,1,lime,lime_juice,,juice of the lime,
+65,main,0.3333,cup,water,,1/3 cup warm water into a pourable sauce,
+66,main,1,lb,turkey_ground_93,,93% lean ground turkey (1 lb),
+66,main,16,oz,spaghetti_ww_dry,,Whole-wheat penne (16 oz),cooked and drained: entered at its boiled weight
+66,main,24,oz,passata,,Passata (strained tomatoes) (24 oz),
+66,main,12,oz,spinach,,Frozen chopped spinach (12 oz),"raw-spinach entry used for frozen (USDA frozen, unprepared: 29 vs 23 kcal, 74 vs 79 mg sodium)"
+66,main,1,medium,onion,,Yellow onion (1 medium),
+66,main,2,clove,garlic,,Garlic (2 cloves),
+66,main,5,oz,parmesan_grated,,Grated Parmesan (5 oz); fold in all the Parmesan,
+66,main,1,tsp,oregano_dried,,Italian seasoning (1 tsp),steps give no amount: the shopping-list amount is used
+66,excluded,,,,,reserving 1 cup pasta water; loosening with pasta water as needed,amount used not fixed ('as needed'); the rest is drained
+67,main,1.25,lb,chicken_breast,,Boneless skinless chicken breast (1.25 lb),
+67,main,26.4,oz,rice_white_cooked,,"Microwave rice (3 pouches, about 8.8 oz each)",ready-cooked: 3 x 8.8 oz taken as plain cooked long-grain white rice (variety not stated); any oil in the pouches is not counted
+67,main,5,oz,broccoli,,"Frozen stir-fry vegetables (1 bag, 20 oz)","split equally by weight into broccoli, carrots, snap peas and red pepper (as in row 19)"
+67,main,5,oz,carrot,,"Frozen stir-fry vegetables (1 bag, 20 oz)",
+67,main,5,oz,snap_peas,,"Frozen stir-fry vegetables (1 bag, 20 oz)",
+67,main,5,oz,bell_pepper_red,,"Frozen stir-fry vegetables (1 bag, 20 oz)",
+67,main,3,tbsp,soy_sauce_low_sodium,,3 tablespoons soy sauce (reduced-sodium),
+67,main,2,medium,scallion,,thinly slice 2 green onions,
+67,main,1,tbsp,ginger,,grate about 1 tablespoon ginger,
+67,excluded,,,,,cook chicken with a splash of water,no quantity given / steams
+68,main,1.5,lb,salmon,,Frozen salmon fillets (1.5 lb),
+68,main,1.5,cup,rice_brown_dry,,Brown rice (1.5 cups dry),
+68,main,12,oz,edamame,,Shelled edamame (1 bag (12 oz)),
+68,main,12,oz,carrot,,Carrots (12 oz),
+68,main,2,tbsp,soy_sauce_low_sodium,,Reduced-sodium soy sauce (2 tbsp),steps give no amount: the shopping-list amount is used
+68,main,1,inch,ginger,,Fresh ginger (1 inch piece),
+68,main,2,tbsp,water,,mix with soy sauce and 2 tbsp water; brush over salmon,glaze baked on the salmon: counted like a marinade
+68,excluded,,,,,microwave edamame with a splash of water,no quantity given / steams
+69,main,2,lb,turkey_ground_93,,93% lean ground turkey (2 lb),
+69,main,2,can15,black_beans_drained,,"Black beans (2 cans, 15 oz each); drain and rinse",
+69,main,14.5,oz,tomatoes_diced_canned,,"Diced tomatoes (1 can, 14.5 oz)",
+69,main,12,oz,corn_frozen,,"Frozen corn (1 bag, 12 oz)",
+69,main,1,medium,onion,,Yellow onion (1 medium),
+69,main,1,medium,bell_pepper_green,,Green bell pepper (1),
+69,main,2,tbsp,chili_powder,,Chili powder (2 tbsp),steps give no amount: the shopping-list amount is used
+69,main,1,tsp,cumin,,Ground cumin (1 tsp),steps give no amount: the shopping-list amount is used
+69,main,1,tbsp,oil_vegetable,,Canola oil (1 tbsp),steps give no amount: the shopping-list amount is used
+69,main,0.5,tsp,salt,,Salt (1/2 tsp),steps give no amount: the shopping-list amount is used
+69,main,0.5,tsp,black_pepper,,Black pepper (1/2 tsp),steps give no amount: the shopping-list amount is used
+69,main,1,cup,water,,1 cup water,
+69,excluded,,,,,add a splash of water if it gets too thick,no quantity given
+70,main,1.5,lb,chicken_breast,,Boneless skinless chicken breast (1.5 lb),
+70,side,2,cup,rice_brown_dry,,start 2 cups brown rice with the package's water ratio,"cooked separately and divided with the chicken and broccoli: a side, as in rows 47 and 63"
+70,main,24,oz,broccoli,,Frozen broccoli florets (24 oz),"raw-broccoli entry used for frozen (USDA frozen, unprepared: 26 vs 34 kcal)"
+70,main,3,tbsp,soy_sauce,,"Soy sauce (3 tbsp): 1 tbsp soy sauce (chicken), remaining soy sauce (sauce)",
+70,main,2,tbsp,honey,,Honey (2 tbsp),steps give no amount: the shopping-list amount is used
+70,main,1,tbsp,cornstarch,,Cornstarch (1 tbsp),steps give no amount: the shopping-list amount is used
+70,main,1,tsp,garlic_powder,,Garlic powder (1 tsp),steps give no amount: the shopping-list amount is used
+70,main,3,tbsp,water,,3 tbsp water (sauce),
+71,main,12,oz,spaghetti_ww_dry,,Whole-wheat spaghetti (12 oz dry),cooked and drained: entered at its boiled weight
+71,main,1,lb,turkey_ground_93,,93% lean ground turkey (1 lb),
+71,main,0.75,cup,lentils_red_raw,,Red lentils (3/4 cup dry),simmered in the sauce (water lines)
+71,main,291.5,g,water,1,2 cups water -- share absorbed by the lentils,"473 g water: the lentils take up 292 g (144 g x 2.02, USDA raw/boiled lentil ratio), which counts as FVN; the rest stays in the sauce"
+71,main,181.7,g,water,,2 cups water -- rest stays in the sauce,
+71,main,28,oz,passata,,"Crushed tomatoes, no-salt-added if available (1 can (28 oz))","no-salt-added, as the recipe asks; USDA has no no-salt crushed tomatoes, so the no-salt tomato puree entry (key passata) stands in"
+71,main,1,medium,onion,,Yellow onion (1 medium),
+71,main,2,medium,carrot,,Carrots (2 medium),
+71,main,2,clove,garlic,,Garlic (2 cloves),
+71,main,6,oz,spinach,,"Chopped spinach, frozen (6 oz)",raw-spinach entry used for frozen
+71,main,1,tbsp,oil_olive,,Olive oil (1 tbsp); warm the oil,
+71,main,1,tsp,oregano_dried,,Italian seasoning (1 tsp),steps give no amount: the shopping-list amount is used
+72,main,1.5,lb,chicken_breast,,Boneless skinless chicken breast (1½ lb),
+72,main,2,can15,black_beans_drained,,"Black beans (2 cans, drained and rinsed)",can size not given: 15 oz
+72,main,1.5,cup,rice_brown_dry,,Brown rice (1½ cups dry),
+72,main,4,oz,bell_pepper_green,,Frozen pepper and onion strips (1 bag (12 oz)),"frozen blend of peppers and onion: split equally by weight into green pepper, red pepper and onion"
+72,main,4,oz,bell_pepper_red,,Frozen pepper and onion strips (1 bag (12 oz)),
+72,main,4,oz,onion,,Frozen pepper and onion strips (1 bag (12 oz)),
+72,main,259,g,salsa,,Salsa (1 cup); top with salsa,USDA: 1 cup = 259 g
+72,main,1,lime,lime_juice,,Lime (1): top with lime juice,
+72,main,1,packet,taco_seasoning,,Taco seasoning (1 packet); toss with taco seasoning,a single-use packet bought for this dish: counted in full (not a jar of which an unknown part is used)
+73,main,1.5,lb,tilapia,,Frozen tilapia fillets (1.5 lb used),the title says cod; tilapia is what is bought
+73,main,1,cup,rice_brown_raw,,"put 1 cup rice, 1 cup rinsed lentils and 4 cups water in a covered pot",cooked in the stated water (water lines)
+73,main,1,cup,lentils_raw,,Dry lentils (1 cup dry),
+73,main,388.7,g,water,1,4 cups water -- share absorbed by the lentils,"946 g water: lentils take up 389 g and rice 367 g (USDA raw/cooked ratios); the lentil share counts as FVN; the other 558 g (incl. 191 g neither absorbs) is counted, as evaporation is not modelled"
+73,main,557.7,g,water,,4 cups water -- share absorbed by the rice or left in the pot,
+73,main,14.5,oz,tomatoes_diced_canned,,Diced tomatoes (1 can (14.5 oz)),
+73,main,4,oz,bell_pepper_green,,Frozen pepper-and-onion mix (1 bag (12 oz)),"frozen blend of peppers and onion: split equally by weight into green pepper, red pepper and onion"
+73,main,4,oz,bell_pepper_red,,Frozen pepper-and-onion mix (1 bag (12 oz)),
+73,main,4,oz,onion,,Frozen pepper-and-onion mix (1 bag (12 oz)),
+73,main,1,tsp,paprika,,Smoked paprika (1 tsp),steps give no amount: the shopping-list amount is used
+73,main,0.5,tsp,salt,,Salt (1/2 tsp),steps give no amount: the shopping-list amount is used
+74,main,2,lb,salmon,,Frozen salmon fillets (2 lb total (about 6 portions)),
+74,main,3,lb,potato,,Baby potatoes (1 bag (3 lb)),
+74,main,1.5,lb,broccoli,,"Broccoli crowns (2 crowns, about 1.5 lb total)",
+74,main,1,lemon,lemon_juice,,"Lemon (1): squeeze over half the lemon, then the remaining lemon",
+74,excluded,,,,,season with salt and garlic powder: Garlic powder (1 jar); Salt (to taste),no quantities in the steps
+75,main,100,g,tvp,,Plain unseasoned TVP (textured vegetable protein) (100 g dry); stir in ... dry TVP; simmer 5 minutes ... until TVP is hydrated,counted dry; hydrated in the chili liquid (water lines)
+75,main,200,g,lentils_red_raw,,"Red lentils, dry (200 g (about 1 cup)); add lentils, tomatoes and 3 cups water; simmer until lentils are tender",first-listed amount; cooked in the chili liquid (water lines)
+75,main,405,g,water,1,3 cups water -- share absorbed by the lentils,"710 g water split: the lentils absorb 405 g (200 g x 2.02, from the USDA raw/boiled lentil energy ratio 3.02, as in row 60); the lentil share counts as FVN"
+75,main,305,g,water,,"3 cups water -- rest (chili liquid, taken up by the TVP)",
+75,main,1,can15,kidney_beans_nosalt_drained,,"No-salt-added kidney beans (1 can, 15 oz); stir in drained, rinsed kidney beans",drained
+75,main,28,oz,tomatoes_diced_canned_nosalt,,"No-salt-added diced tomatoes (1 can, 28 oz)",
+75,main,1,medium,onion,,Yellow onion (1 medium),
+75,main,1,medium,bell_pepper_green,,Bell pepper (1 medium),colour not stated
+75,side,5,each,tortilla_corn,,Corn tortillas (5 small (6-inch)); serve one tortilla with each,served on the side
+75,main,1,tsp,oil_olive,,Olive oil (1 tsp); heat oil,
+75,main,2,tsp,cumin,,"Ground cumin ... (2 tsp cumin); add cumin, chili powder and paprika",amount from the shopping list (the steps give none)
+75,main,1,tsp,chili_powder,,chili powder (1 tsp each chili powder and paprika),amount from the shopping list (the steps give none)
+75,main,1,tsp,paprika,,smoked paprika (1 tsp each chili powder and paprika),amount from the shopping list (the steps give none)
+75,main,0.5,tsp,salt,,salt (1/2 tsp salt),the steps never mention salt; the 1/2 tsp the shopping list gives for this dish is counted
+75,excluded,,,,,adding a splash of water if thick,no quantity given
+76,main,10,large,egg,,Eggs (10 eggs); beat 10 eggs,
+76,main,1,lb,spaghetti_ww_dry,,Boil 1 lb whole-wheat spaghetti until just tender; drain,
+76,main,8,oz,kimchi,,Vegan cabbage kimchi (1 x 14 oz jar; use about 8 oz); add 8 oz vegan kimchi,
+76,main,357,g,cabbage,,Green cabbage (1 small head; use half); shred half the cabbage,half of a small head (USDA: small head = 714 g)
+76,main,2,medium,carrot,,Carrots (1 x 1 lb bag; use 2); slice 2 carrots,
+76,main,2,clove,garlic,,mince 2 garlic cloves,
+76,main,1,tbsp,soy_sauce_low_sodium,,1 tbsp reduced-sodium soy sauce,
+76,main,1,tbsp,oil_vegetable,,Heat 1 tbsp canola oil,
+76,excluded,,,,,toss in noodles with a splash of pasta water (1/2 cup reserved),no quantity given ('a splash'); the rest of the cooking water is drained
+77,main,28,oz,tofu_extra_firm,,Extra-firm tofu (2 x 14 oz blocks),
+77,main,1.5,cup_dry,bulgur_cooked,,Bulgur wheat (1 bag (use about 1 1/2 cups dry)); simmer bulgur according to its pack directions; drain if needed,"1.5 cups dry, entered at the cooked weight (x 4.12, see foods.csv)"
+77,main,714,g,cabbage,,Green cabbage (1 small head); slice cabbage thinly,USDA: small head = 714 g
+77,main,1,lb,carrot,,Carrots (1 bag); slice carrots thinly,bag size not stated: 1 lb assumed (the bag size the same app lists in rows 91 and 99)
+77,main,3,tbsp,soy_sauce_low_sodium,,Low-sodium soy sauce (use 3 tbsp): 2 tbsp (roast) + 1 tbsp (dressing),
+77,main,2,tbsp,vinegar,,Rice vinegar (1 bottle (use 2 tbsp)); stir 1 tbsp soy sauce with rice vinegar,amount from the shopping list
+77,main,2,tbsp,water,,and 2 tbsp water (dressing),
+77,main,3,clove,garlic,,mince 3 garlic cloves,
+77,main,1,tbsp,oil_vegetable,,Canola oil (use 1 tbsp); toss tofu and vegetables with 1 tbsp oil,
+78,main,28,oz,tofu_firm,,"Firm tofu (2 blocks (14 oz each), drained and cubed)",
+78,main,2,lb,broccoli,,"Broccoli (2 large crowns (about 2 lb), cut into florets)",the weight the recipe gives for the two large crowns
+78,main,8,oz,soba_dry,,Buckwheat soba noodles (1 package (about 8 oz)); cook soba per package directions; drain,
+78,main,2,tbsp,peanut_butter_unsalted,,"Peanut butter, unsalted (2 tbsp)",
+78,main,2,tbsp,soy_sauce_low_sodium,,Reduced-sodium soy sauce (2 tbsp),
+78,main,1,inch,ginger,,"Fresh ginger (1 inch piece, grated)",
+78,main,1,lime,lime_juice,,"Lime (1, juiced)",
+78,main,3,tbsp,water,,3 tbsp warm water (sauce),
+78,excluded,,,,,Add broccoli and 1/4 cup water; cover 3-4 minutes,water that only steams
+79,main,48,oz,gnocchi,,Plain potato gnocchi (3 x 16 oz packs),
+79,main,1,lb,chicken_breast,,Boneless skinless chicken breast (1 lb),
+79,main,2,can15,cannellini_nosalt_drained,,"Cannellini beans, no-salt-added (2 x 15 oz cans); drain/rinse the beans",drained
+79,main,14.5,oz,tomatoes_diced_canned,,Diced tomatoes (1 x 14.5 oz can),
+79,main,5,oz,spinach,,Baby spinach (1 x 5 oz bag),
+79,main,1,lemon,lemon_juice,,Lemon (1): fold in lemon zest and juice -- juice,
+79,main,1,tbsp,lemon_peel,,lemon zest,zest of one lemon
+79,main,0.5,cup,parmesan_grated,,Shredded parmesan (1/2 cup),shredded parmesan entered as grated (1 cup = 100 g)
+79,main,2,clove,garlic,,Garlic (2 cloves),
+79,main,1,tsp,oregano_dried,,Dried oregano (1 tsp),
+79,main,1,cup,water,,"Stir in tomatoes, beans, gnocchi and 1 cup water. Cover and simmer",
+79,excluded,,,,,Add chicken with 2 tbsp water; stir-cook until browned,water that only steams off
+80,main,1.5,lb,chicken_breast,,Boneless skinless chicken breast (1.5 lb),
+80,main,1.25,cup,quinoa_dry,,Dry quinoa (1.25 cups (about 8 oz)); start it in a pot with 2.5 cups water,first-listed amount; cooked by absorption
+80,main,2,can15,black_beans_nosalt_drained,,"No-salt-added black beans (2 cans (15 oz each)); stir in drained, rinsed beans",drained
+80,main,2,medium,bell_pepper_green,,Bell peppers (2 medium),colour not stated
+80,main,1,medium,onion,,Yellow onion (1 medium),
+80,main,2,lime,lime_juice,,Limes (2): finish with lime juice,
+80,main,3,clove,garlic,,Fresh garlic (3 cloves),
+80,main,1,tsp,cumin,,Ground cumin (1 tsp); cook chicken with cumin and chili powder,amount from the shopping list (the steps give none)
+80,main,1,tsp,chili_powder,,Chili powder (1 tsp),amount from the shopping list (the steps give none)
+80,excluded,,,,,Fresh cilantro (1 small bunch); finish with chopped cilantro,a bunch of herb whose amount the steps do not give
+81,main,1.25,cup,rice_white_dry,,Long-grain white rice (1 1/4 cups dry); cook with package-specified water; serve over rice,
+81,main,28,oz,tofu_extra_firm,,Extra-firm tofu (2 x 14 oz blocks),
+81,main,1.5,cup,kimchi,,Vegan kimchi (1 1/2 cups (about 12 oz)); fold in kimchi,"first-listed amount (USDA: 1 cup = 150 g); 'about 12 oz' reads as the volume, 1 1/2 cups = 12 fl oz"
+81,main,1,lb,cabbage,,Green cabbage (1/2 medium head (about 1 lb)),half a USDA medium head (908 g) is the same 1 lb
+81,main,2,medium,carrot,,Carrots (2 medium),
+81,main,3,clove,garlic,,Garlic (3 cloves),
+81,main,1,tbsp,soy_sauce_low_sodium,,Low-sodium soy sauce (1 tbsp),
+81,main,1,tbsp,gochujang,,Gochujang (1 tbsp),
+81,main,1,tbsp,oil_vegetable,,Canola oil (1 tbsp),
+82,main,1.5,lb,broccoli,,"Broccoli crowns (about 1.5 lb, use all)",
+82,main,1,lb,spaghetti_ww_dry,,Whole-wheat spaghetti (1 lb); cook pasta to package directions; drained pasta,
+82,main,28,oz,tofu_extra_firm,,Extra-firm tofu (2 blocks),"block size not stated: 14 oz each (the size given in rows 92, 96 and 99)"
+82,main,1,tbsp,soy_sauce_low_sodium,,Reduced-sodium soy sauce (1 tbsp),
+82,main,2,clove,garlic,,Garlic (1 bulb (use 2 cloves)); minced garlic,
+82,main,1,inch,ginger,,Fresh ginger (1 thumb-sized piece); stir in finely grated ginger,a thumb-sized piece taken as a 1-inch piece
+82,main,2,tbsp,water,,soy sauce with 2 tablespoons water,
+82,excluded,,,,,"Add broccoli and 1/3 cup water to the skillet, cover and steam",water that only steams
+83,main,1,kg,gnocchi,,Shelf-stable potato gnocchi (1 kg),
+83,main,680,g,chicken_breast,,Boneless skinless chicken breast (680 g (1.5 lb)),
+83,main,1,pint_cherry,tomato_raw,,Cherry tomatoes (1 pint (about 280 g)); halve the tomatoes,"first-listed amount (1 pint = 298 g), as in row 48"
+83,main,142,g,spinach,,Baby spinach (1 bag (142 g / 5 oz)); stir in spinach until wilted,
+83,main,1,lemon,lemon_juice,,Lemon (1): add lemon zest and juice -- juice,
+83,main,1,tbsp,lemon_peel,,lemon zest,zest of one lemon
+83,main,4,clove,garlic,,Garlic (1 head (use 4 cloves)); mince 4 garlic cloves,
+83,main,180,ml,water,,add gnocchi and 180 ml water. Cover and simmer,
+83,excluded,,,,,Flat-leaf parsley (1 small bunch); chop the parsley,a bunch of herb whose amount the steps do not give
+83,excluded,,,,,add a splash of water if it sticks,no quantity given
+84,main,28,oz,tofu_extra_firm,,Extra-firm tofu (2 x 14 oz blocks),
+84,main,12,oz,spaghetti_ww_dry,,"Whole-wheat spaghetti (1 x 12 oz package); cook per package directions, then drain",
+84,main,2,lb,cabbage,,Green cabbage (1 small head (about 2 lb)),the weight the recipe gives
+84,main,1,lb,carrot,,Carrots (1 x 1 lb bag); slice the carrots,
+84,main,2,tbsp,soy_sauce_low_sodium,,Reduced-sodium soy sauce (1 bottle (use about 2 tbsp)),amount from the shopping list
+84,main,2,tbsp,vinegar,,Rice vinegar (1 bottle (use about 2 tbsp)),amount from the shopping list
+84,main,1,tbsp,oil_vegetable,,Canola oil (1 bottle (use about 1 tbsp)); heat the oil,amount from the shopping list
+84,excluded,,,,,Scallions (1 bunch); finish with scallions,no quantity in the steps; a bunch bought (as in row 62)
+84,excluded,,,,,Garlic (1 bulb); Fresh ginger (1 small piece (about 2 oz)); mince the garlic and ginger,no quantities in the steps; a bulb and a piece of root bought (as in rows 53 and 62)

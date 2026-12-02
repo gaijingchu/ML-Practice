@@ -1,4 +1,4 @@
-# Adds OpenRouter as a model provider so the harness can run inkling.
+# The historical and chatbot baselines use Chat Completions. GPT tool calls use Responses.
 - id: llm-pi-ai
   config:
     providers:
@@ -12,3 +12,16 @@
         models:
           - id: thinkingmachines/inkling:free
             input: [text, image]
+          - id: deepseek/deepseek-v4.1-flash-1017
+            input: [text]
+      openrouter-responses:
+        apiKeyEnv: OPENROUTER_KEY
+        api: openai-responses
+        baseURL: https://openrouter.ai/api/v1
+        models:
+          - id: openai/gpt-6-luna
+            input: [text, image]
+            reasoningEfforts: {medium: medium}
+          - id: openai/gpt-6.1-terra
+            input: [text, image]
+            reasoningEfforts: {medium: medium}

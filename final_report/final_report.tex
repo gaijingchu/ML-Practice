@@ -1,0 +1,838 @@
+% !TEX program = pdflatex
+\input{preamble}
+
+\begin{document}
+\thispagestyle{plain}
+
+% ---------------------------------------------------------------- title
+{\sffamily\bfseries\fontsize{22}{26}\selectfont Meal Prep Advisor: final report\par}
+\vspace{5pt}
+{\sffamily\color{muted}Team J2IS: Jeremy, Jingchu, Ignacy, Souraja \quad\textperiodcentered\quad 10-718\par}
+\vspace{2pt}
+{\sffamily\small\color{muted}Code, data and instructions: \href{https://github.com/gaijingchu/ML-Practice}{\color{accent}github.com/gaijingchu/ML-Practice}
+\quad\textperiodcentered\quad app in \href{https://github.com/gaijingchu/ML-Practice/tree/main/meal-prep-advisor}{\color{accent}\texttt{meal-prep-advisor/}},
+analyses in \href{https://github.com/gaijingchu/ML-Practice/tree/main/code}{\color{accent}\texttt{code/}} (Appendix~\ref{app:repo})\par}
+{\sffamily\small\color{muted}Demo video (1:45): \href{https://github.com/gaijingchu/ML-Practice/blob/main/final_report/meal_prep_advisor_demo.mp4}{\color{accent}github.com/gaijingchu/ML-Practice/blob/main/final\_report/meal\_prep\_advisor\_demo.mp4}\par}
+\vspace{7pt}
+{\color{accent}\hrule height 1.2pt}
+\vspace{8pt}
+
+\begin{tcolorbox}[note]
+\lead{In short}
+We built an agent that turns one free-text request into meal-prep recipes, a shopping list and cooking timers.
+Offline, on 20 requests from our four users, its first version made healthier recipes than Google Search and a zero-shot chatbot
+but took much longer to cook, and on our model metric it was not clearly better overall (\MeanAdv{} against \MeanDeep{} and \MeanGoo).
+For Module~2 we built a blinded, randomized trial into the app and ran \TrialN{} plans.
+The base model mattered and the harness did not: GPT-6-Luna beat GPT-6.1-Terra by \TrialLunaTerra{} on the model metric,
+mostly through tastiness (\LTTaste{} points), while the two harnesses were \TrialHarness{} apart.
+A two-meal field pilot ran end to end and showed that price estimates are 2 to 6 times too high.
+We recommend a field trial of GPT-6-Luna, starting with users who care most about nutrition, and not trusting its prices yet.
+\end{tcolorbox}
+
+% ================================================================ Revisions
+\lead{Revisions}\par\vspace{2pt}
+Every item flagged in an earlier submission (score 1, or a comment asking for a change), and where this report addresses it.
+
+{\footnotesize
+\setlength{\LTpre}{2pt}
+\begin{longtable}{@{} P{3.1cm} P{5.6cm} P{7.3cm} @{}}
+\toprule
+\rowcolor{tint} \hd{Submission, item} & \hd{What was flagged} & \hd{What we did, where} \\
+\midrule
+\endhead
+Proposal Q1, problem & State the limits of meal prepping without ML more clearly & Part~1: repeated dishes, recipes too long for the time, whole packages wasted, nutrition unchecked \\
+Proposal Q2, goal & Say which goal comes first; satisfaction combines the others & Parts~1 and 2.1: satisfaction is the goal; the task metric combines the seven parts with each user's weights \\
+Proposal Q4a, capacity & Show $n$ recipes and let the user pick one & Part~1: the app shows 1 to 5 (default 3); we score the one picked \\
+Proposal Q7; baselines Part~1, ``how would you know it worked'' & Retention matters most. If every metric improves but nobody keeps using it, is it working? & Part~2.4: no. Continued use decides deployment, and the field trial ends with a free-choice week to measure it (Part~5.1) \\
+Proposal Q8, non-ML baseline & Use popular recipes or Google Search & Part~3.2: Google Search \\
+Proposal Q11, ethics & What would you do about the risks? & Part~6.3 \\
+Baselines Part~2.2, metric and constraint & Missing ingredients and shopping time; recipes without a prep time; how to choose among several Pareto-optimal systems & Part~2.2: how each estimate is made; one model metric per run with fixed anchors ranks systems, Pareto only describes trade-offs \\
+Baselines Part~3.1 & Does the same prompt make sense for Google and an LLM? & Part~3.2 \\
+Baselines Part~4, results & The same multi-criteria question & Part~3.4 ranks every method on the model metric \\
+ML solution Part~2 & Say explicitly that offline metrics should track online ones & Part~2.4, checked against the pilot in Part~5.2 \\
+ML solution Part~4 & More model families and harnesses, repeated runs, prompt variants, a browser tool & Parts~3.3 and 4: two GPT models, two harnesses, 48 blinded runs with repeated requests. Prompt variants and the browser tool: Part~6.2 \\
+Our change after the ML solution & Per-user rescaling changed every score when a model was added & Part~2.2: fixed anchors, used for every result here \\
+Teammate on the field writeup & ``Hold out users'' read like cross-validation & Part~2.3, reworded \\
+\bottomrule
+\end{longtable}
+}
+
+% ================================================================ Part 1
+\section{Problem and scope}
+\label{sec:problem}
+
+Many students and young professionals meal prep: once a week they cook one batch, split it into portions and eat it over the next days.
+Deciding what to cook is the hard part. The dish has to fit a budget, a diet and the time they have, use what one nearby store sells,
+and still taste good on day four. Without help people fall back on habit or a quick search, and the result is familiar:
+the same few dishes every week, recipes that take longer than the evening allows, whole packages bought for one tablespoon,
+and nutrition left unchecked because checking it is tedious.
+
+\lead{Goal}
+A better meal-prep week for less effort, judged by the person who eats it. ``Better'' has seven parts: shopping time, cooking time, cost,
+taste, nutrition, keeping to one's diet, and the time spent deciding. People weigh them differently, so we combine them with each
+user's own weights into one number (Part~\ref{sec:eval}). The user's overall satisfaction is the goal; the seven parts are how we measure it.
+
+\lead{Action and who decides}
+The user decides and the system advises. Once per prep session, usually once a week, the user types what they are craving, can add
+photos of the fridge, and gets 1 to 5 recipes (3 by default). They pick one, follow the shopping list and route, cook with the app's
+timer and rate the result. Nothing is bought or cooked automatically.
+
+\lead{Deployment setting}
+A web app that runs in Docker and calls a foundation model through OpenRouter, planning for Aldi and Giant Eagle near the user's zip code.
+The target population is adults in Pittsburgh who meal prep or want to. Our evaluation population is the four of us (Users 1 to 4),
+who wrote 20 requests before running anything and cook for 1 to 7 portions.
+
+\lead{Capacity}
+A person acts on one plan per prep session, at most one every six hours and usually one a week, and reads about three recipes before
+choosing. What matters is the one recipe they pick, not a ranking. A plan costs about \$0.10 of API credit with the GPT-6 models and
+takes 20 seconds to 6 minutes to generate.
+
+\lead{What classmates said}
+When we presented the project in class, 28 of 43 classmates said they would use it (9 of them with a condition), 10 said ``only if'' and 5 said no.
+The conditions were that it beats a frontier chatbot with web search, does not hallucinate, knows their cuisine, and does not take more
+effort than it saves. The first is why a zero-shot chatbot is our main baseline.
+
+% ================================================================ Part 2
+\section{The evaluation chain}
+\label{sec:eval}
+
+\subsection{Task metric}
+
+\textbf{Unit:} one person's prep session, meaning one request, the one recipe they choose, and the week of meals they cook from it.
+\textbf{Population:} adults in Pittsburgh who meal prep. For a run by user $u$, each metric $x_m$ is put on a fixed scale and averaged
+with the user's own weights $w_{u,m}$ (Very high 4, High 3, Medium 2, Low 1; Appendix~\ref{app:data}):
+\[
+  S \;=\; \frac{\sum_m w_{u,m}\, \tilde x_m}{\sum_m w_{u,m}},
+  \qquad
+  \tilde x_m = \frac{x_m - \mathrm{worst}_m}{\mathrm{best}_m - \mathrm{worst}_m}.
+\]
+The anchors are the best and worst values among the 40 baseline runs (Table~\ref{tab:metrics}). A score of 1 means as good as the best
+baseline value on every metric. Values outside 0 to 1 are allowed. The task metric is $S$ computed from what happens in the week.
+
+\begin{table}[!htb]
+\small
+\begin{tabularx}{\linewidth}{@{} P{2.6cm} L L P{1.3cm} P{1.9cm} @{}}
+\toprule
+\rowcolor{tint} \hd{Part} & \hd{Task metric: measured in the week} & \hd{Model metric: known before cooking} & \hd{Unit} & \hd{Best / worst} \\
+\midrule
+Shopping time & App timer & LLM estimate for the user's usual store & minutes & 15 / 75 \\
+Cooking time & App timer & LLM estimate from the recipe & minutes & 17.5 / 75 \\
+Price & Receipt total & LLM estimate of the items to buy & US\$ & 15 / 66.50 \\
+Tastiness & Rating after eating & Rating from the recipe text & 0--5 & 5 / 1 \\
+Nutrition & Ofcom score of the dish as cooked & Ofcom score of the recipe, by our code & points & $-$10 / 5 \\
+Diet violation & User checks the meal & User checks the recipe & 0/1 & 0 / 1 \\
+Time to decision & App timestamps, request to pick & Same & min:sec & 0:49 / 5:20 \\
+\bottomrule
+\end{tabularx}
+\caption{The seven parts of the score, how each is measured online and offline, and the fixed anchors (best = 1, worst = 0).}
+\label{tab:metrics}
+\end{table}
+
+\subsection{Model metric and its constraint}
+
+The model metric is the same formula on what we can know before anyone cooks (the middle column of Table~\ref{tab:metrics}).
+\textbf{Constraint:} the capacity in Part~\ref{sec:problem}. Each run is scored on the one recipe the user picks out of the $k\le5$ shown,
+one per prep session. A diet violation fails a plan outright, so we also report the violation rate and would not deploy a configuration
+that has one.
+
+\lead{How the estimates are made}
+Shopping time is estimated for the user's usual store, given how likely it is to stock every ingredient. The advisor is told to plan for
+one store and names the store for every ingredient, so a recipe that needs a second store shows it before the user chooses.
+Prep time does not depend on the recipe stating one: for the baselines an LLM estimated it from the steps, and the advisor reports its own estimate.
+
+\lead{Why fixed anchors}
+In the ML solution each user's metrics were rescaled over that user's runs, so adding a model changed every other model's score.
+With fixed anchors a run's score does not depend on what it is compared with, and every system gets one number, so systems can be ranked
+even when several are Pareto-optimal. We still use the seven parts to describe trade-offs. All results below use fixed anchors,
+so some differ from those in the ML solution and our slides.
+
+\subsection{Selection methodology and why it matches deployment}
+
+In deployment the advisor serves people it has never seen, and they do not know which model is behind it. We choose in two steps.
+First, an offline screen on the two users who ran every configuration (Users 1 and 4): we score each configuration for each of them and
+check whether the one that is best for one user is also good for the other. Nothing is trained, so this is a check across people,
+not cross-validation. Second, the Module~2 trial (Part~\ref{sec:module2}): the app assigns a configuration at random to each request
+and hides it, every user tries every kind of arm on their own requests, and we compare arms within users. This matches deployment
+better than the offline runs, where users knew which method they were rating.
+
+\subsection{Why the model metric should track the task metric, and when we would call it working}
+
+We expect the offline score to be correlated with the field score, not equal to it: if the estimates move with the real times and costs,
+and the weights describe what users care about, a configuration with a higher model metric gives a better week.
+The pilot (Part~\ref{sec:field}) supports this for cooking time and taste and contradicts it for price.
+A better task metric alone would not mean the advisor works. If every part improved but nobody used it again, it would not be working.
+Continued use decides deployment, so the field trial ends with a week in which participants choose freely, and the share who choose
+the advisor again is its deciding outcome.
+
+% ================================================================ Part 3
+\section{What we built and the model comparison}
+
+\subsection{The Meal Prep Advisor}
+
+A Flask app with five screens. \textbf{Plan:} the request (craving, what is at home as text or photos, cooking experience, number of
+recipes) plus saved settings (cooking frequency, meals per prep, budget, time, diet, zip code). \textbf{Pick:} the recipes side by side.
+\textbf{Shop:} a shopping list split by store, in visiting order, from a second agent call, with a timer and a receipt field.
+\textbf{Cook:} the steps and a timer. \textbf{Rate:} tastiness and effort.
+The agent is a foundation model inside an agent harness, run in a fresh, empty folder in a Docker container with shell and file tools.
+Its prompt names the seven metrics and says a plan must not lose on any of them (Appendix~\ref{app:prompts}). It writes its answer as JSON:
+for each recipe the ingredients to buy with store and price, at most eight steps, portions, cooking and shopping time, cost and nutrition.
+Everything in the prompt exists when the user clicks \emph{Suggest}; the agent never sees ratings or other runs.
+\emph{Trial mode} draws the configuration at random for each request and hides it until the results are exported (Part~\ref{sec:module2}).
+
+\subsection{Baselines}
+
+\textbf{Google Search} (non-ML, what people do today): the user types the request, reads the top results and picks a recipe.
+\textbf{Zero-shot DeepSeek} (V4.1-Flash, web chat, search off): the user types the same request and picks from the answer.
+Both use the same request text on purpose. The request is the user's own words, people do type such phrases into both,
+and rewording it for Google would add the user's search skill as a second difference between the methods.
+The clock runs from typing the request to choosing a recipe. In the trial, Google cannot be hidden behind the app, so a
+\textbf{naive DeepSeek} arm stands in for the chatbot: the same DeepSeek model, given only the request, through our harness and output format.
+
+\subsection{Model space}
+
+\begin{table}[!htb]
+\small
+\begin{tabularx}{\linewidth}{@{} P{3.0cm} P{3.0cm} P{3.3cm} L @{}}
+\toprule
+\rowcolor{tint} \hd{Harness} & \hd{Model} & \hd{Offline runs (unblinded)} & \hd{Trial runs (blinded)} \\
+\midrule
+DeepSeek Harness & Inkling (free) & 20, all users & -- \\
+DeepSeek Harness & GPT-6-Luna & 10, Users 1 and 4 & 11 \\
+Codex & GPT-6-Luna & 10, Users 1 and 4 & 9 \\
+Codex & GPT-6.1-Terra & -- & 15 \\
+DeepSeek Harness & GPT-6.1-Terra & -- & 8 \\
+DeepSeek Harness & DeepSeek V4.1-Flash, request only & -- & 5 (naive arm) \\
+\bottomrule
+\end{tabularx}
+\caption{Every configuration we ran. The trial counts are random draws, so they are unequal.}
+\label{tab:space}
+\end{table}
+
+\lead{Settings}
+GPT models through OpenRouter's Responses API with medium reasoning and at most 32{,}768 output tokens per call; Inkling and DeepSeek
+with the harness defaults. Live store prices off in every evaluation run (fetching pages with \texttt{curl} found no prices, because both
+stores render them with JavaScript). The prompt went through six fixes on real requests before the evaluation and was then frozen
+(Appendix~\ref{app:prompts}). We did not tune temperature or try other prompt wordings. In the trial each user repeated some requests,
+so run-to-run variation is part of the trial's residual spread.
+
+\subsection{Offline comparison with the baselines}
+
+The first configuration, DeepSeek Harness + Inkling, ran on all 20 requests (Table~\ref{tab:scorecard}).
+
+\begin{table}[!htb]
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{} l l l r r r c c @{}}
+\toprule
+\rowcolor{tint}
+\hd{Metric} & \hd{Unit} & \hd{Better} & \hd{Google} & \hd{DeepSeek} & \hd{Advisor} & \hd{Advisor vs Google} & \hd{vs DeepSeek} \\
+\midrule
+\rowsfrom{generated/ml_scorecard_rows}
+\bottomrule
+\end{tabular}
+\caption{Means over the 20 requests (best in bold). The bars count requests in which the advisor is better (\key{advisor}{left}),
+tied (\key{tie}{grey}) or worse than the baseline (right).}
+\label{tab:scorecard}
+\end{table}
+
+The advisor's recipes are healthier (Ofcom \NutrAdv{} against \NutrDeep{} and \NutrGoo, healthier in \NutrWinVsDeep{} and \NutrWinVsGoo{}
+of 20 requests) and rated tastier, but take much longer to cook (\PrepAdv{} minutes against about 40). They also look cheaper,
+but mostly because User~3 asked for single portions.
+Google's top results are popular, broadly written recipes, which is why they are quick to cook.
+On the model metric (Table~\ref{tab:compare}) these trade-offs nearly cancel.
+
+\begin{table}[!htb]
+\small\centering
+\begin{tabular}{@{} l r r r r r @{}}
+\toprule
+\rowcolor{tint} \hd{User} & \hd{Google} & \hd{DeepSeek} & \hd{Advisor} & \hd{Advisor beats Google} & \hd{Advisor beats DeepSeek} \\
+\midrule
+\rowsfrom{generated/field_comparison_rows}
+\bottomrule
+\end{tabular}
+\caption{Model metric, mean over each user's five requests (higher is better; best in bold), DeepSeek Harness + Inkling.}
+\label{tab:compare}
+\end{table}
+
+Over the 20 requests the advisor is \DiffGoo{} above Google Search (95\% bootstrap interval \CiGooLo{} to \CiGooHi) and \DiffDeep{} above
+DeepSeek (\CiDeepLo{} to \CiDeepHi). Both intervals include zero. It depends on the user: it wins all five requests for User~3 and loses all ten comparisons for User~1, who weights cooking time
+very high and got long recipes.
+This first version was not good enough to deploy.
+
+\subsection{Model selection}
+
+We then added GPT-6-Luna under both harnesses and ran it for Users 1 and 4 (Table~\ref{tab:selection}). User~4's GPT-6-Luna runs have no
+usable shopping time, cooking time and price (Part~6.2), so User~4 is scored on the four metrics recorded for every method.
+
+\begin{table}[!htb]
+\small\centering
+\begin{tabular}{@{} l r r r @{}}
+\toprule
+\rowcolor{tint} \hd{Method} & \hd{User 1 (7 metrics)} & \hd{User 4 (4 metrics)} & \hd{Mean} \\
+\midrule
+\rowsfrom{generated/field_selection_rows}
+\bottomrule
+\end{tabular}
+\caption{Offline screen: model metric, mean over each user's five requests (best in bold).}
+\label{tab:selection}
+\end{table}
+
+For User~1, Codex + GPT-6-Luna is clearly best and the Inkling configuration last, so the new model fixes the user the first version
+failed. For User~4 the three configurations are within 0.01, so User~4 neither confirms nor contradicts the choice.
+Codex + GPT-6-Luna has the highest mean (\SelChosenScore) and is the only configuration ahead of both baselines for both users.
+Two users cannot separate the harnesses, and nobody had tried the newer GPT-6.1-Terra. That is what Module~2 is for.
+
+% ================================================================ Part 4
+\section{Module 2: causal inference}
+\label{sec:module2}
+
+\subsection{Why this topic}
+
+The question behind every choice above is causal: if we switch the model or the harness, how much does a user's week change?
+Our offline comparisons cannot answer it, for three reasons.
+\begin{itemize}
+\item \textbf{The rater knew the method.} Users rated tastiness and judged effort knowing which method made the recipe.
+Expectations about ``our'' agent can move those ratings.
+\item \textbf{Configurations and users are confounded.} GPT-6-Luna was run only by Users 1 and 4, and users differ more than methods do
+(Table~\ref{tab:compare}). A difference between configurations could be a difference between people.
+\item \textbf{Nothing was randomized.} Which configuration ran on which request was our choice.
+\end{itemize}
+
+\subsection{What we implemented, and why}
+
+\lead{A blinded experiment, randomized within each user}
+We added a trial mode to the app. For each request it draws one of five arms, uniformly and with replacement: the $2\times2$ of harness
+(Codex, DeepSeek Harness) and model (GPT-6-Luna, GPT-6.1-Terra), and the naive DeepSeek arm. The app hides the arm in the interface,
+in its error messages and in the history, and the user picks and rates a recipe before the arm is revealed at export.
+Each user made 12 plans on their own requests, repeating some and writing new ones, \TrialN{} in all.
+Randomization makes the arm independent of the request and of the rater. Running every user through every kind of arm makes each user
+their own control. The factorial separates the effect of the model from that of the harness.
+
+\lead{Estimand}
+The average effect of an arm on the model metric, with every user weighted equally. The trial recipes have no Ofcom score yet,
+so the outcome uses the other six parts.
+
+\lead{Estimator}
+Least squares with arm and user fixed effects, reported as estimated marginal means (EMMs): the fitted value for each arm averaged over the
+four users with equal weight. Users differ a lot in level, and the draws were unequal by chance (User~1 never drew the naive arm);
+the user effects remove both problems.
+
+\lead{Inference}
+A randomization test. If the arm changed nothing, any reshuffle of the arm labels within a user would have been as likely as the one we
+got, so we reshuffle within users \TrialPerm{} times, refit, and count how often a contrast is at least as large as the observed one.
+It is exact under that null and needs no normality assumption, which matters with 5 to 15 runs per arm. Classical and HC3 intervals
+are reported next to it.
+
+\subsection{Why we expected it to help}
+
+It removes the rater's knowledge of the method, separates model from harness, and compares the advisor with a chatbot through the same
+interface. Its answer decides which configuration goes into the field trial, and its residual spread gives a better variance for the
+power calculation than our offline runs.
+
+\subsection{How we evaluated it, and what we found}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/trial_emm.pdf}
+\caption{Model metric by arm, user-adjusted (EMM) with 95\% intervals. Six parts of the metric; nutrition is not yet scored for the trial recipes.}
+\label{fig:emm}
+\end{figure}
+
+\begin{table}[!htb]
+\small\centering
+\begin{tabular}{@{} l r r r @{}}
+\toprule
+\rowcolor{tint} \hd{Contrast} & \hd{Estimate} & \hd{95\% interval} & \hd{Randomization $p$} \\
+\midrule
+GPT-6-Luna $-$ GPT-6.1-Terra (both harnesses) & \TrialLunaTerra & [\TrialLunaTerraLo, \TrialLunaTerraHi] & \TrialLunaTerraP \\
+Codex $-$ DeepSeek Harness (both models) & \TrialHarness & [\TrialHarnessLo, \TrialHarnessHi] & \TrialHarnessP \\
+Advisor, any arm $-$ naive DeepSeek & \TrialAdvNaive & [\TrialAdvNaiveLo, \TrialAdvNaiveHi] & \TrialAdvNaiveP \\
+GPT-6-Luna arms $-$ naive DeepSeek & \TrialLunaNaive & [\TrialLunaNaiveLo, \TrialLunaNaiveHi] & \TrialLunaNaiveP \\
+\bottomrule
+\end{tabular}
+\caption{Main contrasts on the model metric (six parts). Intervals are classical; HC3 intervals and the per-arm table are in Appendix~\ref{app:results}.}
+\label{tab:contrasts}
+\end{table}
+
+\lead{The base model matters}
+Both GPT-6-Luna arms score higher than both GPT-6.1-Terra arms (Figure~\ref{fig:emm}), by \TrialLunaTerra{} ($p=\TrialLunaTerraP$).
+The part that moves is the blinded tastiness rating: GPT-6-Luna's recipes were rated \LTTaste{} points higher on the 0--5 scale
+($p=\LTTasteP$), and their estimated price was about \$4 lower ($p=\LTPriceP$). Cooking and shopping times did not differ.
+The newer model is not the better one for our users.
+
+\lead{The harness does not}
+Codex and the DeepSeek Harness differ by \TrialHarness{} ($p=\TrialHarnessP$); with GPT-6-Luna alone, by \TrialCodexLunaVsDshLuna.
+At our residual spread, telling a difference that small apart from zero would take about \TrialNHarness{} runs per arm.
+
+\lead{Against a plain chatbot, not proven}
+The advisor arms are \TrialAdvNaive{} above the naive arm ($p=\TrialAdvNaiveP$), and the GPT-6-Luna arms \TrialLunaNaive{} ($p=\TrialLunaNaiveP$).
+The naive arm has only 5 runs, and without User~3 the gap disappears (Appendix~\ref{app:results}).
+
+\lead{Checks}
+Every user drew every advisor arm at least once (1 to 5 times); only the naive arm is missing for one user (Appendix~\ref{app:results}).
+The ranking is the same with the z-score composite we showed in our presentation, with tastiness alone, and without User~3, whose runs
+showed one recipe and used the app's own estimates. The GPT-6-Luna advantage is there in all three ($p$ from 0.013 to 0.056).
+
+\lead{Could an LLM rate taste instead of us?}
+We asked \JudgeModel{} to rate all \JudgeN{} recipes from the same request and recipe text, without the method (Appendix~\ref{app:judge}).
+It is within one point of our rating \JudgeWithin{} of the time but hardly ranks recipes the same way (Spearman \JudgeRho, weighted
+$\kappa=\JudgeKappa$). It agrees best on the blinded trial (Spearman \JudgeTrialRho) and worst on the baselines, which we rated knowing
+the method (\JudgeBaseRho). It calls \JudgeBlandAdv{} of the advisor's lean, low-salt recipes bland, against \JudgeBlandBase{} of the
+baselines'. On the trial it finds the same GPT-6-Luna advantage (\JudgeLTLLM, $p=\JudgeLTLLMP$) but prefers the naive arm.
+So taste stays a human rating; a judge could at most screen models that share a prompt.
+
+\subsection{What it changed}
+
+It changed our choice and how sure we are of it. We keep GPT-6-Luna and drop GPT-6.1-Terra, which we would otherwise have tried next
+because it is newer. We no longer claim that Codex is better than the DeepSeek Harness: the offline screen picked Codex on two users,
+but blinded, the harnesses are indistinguishable, so we choose between them on speed and cost. The advisor's gain over a plain
+chatbot is still unproven, so the field trial must keep a chatbot control and needs more people than we have. The analysis did not
+change the prompts (the trial had no prompt arms) and says nothing about nutrition, which it could not measure.
+
+% ================================================================ Part 5
+\section{Field evaluation: design and pilot}
+\label{sec:field}
+
+\subsection{Design}
+
+\lead{Question}
+Does planning a meal prep with the advisor improve the task metric for adults in Pittsburgh who meal prep, compared with how they find
+recipes today?
+
+\lead{Unit and assignment}
+The person, in a two-period crossover: two weekly preps in a row, one with the advisor and one in their usual way, with the order set by
+a coin. People differ a lot (1 to 7 portions, different stores and diets), and comparing each person with themselves removes that.
+A third week follows in which they choose freely.
+
+\lead{Arms}
+Advisor with GPT-6-Luna (Module~2; harness chosen on speed and cost) against the participant's usual web search or chatbot,
+with the app used only for timers and ratings. One advisor arm, because more arms need a sample we cannot reach.
+
+\lead{Outcomes}
+Primary: the task metric of the week, with weights given at enrollment. Secondary: each part on its own, whether the plan was cooked,
+food thrown away, and the week-3 choice, our measure of continued use.
+
+\lead{Power}
+The expected effect is \PowEffect{} (Codex + GPT-6-Luna against both baselines on Users 1 and 4). With the spread of paired differences
+from our offline runs (\SdPooled), detecting it at 80\% power and 5\% two-sided needs \PowN{} participants, \PowWeeks{} weeks at
+\PowRate{} new participants a week; the \PowNReal{} people we can realistically reach detect only \PowMDE. With the GPT-6-Luna
+configuration's own spread (\PowSdOwn), \PowNOpt{} participants and \PowWeeksOpt{} weeks would do (Appendix~\ref{app:power}).
+
+\lead{Main risks}
+Participants cannot be blinded to using the app; the advisor week can teach recipes used in the usual week (random order, test the
+interaction); costs depend on the pantry (record it, report cost per portion); and the provider can update the model (pin and log it).
+
+\subsection{Pilot}
+
+Two of us each planned, shopped for, cooked and ate one meal (Figure~\ref{fig:pilot}). Souraja (User~2) was in the advisor arm, with
+the configuration we had then (DeepSeek Harness + Inkling), and cooked a Bengali fish and potato curry with red lentils.
+Jingchu (User~3) was in the control arm and cooked the zero-shot DeepSeek recipe for General Tso's chicken.
+We assigned the arms, not at random.
+
+\begin{figure}[!htb]
+\begin{minipage}[b]{0.36\linewidth}
+\centering
+\includegraphics[height=3.9cm]{figures/pilot_fish_curry.jpg}\hspace{3pt}%
+\includegraphics[height=3.9cm]{figures/pilot_general_tso.jpg}
+\captionof{figure}{The pilot meals. Left: advisor arm. Right: control arm.}
+\label{fig:pilot}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.61\linewidth}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{} l rr rr @{}}
+\toprule
+\rowcolor{tint} & \rowsfrom{generated/field_pilot_head} \\
+\rowcolor{tint} & \hd{Estimate} & \hd{Actual} & \hd{Estimate} & \hd{Actual} \\
+\midrule
+\rowsfrom{generated/field_pilot_rows}
+\bottomrule
+\end{tabular}}
+\captionof{table}{Pilot measurements against the offline estimates. Last row: model metric (estimates) and task metric (measurements).}
+\label{tab:pilot}
+\end{minipage}
+\end{figure}
+
+\lead{What we learned}
+The measurement chain works: we collected every number the primary outcome needs. Cooking times were close to the estimates
+(90 against 100 minutes, 34 against 40), and tastiness after eating was within one point of the rating from the text.
+Prices were not: \$56.82 estimated against \$30 paid, and \$63 against \$11.02, because estimates price whole packages and people buy
+only what their pantry lacks. Shopping time varied either way (60 against 35, 18 against 35). So the model metric tracks the task metric
+for time and taste but not for price. Our hand-typed log also had wrong recipe IDs and misread times, which is why the app now records
+the plan, the arm and the timers itself.
+
+% ================================================================ Part 6
+\section{Recommendation, limitations and next steps}
+
+\subsection{Recommendation}
+
+\begin{itemize}
+\item \textbf{Do not deploy it widely yet; run the field trial with GPT-6-Luna.} Blinded, GPT-6-Luna is the best configuration we have,
+but its gain over a plain chatbot is not established.
+\item \textbf{Start with users who care most about nutrition.} The clearest offline advantage is health: healthier recipes than Google
+in \NutrWinVsGoo{} of 20 requests and than DeepSeek in \NutrWinVsDeep.
+\item \textbf{Do not rely on its prices.} In the pilot the receipts came to \$30 and \$11 against estimates of \$57 and \$63. Users should
+check prices at the store until the app reads real ones.
+\item \textbf{Decision rule for the trial.} Deploy if the task metric is no worse than the usual way and most participants choose the
+advisor again in week~3.
+\end{itemize}
+
+\subsection{Limitations}
+
+\begin{itemize}
+\item \textbf{Small, internal sample.} Four evaluators, all on the team; one city; two cooked meals.
+\item \textbf{Estimates, not measurements.} Shopping time, cooking time and cost are LLM estimates, and offline tastiness is rated from text.
+In the trial the estimates came from different sources for different users (User~3's from the app itself); the user effects absorb a
+shift per user but not more.
+\item \textbf{Nutrition is missing from the trial,} where the advisor's offline advantage was largest.
+\item \textbf{Few runs per arm.} 5 to 15 per arm, and only 5 for the naive arm, none of them for User~1.
+\item \textbf{Untested settings.} One prompt, never reworded; live prices off in every run; no browser tool in the evaluation.
+\item \textbf{Data entry.} The shopping, cooking and price cells of User~4's offline GPT-6-Luna runs repeat those of their trial runs,
+so we do not use them (Part~3.5).
+\end{itemize}
+
+\subsection{Ethical risks and what we do about them}
+
+The model can favour common cuisines. We report results per user (the first version served User~3 far better than User~1), the trial
+will report them per participant, and users can steer the agent through their preferences file. The app is not medical advice:
+the diet is treated as a hard constraint and its violation rate is reported, but we do not cover medical diets. Prices and nutrition can be
+made up, so the app marks every price as estimated unless it read it from the store's page. Fridge photos are stored only in the app's local folder
+and sent to the model provider only as part of the request, and our data uses anonymous user IDs.
+
+\subsection{Next steps}
+
+Read verified prices from the user's store with a browser tool, and price only the portions cooked minus what is at home.
+Score the trial recipes for nutrition. Compare speed and cost between the two harnesses with GPT-6-Luna.
+Test prompt wording. Learn each user's weights from their ratings instead of asking for them.
+Then run the field trial.
+
+% ================================================================ Appendix
+\clearpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{accent}{Appendix \thesection}}{0.6em}{}
+
+\section{Result tables}
+\label{app:results}
+
+\begin{table}[H]
+\small\centering
+\setlength{\tabcolsep}{5pt}
+\caption{Offline model metric of every request (best in bold). GPT-6-Luna was run for Users 1 and 4; User~4's GPT-6-Luna runs
+lack three metrics and are scored only in Table~\ref{tab:selection}.}
+\label{tab:perscenario}
+\begin{tabular}{@{} l l r r r r r @{}}
+\toprule
+\rowcolor{tint} \hd{User} & \hd{Request} & \hd{Google} & \hd{DeepSeek} & \hd{Inkling} & \hd{DSH + Luna} & \hd{Codex + Luna} \\
+\midrule
+\rowsfrom{generated/field_scenario_rows}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\small\centering
+\setlength{\tabcolsep}{4.5pt}
+\caption{Trial arms: runs per user, raw mean of the model metric, and EMM with its standard error.}
+\label{tab:emm}
+\begin{tabular}{@{} l r r r r r r r r @{}}
+\toprule
+\rowcolor{tint} \hd{Arm} & \hd{U1} & \hd{U2} & \hd{U3} & \hd{U4} & \hd{Runs} & \hd{Raw mean} & \hd{EMM} & \hd{SE} \\
+\midrule
+\rowsfrom{generated/trial_emm_rows}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\small\centering
+\caption{All trial contrasts, with classical 95\% intervals, HC3 standard errors and randomization $p$ (\TrialPerm{} within-user permutations).
+Omnibus test that all five arms are equal: $p=\TrialOmniP$. Residual standard deviation within user: \TrialSd.}
+\label{tab:allcontrasts}
+\begin{tabular}{@{} l r r r r @{}}
+\toprule
+\rowcolor{tint} \hd{Contrast} & \hd{Estimate} & \hd{95\% interval} & \hd{HC3 SE} & \hd{$p$} \\
+\midrule
+\rowsfrom{generated/trial_contrast_rows}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\small\centering
+\setlength{\tabcolsep}{4pt}
+\caption{Trial EMMs of each part in its own unit, and the GPT-6-Luna minus GPT-6.1-Terra contrast with its randomization $p$.}
+\label{tab:permetric}
+\begin{tabular}{@{} l r r r r r r r @{}}
+\toprule
+\rowcolor{tint} \hd{Part} & \hd{Codex+Luna} & \hd{DSH+Luna} & \hd{Codex+Terra} & \hd{DSH+Terra} & \hd{Naive} & \hd{Luna$-$Terra} & \hd{$p$} \\
+\midrule
+\rowsfrom{generated/trial_metric_rows}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\small\centering
+\setlength{\tabcolsep}{4pt}
+\caption{Robustness. EMMs per arm and the two main contrasts ($p$ in brackets) under other choices. The z-score composite is the one
+on our presentation slide (each part z-scored over the 48 runs, user-weighted), so its EMMs are centred on zero.}
+\label{tab:robust}
+\begin{tabular}{@{} P{2.7cm} r r r r r r r @{}}
+\toprule
+\rowcolor{tint} \hd{Variant} & \hd{Codex+Luna} & \hd{DSH+Luna} & \hd{Codex+Terra} & \hd{DSH+Terra} & \hd{Naive} & \hd{Luna$-$Terra} & \hd{Adv.$-$naive} \\
+\midrule
+\rowsfrom{generated/trial_robust_rows}
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{} r l P{4.4cm} l r r r r r r r @{}}
+\caption{Every trial run. Row of the sheet, user, request (shortened), arm, shopping and cooking time (min), price (US\$), tastiness,
+diet violation, time to decision (min:sec) and model metric (six parts).}\label{tab:trialruns}\\
+\toprule
+\rowcolor{tint} \hd{Row} & \hd{User} & \hd{Request} & \hd{Arm} & \hd{Shop} & \hd{Cook} & \hd{Price} & \hd{Taste} & \hd{Diet} & \hd{Decide} & \hd{Score} \\
+\midrule
+\endfirsthead
+\rowcolor{tint} \hd{Row} & \hd{User} & \hd{Request} & \hd{Arm} & \hd{Shop} & \hd{Cook} & \hd{Price} & \hd{Taste} & \hd{Diet} & \hd{Decide} & \hd{Score} \\
+\midrule
+\endhead
+\rowsfrom{generated/trial_run_rows}
+\bottomrule
+\end{longtable}
+}
+
+\clearpage
+\section{LLM judge against our tastiness ratings}
+\label{app:judge}
+
+Code: \texttt{code/judge}. The judge, \JudgeModel{} through OpenRouter at temperature 0, saw the user's request and the recipe text
+(long web pages cut at 6{,}000 characters), not the method, and the same 0--5 scale as our sheet: 0 inedible, 1 bad, 2 neutral,
+3 okay but would not keep cooking it, 4 would cook it again, 5 amazing. We picked a model from a family that generated none of the
+recipes. One rating per recipe; the 128 ratings cost about \$1. Our ratings were made from the recipe text too, knowing the method
+offline and blinded in the trial. Half points in our ratings count as exact matches with either neighbour.
+
+\begin{table}[H]
+\small\centering
+\caption{Agreement between the judge and our ratings. Bias is the judge's mean minus ours.}
+\label{tab:judge}
+\begin{tabular}{@{} l r r r r r r @{}}
+\toprule
+\rowcolor{tint} \hd{Recipes} & \hd{n} & \hd{Spearman} & \hd{Exact} & \hd{Within 1} & \hd{Weighted $\kappa$} & \hd{Bias} \\
+\midrule
+\rowsfrom{generated/judge_rows}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.40\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/judge_agreement.pdf}
+\captionof{figure}{How often each pair of ratings occurs.}
+\label{fig:judge}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\linewidth}
+\centering\small
+\begin{tabular}{@{} l r r r @{}}
+\toprule
+\rowcolor{tint} \hd{Method} & \hd{n} & \hd{Ours} & \hd{Judge} \\
+\midrule
+\rowsfrom{generated/judge_method_rows}
+\bottomrule
+\end{tabular}
+\captionof{table}{Mean tastiness by method.}
+\label{tab:judgemethods}
+\end{minipage}
+\end{figure}
+
+\lead{What it shows}
+The ratings cluster at 3 and 4, so ``within one point'' is easy and says little; the rank agreement is close to zero overall.
+Offline we rated our own advisor above both baselines, and the judge rates it below them: some of that gap may be our knowledge of
+the method, and some is real, since the judge's reasons mostly call the advisor's recipes bland, the price of a prompt that asks
+for little salt, sugar and fat. On the blinded trial the judge and we agree more, and both find GPT-6-Luna's recipes tastier than
+GPT-6.1-Terra's (ours \JudgeLTHuman, $p=\JudgeLTHumanP$; the judge's \JudgeLTLLM, $p=\JudgeLTLLMP$). The two disagree on the naive
+arm (ours \JudgeANHuman{} for the advisor, the judge's \JudgeANLLM, $p=\JudgeANLLMP$), whose recipes are written without our prompt's
+constraints. An LLM judge can therefore compare models that share our prompt, but it would penalise the trade-off the advisor is
+built to make, so it cannot replace the people who eat the food.
+
+\clearpage
+\section{Power calculations}
+\label{app:power}
+
+\lead{Field trial}
+A paired comparison (each participant's advisor week minus their usual week), two-sided $\alpha=0.05$ and 80\% power:
+\[
+  n = \left(\frac{(z_{0.975}+z_{0.8})\,\sigma_d}{\delta}\right)^2, \qquad z_{0.975}+z_{0.8} = 2.80.
+\]
+\begin{itemize}
+\item Expected effect $\delta=\PowEffect$: Codex + GPT-6-Luna minus each baseline on the same request, Users 1 and 4 (20 pairs,
+higher in \PowWins{} of them; User~4 on four metrics).
+\item Spread $\sigma_d=\SdPooled$: paired differences of the Inkling advisor and both baselines over all four users (40 pairs), the widest data we have.
+This gives $n=\PowN$, or \PowWeeks{} weeks at \PowRate{} new participants a week, each needing two consecutive weeks.
+\item With the GPT-6-Luna configuration's own spread $\sigma_d=\PowSdOwn$: $n=\PowNOpt$, \PowWeeksOpt{} weeks.
+\item With the $n=\PowNReal$ participants we can reach, the minimum detectable effect is $2.80\,\sigma_d/\sqrt{n}=\PowMDE$.
+\item For half the expected effect (\PowHalf): $n=\PowNHalf$, \PowWeeksHalf{} weeks.
+\end{itemize}
+
+\lead{Next model comparison}
+The trial's residual standard deviation within user is \TrialSd. Comparing two arms with $m$ runs each,
+$m = 2\left(2.80\,\sigma/\delta\right)^2$:
+\begin{itemize}
+\item GPT-6-Luna against GPT-6.1-Terra, $\delta=0.041$: \TrialNLunaTerra{} runs per arm, a little under our 20 and 23.
+\item Codex against the DeepSeek Harness, $\delta=0.001$: \TrialNHarness{} runs per arm, so in practice no difference.
+\item With 24 runs per arm (our 48 split two ways), the minimum detectable difference is \TrialMDE.
+\end{itemize}
+
+\section{Prompts}
+\label{app:prompts}
+
+From \texttt{meal-prep-advisor/app/agent.py}. The system prompt is put at the top of every advisor request, followed by the request
+prompt, the price instruction (live prices were off, so ``estimated''), the output instructions and the preferences file.
+
+\begin{tcolorbox}[codebox, title={System prompt}]
+\obeylines\frenchspacing
+You are the planner inside a meal-prep app. Users cook one batch, portion it and eat it over the next days. Your plans are compared with what a plain chatbot suggests, and a plan wins only when it is at least as good on every one of these at once.\par\smallskip
+1. Decision time. The user should pick a recipe within a minute. Make the options clearly different (protein, cuisine, method) and easy to judge at a glance.
+2. Shopping time. Plan for one store. Every extra store is a whole extra trip, so add one only if the recipe is impossible otherwise. Few items, all common, nothing likely to be out of stock.
+3. Prep time. One batch, few pots, steps that overlap. Times must be realistic for a home cook.
+4. Price. Cheap staples and store brands, little left over after cooking.
+5. Taste. Food the user would happily cook again, that still tastes good on the last day and after reheating.
+6. Nutrition. We score with the UK Ofcom nutrient profiling model. Favour vegetables, legumes, whole grains, fibre and lean protein, and keep energy density, saturated fat, sugar and salt low.
+7. Diet. Never break the user's diet. One violation fails the whole plan.\par\smallskip
+Report times and costs honestly. An underestimate is worse than a plan that looks less impressive.
+\end{tcolorbox}
+
+\begin{tcolorbox}[codebox, title={Request prompt (advisor arms; braces are filled from the settings and the request)}]
+\obeylines\frenchspacing
+You are a meal-prep advisor. Recommend exactly \{n\} meal-prep recipes for this user.\par\smallskip
+The user:
+- Cooks once every \{frequency\_days\} days and eats \{n\_meals\} meals from each prep. Every recipe must make exactly \{n\_meals\} portions that keep well for \{frequency\_days\} days. If that is longer than 4 days, say in the steps which portions to freeze.
+- Budget per prep: \{budget\}
+- Cooking time per prep: \{time\}
+- Diet: \{diet\}\par\smallskip
+This prep session:
+- Craving: \{craving\}
+- Already has: \{have\}
+- Cooking experience: \{experience\}\par\smallskip
+\{prices\}\par\smallskip
+Keep it short: a one sentence summary and at most 8 concise steps. Size quantities, cost and cook time for the whole batch. Respect the diet strictly, stay within the budget and time, and do not buy what the user already has.\par\smallskip
+Produce a JSON object in this format: \{"recipes": [\{"name", "summary", "portions", "ingredients\_to\_buy": [\{"item", "quantity", "store", "price\_usd", "price\_source", ...\}], "steps", "cook\_time\_min", "shop\_time\_min", "cost\_usd", "nutrition\_per\_meal": \{"calories", "protein\_g", "carbs\_g", "fat\_g"\}, "diet\_fit"\}]\}
+\end{tcolorbox}
+
+\begin{tcolorbox}[codebox, title={Naive DeepSeek arm (no system prompt, settings or preferences)}]
+\obeylines\frenchspacing
+\{craving\}\par\smallskip
+Recommend exactly \{n\} meal-prep recipes.\par\smallskip
+\{prices\}\par\smallskip
+Produce a JSON object in this format: (the same format as above)
+\end{tcolorbox}
+
+\begin{tcolorbox}[codebox, title={Price instruction with live prices off, and the preferences file}]
+\obeylines\frenchspacing
+Do not browse or run curl. Estimate typical current prices at Aldi and Giant Eagle near zip \{zip\} from your own knowledge and mark price\_source as "estimated" with source\_url and price\_evidence both null.\par\smallskip
+(PREFERENCES.md) Buy all items at a single store. Only split the shopping across two stores if the recipe is impossible to cook with items from one store.
+\end{tcolorbox}
+
+\begin{tcolorbox}[codebox, title={Shopping list prompt (after the user picks a recipe)}]
+\obeylines\frenchspacing
+The user chose this meal-prep recipe: \{recipe\}\par\smallskip
+The user shops at Aldi and Giant Eagle near zip \{zip\}. Build a shopping list split by store. Order the stores in the sequence the user should visit them to minimize total shopping time.\par\smallskip
+\{prices\}\par\smallskip
+Produce a JSON object in this format: \{"stores": [\{"store", "address", "items": [...], "subtotal\_usd"\}], "total\_usd", "route\_note"\}
+\end{tcolorbox}
+
+\lead{Baselines}
+Google Search: start a timer, type the request into Google, read the results, choose a recipe, stop the timer.
+Zero-shot DeepSeek: the same, with the request typed into the DeepSeek web chat (V4.1-Flash, search off).
+
+\section{Data}
+\label{app:data}
+
+\lead{Source}
+\texttt{Baselines\_final.xlsx} in the repository: our shared sheet with the group members' IDs replaced by User~1 to User~4.
+Sheet \emph{Main} has one row per run; \emph{Preferences} the weights; \emph{Nov19\_IRL\_Evals} the two pilot meals;
+\emph{Baselines} the baseline protocol.
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\linewidth}{@{} P{2.2cm} L P{2.0cm} @{}}
+\toprule
+\rowcolor{tint} \hd{Rows of Main} & \hd{Runs} & \hd{Used in} \\
+\midrule
+3--42 & Google Search and zero-shot DeepSeek, 4 users $\times$ 5 requests & Parts 2--3 (anchors) \\
+45--64 & DeepSeek Harness + Inkling, the same 20 requests & Part 3.4 \\
+65--74 & User~1, DeepSeek Harness and Codex with GPT-6-Luna, the same 5 requests & Part 3.5 \\
+75--84 & User~4, the same two configurations (shopping, cooking and price not used, Part~6.2) & Part 3.5 \\
+90--137 & The blinded trial, 12 runs per user & Part 4 \\
+\bottomrule
+\end{tabularx}
+\caption{Where each set of runs is in the sheet.}
+\end{table}
+
+\lead{Columns}
+User, anonymous ID, request, method (for trial runs, the arm as exported by the app), the recipe as chosen,
+time to decision, shopping time, cooking time, price, tastiness, nutrition (Ofcom score), diet violation, portions.
+
+\lead{Cleaning}
+Times typed as minutes:seconds were stored by the sheet as hours:minutes and are read back as minutes. A range (``40--50 min'') becomes
+its midpoint. A price given for a whole bag uses the whole-bag price. Blank cells stay missing; nothing is imputed.
+The code that does this is \texttt{code/field/load\_field.py}.
+
+\lead{Nutrition}
+The Ofcom Nutrient Profiling Model score per 100\,g, computed by \texttt{code/nutrition} from each recipe's ingredients and USDA
+FoodData Central (80 recipes: rows 3--84). Lower is healthier. The rules for amounts and the six worked examples it is tested on are in that folder's README.
+
+\lead{Weights}
+\begin{center}
+\small
+\begin{tabular}{@{} l *{7}{c} @{}}
+\toprule
+\rowcolor{tint} \hd{User} & \hd{Shopping} & \hd{Cooking} & \hd{Price} & \hd{Tastiness} & \hd{Nutrition} & \hd{Diet} & \hd{Decision} \\
+\midrule
+User 1 & 4 & 4 & 1 & 3 & 3 & 3 & 3 \\
+User 2 & 4 & 4 & 4 & 2 & 3 & 3 & 2 \\
+User 3 & 3 & 3 & 3 & 2 & 2 & 1 & 1 \\
+User 4 & 1 & 3 & 3 & 3 & 2 & 3 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Code and how to reproduce}
+\label{app:repo}
+
+Repository: \href{https://github.com/gaijingchu/ML-Practice}{\color{accent}github.com/gaijingchu/ML-Practice}. Its README explains installation and every step.
+Demo video: \href{https://github.com/gaijingchu/ML-Practice/blob/main/final_report/meal_prep_advisor_demo.mp4}{\color{accent}\texttt{final\_report/meal\_prep\_advisor\_demo.mp4}} (download it if the page does not play it).
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\linewidth}{@{} P{3.6cm} L @{}}
+\toprule
+\rowcolor{tint} \hd{Folder} & \hd{What it does} \\
+\midrule
+\texttt{meal-prep-advisor/} & The app: Flask server, agent, prompts, trial mode, tests. Runs with \texttt{docker compose up --build} and an OpenRouter key \\
+\texttt{code/nutrition/} & Ofcom score of every offline recipe, from USDA data \\
+\texttt{code/evaluation/} & Offline scorecard of the first configuration (Table~\ref{tab:scorecard}) \\
+\texttt{code/field/} & Model metric, offline comparison and screen (Tables \ref{tab:compare}, \ref{tab:selection}), field power, pilot \\
+\texttt{code/trial/} & Module~2: EMMs, contrasts, randomization tests, figure (Part 4, Appendix~\ref{app:results}) \\
+\texttt{code/judge/} & LLM judge against our tastiness ratings (Appendix~\ref{app:judge}); its ratings are cached, so no API key is needed to rerun the analysis \\
+\texttt{final\_report/} & This report; \texttt{collect.py} gathers the generated tables \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{tcolorbox}[codebox, title={Reproduce every number in this report}]
+\obeylines
+pip install -r code/requirements.txt
+cd code/nutrition \&\& python compute\_nutrition.py \&\& cd ../..
+cd code/evaluation \&\& python analyze.py \&\& cd ../..
+cd code/field \&\& python analyze\_field.py \&\& cd ../..
+cd code/trial \&\& python analyze\_trial.py \&\& cd ../..
+cd code/judge \&\& python analyze\_judge.py \&\& cd ../..   (judge\_tastiness.py re-asks the judge; needs a key)
+cd final\_report \&\& python collect.py \&\& pdflatex final\_report \&\& pdflatex final\_report
+\end{tcolorbox}
+
+\end{document}

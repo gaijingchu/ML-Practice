@@ -1,6 +1,7 @@
 # secrets and local data
 .env
 data/
+/trial-results.csv
 
 # python / tooling
 .venv/

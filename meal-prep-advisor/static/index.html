@@ -92,7 +92,8 @@
                       accent-color: var(--ink); }
   .switch { display: flex; align-items: center; gap: 12px; cursor: pointer;
             font-weight: 500; }
-  .switch input { display: none; }
+  .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .switch input:focus-visible + .track-ui { outline: 2px solid; outline-offset: 3px; }
   .switch .track-ui { flex: none; width: 36px; height: 20px; border-radius: 999px;
                       background: var(--olive-soft); border: 1px solid var(--line);
                       position: relative; }
@@ -280,8 +281,7 @@
       <div class="hero">
         <div>
           <span class="step-no">New plan</span>
-          <p id="replanNote" class="small hidden">These are the answers of the open
-            plan. Change them and suggest again to start a new plan from them.</p>
+          <p id="replanNote" class="small hidden"></p>
           <h2>What should we prep this week?</h2>
           <p class="soft">Tell us what you feel like and snap your fridge. We suggest
             a few recipes, priced at Aldi and Giant Eagle.</p>
@@ -309,12 +309,31 @@
             <input id="n_recipes" type="range" min="1" max="5" value="3"
                    oninput="setCount(this.value)">
           </div>
+          <div class="grid2" id="manualConfig">
+            <label class="field">Harness
+              <select id="harness" onchange="updateLookup()">
+                <option value="deepseek">DeepSeek Harness</option>
+                <option value="codex">Codex</option>
+              </select></label>
+            <label class="field">Model
+              <select id="model" required>
+                <option value="">Choose a model</option>
+                <option value="openai/gpt-6-luna">GPT-6 Luna</option>
+                <option value="openai/gpt-6.1-terra">GPT-6.1 Terra</option>
+                <option value="thinkingmachines/inkling:free" disabled>Inkling (historical baseline)</option>
+              </select></label>
+          </div>
           <label class="switch field">
-            <input id="live_prices" type="checkbox">
+            <input id="live_prices" type="checkbox" onchange="updateLookup()">
             <span class="track-ui"></span>
             <span>Fetch live store prices<br>
               <span class="soft small">Slower. Off uses typical prices.</span></span>
           </label>
+          <label class="field hidden" id="lookupField">Price lookup
+            <select id="lookup_method">
+              <option value="webpage">Store webpage</option>
+              <option value="curl">curl</option>
+            </select></label>
           <div class="field">
             <label>Stages</label>
             <p class="soft small">This is a test instance. Turn off the stages you
@@ -329,6 +348,13 @@
             <label class="switch field"><input id="stage_rate" type="checkbox" checked
               onchange="render()"><span class="track-ui"></span><span>Rate</span></label>
           </div>
+          <label class="switch field">
+            <input id="trial_mode" type="checkbox" onchange="saveTrialMode()">
+            <span class="track-ui"></span>
+            <span>Trial mode<br><span class="soft small">Each new suggestion uses a
+              randomly assigned model and harness. Copy the Baselines rows at
+              the end of the study to see the assignments.</span></span>
+          </label>
           <button id="generate" class="dark" onclick="generate()">Suggest 3 recipes</button>
         </div>
       </div>
@@ -494,6 +520,30 @@ function setCount(n) {
     `Suggest ${n} recipe${n == 1 ? "" : "s"}`;
 }
 
+function updateLookup() {
+  const trial = document.getElementById("trial_mode").checked;
+  document.getElementById("manualConfig").classList.toggle("hidden", trial);
+  document.getElementById("model").required = !trial;
+  const useBrowser = !trial && document.getElementById("harness").value === "codex"
+    && document.getElementById("live_prices").checked;
+  document.getElementById("lookupField").classList.toggle("hidden", !useBrowser);
+  if (session) {
+    const req = session.request;
+    let note = "Saved trial plan · Assignment hidden.";
+    if (!req.trial_mode) {
+      const harness = req.harness === "codex" ? "Codex" : "DeepSeek Harness";
+      note = trial ? "Saved manual plan."
+        : `Saved plan · ${harness} · ${req.model} · ${req.lookup_method}.`;
+    }
+    document.getElementById("replanNote").textContent = note;
+  }
+}
+
+function saveTrialMode() {
+  localStorage.setItem("mealPrep.trialMode", document.getElementById("trial_mode").checked);
+  updateLookup();
+}
+
 async function loadSettings() {
   const s = await api("/api/settings");
   for (const f of SETTINGS) document.getElementById(f).value = s[f] ?? "";
@@ -537,16 +587,22 @@ async function openSession(id) {
   session = id ? await api(`/api/sessions/${id}`) : null;
   document.getElementById("sessionPicker").value = id ?? "";
   done.clear();
+  document.getElementById("model").value = "";
+  document.getElementById("harness").value = session?.request.harness ?? "deepseek";
+  document.getElementById("lookup_method").value =
+    session?.request.harness === "codex" && session.request.lookup_method === "curl"
+      ? "curl" : "webpage";
+  document.getElementById("live_prices").checked = session?.request.live_prices ?? false;
   if (session) {
     // Fill the plan form, so going back to it shows what this plan asked for.
     const req = session.request;
     for (const f of ["craving", "have", "experience", "n_recipes"])
       document.getElementById(f).value = req[f];
     setCount(req.n_recipes);
-    document.getElementById("live_prices").checked = req.live_prices;
     for (const id of ["shop", "cook", "rate"])
       document.getElementById(`stage_${id}`).checked = req.stages.includes(id);
   }
+  updateLookup();
   go(firstOpenStep());
 }
 
@@ -624,6 +680,8 @@ async function shrink(file) {
 }
 
 async function generate() {
+  const trial = document.getElementById("trial_mode").checked;
+  if (!trial && !document.getElementById("model").reportValidity()) return;
   const btn = document.getElementById("generate");
   btn.disabled = true;
   const form = new FormData();
@@ -631,6 +689,14 @@ async function generate() {
     form.append(f, document.getElementById(f).value);
   const live = document.getElementById("live_prices").checked;
   form.append("live_prices", live);
+  form.append("trial_mode", trial);
+  if (!trial) {
+    for (const f of ["harness", "model"])
+      form.append(f, document.getElementById(f).value);
+    const lookup = !live ? "estimated" : form.get("harness") === "deepseek" ? "curl"
+      : document.getElementById("lookup_method").value;
+    form.append("lookup_method", lookup);
+  }
   form.append("stages", JSON.stringify(stageIds().slice(2)));
   // Measured: about 15s plus 8s per recipe, and live prices add roughly 25s.
   const n = Number(document.getElementById("n_recipes").value);
@@ -756,13 +822,21 @@ function recipeCard(r, i) {
   </article>`;
 }
 
+function priceSource(item) {
+  if (item.price_source === "estimated") return " · estimated";
+  if (item.price_source === "scraped" && /^https?:\/\//i.test(item.source_url)) {
+    return ` · <a href="${esc(item.source_url)}" target="_blank" rel="noopener noreferrer"
+      onclick="event.stopPropagation()" title="${esc(item.price_evidence)}">Store price</a>`;
+  }
+  return "";
+}
+
 function buyList(r, open = false) {
   return `<details ${open ? "open" : ""}>
     <summary>To buy · ${r.ingredients_to_buy.length} items</summary>
     <ul class="list">${r.ingredients_to_buy.map(x => `<li>
       <span>${esc(x.item)} <span class="soft">${esc(x.quantity)}</span><br>
-        <span class="est">${esc(x.store)}${
-          x.price_source === "estimated" ? " · estimated" : ""}</span></span>
+        <span class="est">${esc(x.store)}${priceSource(x)}</span></span>
       <span>${money(x.price_usd)}</span></li>`).join("")}</ul>
   </details>`;
 }
@@ -791,7 +865,7 @@ function routeHtml(sh) {
           const key = `${i}-${j}`;
           return `<li class="${done.has(key) ? "done" : ""}" onclick="tick('${key}')">
             <span class="box"></span>
-            <span>${esc(x.item)} <span class="soft">${esc(x.quantity)}</span></span>
+            <span>${esc(x.item)} <span class="soft">${esc(x.quantity)}${priceSource(x)}</span></span>
             <span class="price">${money(x.price_usd)}</span></li>`;
         }).join("")}</ul>
         <div class="soft small" style="text-align: right">Subtotal
@@ -869,6 +943,8 @@ function tickClocks() {
 }
 setInterval(tickClocks, 1000);
 
+document.getElementById("trial_mode").checked = localStorage.getItem("mealPrep.trialMode") === "true";
+updateLookup();
 render();
 loadSettings();
 loadSessions();

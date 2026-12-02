@@ -822,3 +822,198 @@ sheet_row,role,recipe_text,qty,unit,food,grams_as_eaten,fvn,energy_kj,sat_fat_g,
 64,main,juice of 2 lemons,2,lemon,lemon_juice,96.0,1,87.36,0.04,2.42,0.96,0.29,0.34,"USDA sr legacy 167747: Lemon juice, raw",
 64,main,1 tsp zest,1,tsp,lemon_peel,2.0,1,3.94,0.0,0.08,0.12,0.21,0.03,"USDA sr legacy 167749: Lemon peel, raw",
 64,excluded,"salt, pepper and soy sauce; 2 tbsp water to wilt",,,,,,,,,,,,,no quantity given / steams
+65,main,extra-firm tofu (2 blocks),28,oz,tofu_extra_firm,793.8,0,2770.31,7.29,5.64,31.75,7.94,79.22,"USDA sr legacy 174290: Tofu, extra firm, prepared with nigari",a block taken as 14 oz (397 g)
+65,main,start 1.5 cups dry brown rice according to the package,1.5,cup,rice_brown_dry,828.2,0,4256.85,2.15,1.99,33.13,13.25,22.69,"USDA sr legacy 169704: Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+65,main,frozen stir-fry vegetables (2 bags),10,oz,broccoli,283.5,1,399.73,0.32,4.82,93.55,7.37,7.99,"USDA sr legacy 170379: Broccoli, raw","bag size not given: 20 oz, the size the same app gives for this product in row 67 (40 oz in all); split equally by weight into broccoli, carrots, snap peas and red pepper (as in row 19)"
+65,main,frozen stir-fry vegetables (2 bags),10,oz,carrot,283.5,1,490.45,0.09,13.44,195.61,7.94,2.64,"USDA sr legacy 170393: Carrots, raw",
+65,main,frozen stir-fry vegetables (2 bags),10,oz,snap_peas,283.5,1,498.95,0.11,11.34,11.34,7.37,7.94,"USDA sr legacy 170010: Peas, edible-podded, raw",
+65,main,frozen stir-fry vegetables (2 bags),10,oz,bell_pepper_red,283.5,1,314.68,0.17,11.91,11.34,5.95,2.81,"USDA sr legacy 170108: Peppers, sweet, red, raw",
+65,main,Whisk 1/3 cup peanut butter,0.3333,cup,peanut_butter,86.0,1,2150.64,8.88,9.02,366.32,4.3,19.1,"USDA sr legacy 174266: Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",
+65,main,2 tablespoons soy sauce,2,tbsp,soy_sauce_low_sodium,28.4,0,67.31,0.01,0.14,1021.83,0.2,2.57,"USDA sr legacy 172473: Soy sauce made from soy and wheat (shoyu), low sodium",
+65,main,juice of the lime,1,lime,lime_juice,44.0,1,45.76,0.0,0.74,0.88,0.18,0.18,"USDA sr legacy 168156: Lime juice, raw",
+65,main,1/3 cup warm water into a pourable sauce,0.3333,cup,water,78.9,0,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),
+66,main,93% lean ground turkey (1 lb),1,lb,turkey_ground_93,453.6,0,2848.56,9.84,0.0,312.98,0.0,84.96,"USDA sr legacy 172850: Turkey, ground, 93% lean, 7% fat, raw",
+66,main,Whole-wheat penne (16 oz),16,oz,spaghetti_ww_dry,1067.6,0,6672.34,2.59,8.01,42.7,41.64,63.95,"USDA sr legacy 168910: Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",cooked and drained: entered at its boiled weight
+66,main,Passata (strained tomatoes) (24 oz),24,oz,passata,680.4,1,1075.01,0.2,32.86,190.51,12.93,11.23,"USDA sr legacy 170460: Tomato products, canned, puree, without salt added",
+66,main,Frozen chopped spinach (12 oz),12,oz,spinach,340.2,1,329.99,0.21,1.43,268.75,7.48,9.73,"USDA sr legacy 168462: Spinach, raw","raw-spinach entry used for frozen (USDA frozen, unprepared: 29 vs 23 kcal, 74 vs 79 mg sodium)"
+66,main,Yellow onion (1 medium),1,medium,onion,110.0,1,182.6,0.05,4.66,4.4,1.87,1.21,"USDA sr legacy 170000: Onions, raw",
+66,main,Garlic (2 cloves),2,clove,garlic,6.0,1,37.38,0.01,0.06,1.02,0.13,0.38,"USDA sr legacy 169230: Garlic, raw",
+66,main,Grated Parmesan (5 oz); fold in all the Parmesan,5,oz,parmesan_grated,141.7,0,2490.5,21.79,0.1,2557.12,0.0,40.28,"USDA sr legacy 171247: Cheese, parmesan, grated",
+66,main,Italian seasoning (1 tsp),1,tsp,oregano_dried,1.0,0,11.07,0.02,0.04,0.25,0.42,0.09,"USDA sr legacy 171328: Spices, oregano, dried",steps give no amount: the shopping-list amount is used
+66,excluded,reserving 1 cup pasta water; loosening with pasta water as needed,,,,,,,,,,,,,amount used not fixed ('as needed'); the rest is drained
+67,main,Boneless skinless chicken breast (1.25 lb),1.25,lb,chicken_breast,567.0,0,2840.62,3.19,0.0,255.15,0.0,127.57,"USDA sr legacy 171077: Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+67,main,"Microwave rice (3 pouches, about 8.8 oz each)",26.4,oz,rice_white_cooked,748.4,0,4071.44,0.58,0.37,7.48,2.99,20.13,"USDA sr legacy 169757: Rice, white, long-grain, regular, unenriched, cooked without salt",ready-cooked: 3 x 8.8 oz taken as plain cooked long-grain white rice (variety not stated); any oil in the pouches is not counted
+67,main,"Frozen stir-fry vegetables (1 bag, 20 oz)",5,oz,broccoli,141.7,1,199.86,0.16,2.41,46.78,3.69,4.0,"USDA sr legacy 170379: Broccoli, raw","split equally by weight into broccoli, carrots, snap peas and red pepper (as in row 19)"
+67,main,"Frozen stir-fry vegetables (1 bag, 20 oz)",5,oz,carrot,141.7,1,245.22,0.05,6.72,97.81,3.97,1.32,"USDA sr legacy 170393: Carrots, raw",
+67,main,"Frozen stir-fry vegetables (1 bag, 20 oz)",5,oz,snap_peas,141.7,1,249.48,0.06,5.67,5.67,3.69,3.97,"USDA sr legacy 170010: Peas, edible-podded, raw",
+67,main,"Frozen stir-fry vegetables (1 bag, 20 oz)",5,oz,bell_pepper_red,141.7,1,157.34,0.08,5.95,5.67,2.98,1.4,"USDA sr legacy 170108: Peppers, sweet, red, raw",
+67,main,3 tablespoons soy sauce (reduced-sodium),3,tbsp,soy_sauce_low_sodium,42.6,0,100.96,0.01,0.21,1532.75,0.3,3.86,"USDA sr legacy 172473: Soy sauce made from soy and wheat (shoyu), low sodium",
+67,main,thinly slice 2 green onions,2,medium,scallion,30.0,1,40.5,0.01,0.7,4.8,0.78,0.55,"USDA sr legacy 170005: Onions, spring or scallions (includes tops and bulb), raw",
+67,main,grate about 1 tablespoon ginger,1,tbsp,ginger,6.0,1,19.98,0.01,0.1,0.78,0.12,0.11,"USDA sr legacy 169231: Ginger root, raw",
+67,excluded,cook chicken with a splash of water,,,,,,,,,,,,,no quantity given / steams
+68,main,Frozen salmon fillets (1.5 lb),1.5,lb,salmon,680.4,0,5926.18,20.75,0.0,401.43,0.0,138.94,"USDA sr legacy 175167: Fish, salmon, Atlantic, farmed, raw",
+68,main,Brown rice (1.5 cups dry),1.5,cup,rice_brown_dry,828.2,0,4256.85,2.15,1.99,33.13,13.25,22.69,"USDA sr legacy 169704: Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+68,main,Shelled edamame (1 bag (12 oz)),12,oz,edamame,340.2,1,1724.78,2.11,7.42,20.41,17.69,40.52,"USDA sr legacy 168411: Edamame, frozen, prepared",
+68,main,Carrots (12 oz),12,oz,carrot,340.2,1,588.54,0.11,16.13,234.73,9.53,3.16,"USDA sr legacy 170393: Carrots, raw",
+68,main,Reduced-sodium soy sauce (2 tbsp),2,tbsp,soy_sauce_low_sodium,28.4,0,67.31,0.01,0.14,1021.83,0.2,2.57,"USDA sr legacy 172473: Soy sauce made from soy and wheat (shoyu), low sodium",steps give no amount: the shopping-list amount is used
+68,main,Fresh ginger (1 inch piece),1,inch,ginger,6.0,1,19.98,0.01,0.1,0.78,0.12,0.11,"USDA sr legacy 169231: Ginger root, raw",
+68,main,mix with soy sauce and 2 tbsp water; brush over salmon,2,tbsp,water,29.6,0,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),glaze baked on the salmon: counted like a marinade
+68,excluded,microwave edamame with a splash of water,,,,,,,,,,,,,no quantity given / steams
+69,main,93% lean ground turkey (2 lb),2,lb,turkey_ground_93,907.2,0,5697.12,19.69,0.0,625.96,0.0,169.92,"USDA sr legacy 172850: Turkey, ground, 93% lean, 7% fat, raw",
+69,main,"Black beans (2 cans, 15 oz each); drain and rinse",2,can15,black_beans_drained,508.0,1,2804.16,0.71,1.63,1203.96,44.2,45.01,"USDA sr legacy 175237: Beans, black, mature seeds, cooked, boiled, with salt",
+69,main,"Diced tomatoes (1 can, 14.5 oz)",14.5,oz,tomatoes_diced_canned,411.1,1,283.64,0.14,10.48,472.73,7.81,3.25,"USDA sr legacy 170051: Tomatoes, red, ripe, canned, packed in tomato juice",
+69,main,"Frozen corn (1 bag, 12 oz)",12,oz,corn_frozen,340.2,1,1251.91,0.4,8.5,10.21,7.14,10.27,"USDA sr legacy 168398: Corn, sweet, yellow, frozen, kernels cut off cob, unprepared (Includes foods for USDA's Food Distribution Program)",
+69,main,Yellow onion (1 medium),1,medium,onion,110.0,1,182.6,0.05,4.66,4.4,1.87,1.21,"USDA sr legacy 170000: Onions, raw",
+69,main,Green bell pepper (1),1,medium,bell_pepper_green,119.0,1,99.96,0.07,2.86,3.57,2.02,1.02,"USDA sr legacy 170427: Peppers, sweet, green, raw",
+69,main,Chili powder (2 tbsp),2,tbsp,chili_powder,16.0,0,188.64,0.39,1.15,458.72,5.57,2.15,"USDA sr legacy 171319: Spices, chili powder",steps give no amount: the shopping-list amount is used
+69,main,Ground cumin (1 tsp),1,tsp,cumin,2.1,0,32.91,0.03,0.05,3.53,0.22,0.37,"USDA sr legacy 170923: Spices, cumin seed",steps give no amount: the shopping-list amount is used
+69,main,Canola oil (1 tbsp),1,tbsp,oil_vegetable,13.6,0,503.06,2.13,0.0,0.0,0.0,0.0,"USDA sr legacy 171411: Oil, soybean, salad or cooking",steps give no amount: the shopping-list amount is used
+69,main,Salt (1/2 tsp),0.5,tsp,salt,3.0,0,0.0,0.0,0.0,1162.74,0.0,0.0,"USDA sr legacy 173468: Salt, table",steps give no amount: the shopping-list amount is used
+69,main,Black pepper (1/2 tsp),0.5,tsp,black_pepper,1.1,0,12.07,0.02,0.01,0.23,0.29,0.12,"USDA sr legacy 170931: Spices, pepper, black",steps give no amount: the shopping-list amount is used
+69,main,1 cup water,1,cup,water,236.6,0,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),
+69,excluded,add a splash of water if it gets too thick,,,,,,,,,,,,,no quantity given
+70,main,Boneless skinless chicken breast (1.5 lb),1.5,lb,chicken_breast,680.4,0,3408.74,3.83,0.0,306.17,0.0,153.09,"USDA sr legacy 171077: Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+70,side,start 2 cups brown rice with the package's water ratio,2,cup,rice_brown_dry,1104.2,0,5675.8,2.87,2.65,44.17,17.67,30.26,"USDA sr legacy 169704: Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)","cooked separately and divided with the chicken and broccoli: a side, as in rows 47 and 63"
+70,main,Frozen broccoli florets (24 oz),24,oz,broccoli,680.4,1,959.35,0.78,11.57,224.53,17.69,19.19,"USDA sr legacy 170379: Broccoli, raw","raw-broccoli entry used for frozen (USDA frozen, unprepared: 26 vs 34 kcal)"
+70,main,"Soy sauce (3 tbsp): 1 tbsp soy sauce (chicken), remaining soy sauce (sauce)",3,tbsp,soy_sauce,48.0,0,106.56,0.04,0.19,2636.64,0.38,3.91,USDA sr legacy 174277: Soy sauce made from soy and wheat (shoyu),
+70,main,Honey (2 tbsp),2,tbsp,honey,42.0,0,534.24,0.0,34.49,1.68,0.08,0.13,USDA sr legacy 169640: Honey,steps give no amount: the shopping-list amount is used
+70,main,Cornstarch (1 tbsp),1,tbsp,cornstarch,8.0,0,127.52,0.0,0.0,0.72,0.07,0.02,USDA sr legacy 169698: Cornstarch,steps give no amount: the shopping-list amount is used
+70,main,Garlic powder (1 tsp),1,tsp,garlic_powder,3.1,0,42.97,0.01,0.08,1.86,0.28,0.51,"USDA sr legacy 171325: Spices, garlic powder",steps give no amount: the shopping-list amount is used
+70,main,3 tbsp water (sauce),3,tbsp,water,44.4,0,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),
+71,main,Whole-wheat spaghetti (12 oz dry),12,oz,spaghetti_ww_dry,800.7,0,5004.25,1.95,6.01,32.03,31.23,47.96,"USDA sr legacy 168910: Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",cooked and drained: entered at its boiled weight
+71,main,93% lean ground turkey (1 lb),1,lb,turkey_ground_93,453.6,0,2848.56,9.84,0.0,312.98,0.0,84.96,"USDA sr legacy 172850: Turkey, ground, 93% lean, 7% fat, raw",
+71,main,Red lentils (3/4 cup dry),0.75,cup,lentils_red_raw,144.0,1,2157.12,0.55,2.92,10.08,15.55,34.43,"USDA sr legacy 174284: Lentils, pink or red, raw",simmered in the sauce (water lines)
+71,main,2 cups water -- share absorbed by the lentils,291.5,g,water,291.5,1,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),"473 g water: the lentils take up 292 g (144 g x 2.02, USDA raw/boiled lentil ratio), which counts as FVN; the rest stays in the sauce"
+71,main,2 cups water -- rest stays in the sauce,181.7,g,water,181.7,0,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),
+71,main,"Crushed tomatoes, no-salt-added if available (1 can (28 oz))",28,oz,passata,793.8,1,1254.18,0.23,38.34,222.26,15.08,13.1,"USDA sr legacy 170460: Tomato products, canned, puree, without salt added","no-salt-added, as the recipe asks; USDA has no no-salt crushed tomatoes, so the no-salt tomato puree entry (key passata) stands in"
+71,main,Yellow onion (1 medium),1,medium,onion,110.0,1,182.6,0.05,4.66,4.4,1.87,1.21,"USDA sr legacy 170000: Onions, raw",
+71,main,Carrots (2 medium),2,medium,carrot,122.0,1,211.06,0.04,5.78,84.18,3.42,1.13,"USDA sr legacy 170393: Carrots, raw",
+71,main,Garlic (2 cloves),2,clove,garlic,6.0,1,37.38,0.01,0.06,1.02,0.13,0.38,"USDA sr legacy 169230: Garlic, raw",
+71,main,"Chopped spinach, frozen (6 oz)",6,oz,spinach,170.1,1,164.99,0.11,0.71,134.38,3.74,4.86,"USDA sr legacy 168462: Spinach, raw",raw-spinach entry used for frozen
+71,main,Olive oil (1 tbsp); warm the oil,1,tbsp,oil_olive,13.5,0,499.37,1.86,0.0,0.27,0.0,0.0,"USDA sr legacy 171413: Oil, olive, salad or cooking",
+71,main,Italian seasoning (1 tsp),1,tsp,oregano_dried,1.0,0,11.07,0.02,0.04,0.25,0.42,0.09,"USDA sr legacy 171328: Spices, oregano, dried",steps give no amount: the shopping-list amount is used
+72,main,Boneless skinless chicken breast (1½ lb),1.5,lb,chicken_breast,680.4,0,3408.74,3.83,0.0,306.17,0.0,153.09,"USDA sr legacy 171077: Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+72,main,"Black beans (2 cans, drained and rinsed)",2,can15,black_beans_drained,508.0,1,2804.16,0.71,1.63,1203.96,44.2,45.01,"USDA sr legacy 175237: Beans, black, mature seeds, cooked, boiled, with salt",can size not given: 15 oz
+72,main,Brown rice (1½ cups dry),1.5,cup,rice_brown_dry,828.2,0,4256.85,2.15,1.99,33.13,13.25,22.69,"USDA sr legacy 169704: Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+72,main,Frozen pepper and onion strips (1 bag (12 oz)),4,oz,bell_pepper_green,113.4,1,95.25,0.07,2.72,3.4,1.93,0.98,"USDA sr legacy 170427: Peppers, sweet, green, raw","frozen blend of peppers and onion: split equally by weight into green pepper, red pepper and onion"
+72,main,Frozen pepper and onion strips (1 bag (12 oz)),4,oz,bell_pepper_red,113.4,1,125.87,0.07,4.76,4.54,2.38,1.12,"USDA sr legacy 170108: Peppers, sweet, red, raw",
+72,main,Frozen pepper and onion strips (1 bag (12 oz)),4,oz,onion,113.4,1,188.24,0.05,4.81,4.54,1.93,1.25,"USDA sr legacy 170000: Onions, raw",
+72,main,Salsa (1 cup); top with salsa,259,g,salsa,259.0,0.9,313.39,0.05,10.39,1841.49,4.92,3.94,"USDA sr legacy 174524: Sauce, salsa, ready-to-serve",USDA: 1 cup = 259 g
+72,main,Lime (1): top with lime juice,1,lime,lime_juice,44.0,1,45.76,0.0,0.74,0.88,0.18,0.18,"USDA sr legacy 168156: Lime juice, raw",
+72,main,Taco seasoning (1 packet); toss with taco seasoning,1,packet,taco_seasoning,28.4,0,381.59,0.0,3.07,2042.05,3.77,1.28,"USDA sr legacy 172243: Seasoning mix, dry, taco, original",a single-use packet bought for this dish: counted in full (not a jar of which an unknown part is used)
+73,main,Frozen tilapia fillets (1.5 lb used),1.5,lb,tilapia,680.4,0,2721.55,3.98,0.0,353.8,0.0,136.62,"USDA sr legacy 175176: Fish, tilapia, raw",the title says cod; tilapia is what is bought
+73,main,"put 1 cup rice, 1 cup rinsed lentils and 4 cups water in a covered pot",1,cup,rice_brown_raw,185.0,0,2837.9,1.09,1.22,9.25,6.66,13.95,"USDA sr legacy 169703: Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)",cooked in the stated water (water lines)
+73,main,Dry lentils (1 cup dry),1,cup,lentils_raw,192.0,1,2828.16,0.3,3.9,11.52,20.54,47.29,"USDA sr legacy 172420: Lentils, raw",
+73,main,4 cups water -- share absorbed by the lentils,388.7,g,water,388.7,1,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),"946 g water: lentils take up 389 g and rice 367 g (USDA raw/cooked ratios); the lentil share counts as FVN; the other 558 g (incl. 191 g neither absorbs) is counted, as evaporation is not modelled"
+73,main,4 cups water -- share absorbed by the rice or left in the pot,557.7,g,water,557.7,0,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),
+73,main,Diced tomatoes (1 can (14.5 oz)),14.5,oz,tomatoes_diced_canned,411.1,1,283.64,0.14,10.48,472.73,7.81,3.25,"USDA sr legacy 170051: Tomatoes, red, ripe, canned, packed in tomato juice",
+73,main,Frozen pepper-and-onion mix (1 bag (12 oz)),4,oz,bell_pepper_green,113.4,1,95.25,0.07,2.72,3.4,1.93,0.98,"USDA sr legacy 170427: Peppers, sweet, green, raw","frozen blend of peppers and onion: split equally by weight into green pepper, red pepper and onion"
+73,main,Frozen pepper-and-onion mix (1 bag (12 oz)),4,oz,bell_pepper_red,113.4,1,125.87,0.07,4.76,4.54,2.38,1.12,"USDA sr legacy 170108: Peppers, sweet, red, raw",
+73,main,Frozen pepper-and-onion mix (1 bag (12 oz)),4,oz,onion,113.4,1,188.24,0.05,4.81,4.54,1.93,1.25,"USDA sr legacy 170000: Onions, raw",
+73,main,Smoked paprika (1 tsp),1,tsp,paprika,2.3,0,27.16,0.05,0.24,1.56,0.8,0.33,"USDA sr legacy 171329: Spices, paprika",steps give no amount: the shopping-list amount is used
+73,main,Salt (1/2 tsp),0.5,tsp,salt,3.0,0,0.0,0.0,0.0,1162.74,0.0,0.0,"USDA sr legacy 173468: Salt, table",steps give no amount: the shopping-list amount is used
+74,main,Frozen salmon fillets (2 lb total (about 6 portions)),2,lb,salmon,907.2,0,7901.57,27.67,0.0,535.24,0.0,185.25,"USDA sr legacy 175167: Fish, salmon, Atlantic, farmed, raw",
+74,main,Baby potatoes (1 bag (3 lb)),3,lb,potato,1360.8,0,4381.7,0.34,11.16,81.65,28.58,27.9,"USDA sr legacy 170026: Potatoes, flesh and skin, raw",
+74,main,"Broccoli crowns (2 crowns, about 1.5 lb total)",1.5,lb,broccoli,680.4,1,959.35,0.78,11.57,224.53,17.69,19.19,"USDA sr legacy 170379: Broccoli, raw",
+74,main,"Lemon (1): squeeze over half the lemon, then the remaining lemon",1,lemon,lemon_juice,48.0,1,43.68,0.02,1.21,0.48,0.14,0.17,"USDA sr legacy 167747: Lemon juice, raw",
+74,excluded,season with salt and garlic powder: Garlic powder (1 jar); Salt (to taste),,,,,,,,,,,,,no quantities in the steps
+75,main,Plain unseasoned TVP (textured vegetable protein) (100 g dry); stir in ... dry TVP; simmer 5 minutes ... until TVP is hydrated,100,g,tvp,100.0,0,1531.3,0.14,16.42,2.0,17.5,51.1,"USDA fndds 2707451: Textured vegetable protein, dry",counted dry; hydrated in the chili liquid (water lines)
+75,main,"Red lentils, dry (200 g (about 1 cup)); add lentils, tomatoes and 3 cups water; simmer until lentils are tender",200,g,lentils_red_raw,200.0,1,2996.0,0.76,4.06,14.0,21.6,47.82,"USDA sr legacy 174284: Lentils, pink or red, raw",first-listed amount; cooked in the chili liquid (water lines)
+75,main,3 cups water -- share absorbed by the lentils,405,g,water,405.0,1,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),"710 g water split: the lentils absorb 405 g (200 g x 2.02, from the USDA raw/boiled lentil energy ratio 3.02, as in row 60); the lentil share counts as FVN"
+75,main,"3 cups water -- rest (chili liquid, taken up by the TVP)",305,g,water,305.0,0,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),
+75,main,"No-salt-added kidney beans (1 can, 15 oz); stir in drained, rinsed kidney beans",1,can15,kidney_beans_nosalt_drained,254.0,1,1351.28,0.18,0.81,5.08,18.8,22.02,"USDA sr legacy 175194: Beans, kidney, red, mature seeds, cooked, boiled, without salt",drained
+75,main,"No-salt-added diced tomatoes (1 can, 28 oz)",28,oz,tomatoes_diced_canned_nosalt,793.8,1,547.71,0.27,20.24,79.38,15.08,6.27,"USDA sr legacy 170138: Tomatoes, red, ripe, canned, packed in tomato juice, no salt added",
+75,main,Yellow onion (1 medium),1,medium,onion,110.0,1,182.6,0.05,4.66,4.4,1.87,1.21,"USDA sr legacy 170000: Onions, raw",
+75,main,Bell pepper (1 medium),1,medium,bell_pepper_green,119.0,1,99.96,0.07,2.86,3.57,2.02,1.02,"USDA sr legacy 170427: Peppers, sweet, green, raw",colour not stated
+75,side,Corn tortillas (5 small (6-inch)); serve one tortilla with each,5,each,tortilla_corn,120.0,0,1094.4,0.54,1.06,54.0,7.56,6.84,"USDA sr legacy 175036: Tortillas, ready-to-bake or -fry, corn",served on the side
+75,main,Olive oil (1 tsp); heat oil,1,tsp,oil_olive,4.5,0,166.46,0.62,0.0,0.09,0.0,0.0,"USDA sr legacy 171413: Oil, olive, salad or cooking",
+75,main,"Ground cumin ... (2 tsp cumin); add cumin, chili powder and paprika",2,tsp,cumin,4.2,0,65.81,0.06,0.09,7.06,0.44,0.75,"USDA sr legacy 170923: Spices, cumin seed",amount from the shopping list (the steps give none)
+75,main,chili powder (1 tsp each chili powder and paprika),1,tsp,chili_powder,2.7,0,31.83,0.07,0.19,77.41,0.94,0.36,"USDA sr legacy 171319: Spices, chili powder",amount from the shopping list (the steps give none)
+75,main,smoked paprika (1 tsp each chili powder and paprika),1,tsp,paprika,2.3,0,27.16,0.05,0.24,1.56,0.8,0.33,"USDA sr legacy 171329: Spices, paprika",amount from the shopping list (the steps give none)
+75,main,salt (1/2 tsp salt),0.5,tsp,salt,3.0,0,0.0,0.0,0.0,1162.74,0.0,0.0,"USDA sr legacy 173468: Salt, table",the steps never mention salt; the 1/2 tsp the shopping list gives for this dish is counted
+75,excluded,adding a splash of water if thick,,,,,,,,,,,,,no quantity given
+76,main,Eggs (10 eggs); beat 10 eggs,10,large,egg,500.0,0,2995.0,15.63,1.85,710.0,0.0,62.8,"USDA sr legacy 171287: Egg, whole, raw, fresh",
+76,main,Boil 1 lb whole-wheat spaghetti until just tender; drain,1,lb,spaghetti_ww_dry,1067.6,0,6672.34,2.59,8.01,42.7,41.64,63.95,"USDA sr legacy 168910: Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",
+76,main,Vegan cabbage kimchi (1 x 14 oz jar; use about 8 oz); add 8 oz vegan kimchi,8,oz,kimchi,226.8,1,147.42,0.15,2.4,1129.44,3.63,2.49,"USDA sr legacy 170392: Cabbage, kimchi",
+76,main,Green cabbage (1 small head; use half); shred half the cabbage,357,g,cabbage,357.0,1,367.71,0.12,11.42,64.26,8.93,4.57,"USDA sr legacy 169975: Cabbage, raw",half of a small head (USDA: small head = 714 g)
+76,main,Carrots (1 x 1 lb bag; use 2); slice 2 carrots,2,medium,carrot,122.0,1,211.06,0.04,5.78,84.18,3.42,1.13,"USDA sr legacy 170393: Carrots, raw",
+76,main,mince 2 garlic cloves,2,clove,garlic,6.0,1,37.38,0.01,0.06,1.02,0.13,0.38,"USDA sr legacy 169230: Garlic, raw",
+76,main,1 tbsp reduced-sodium soy sauce,1,tbsp,soy_sauce_low_sodium,14.2,0,33.65,0.0,0.07,510.92,0.1,1.29,"USDA sr legacy 172473: Soy sauce made from soy and wheat (shoyu), low sodium",
+76,main,Heat 1 tbsp canola oil,1,tbsp,oil_vegetable,13.6,0,503.06,2.13,0.0,0.0,0.0,0.0,"USDA sr legacy 171411: Oil, soybean, salad or cooking",
+76,excluded,toss in noodles with a splash of pasta water (1/2 cup reserved),,,,,,,,,,,,,no quantity given ('a splash'); the rest of the cooking water is drained
+77,main,Extra-firm tofu (2 x 14 oz blocks),28,oz,tofu_extra_firm,793.8,0,2770.31,7.29,5.64,31.75,7.94,79.22,"USDA sr legacy 174290: Tofu, extra firm, prepared with nigari",
+77,main,Bulgur wheat (1 bag (use about 1 1/2 cups dry)); simmer bulgur according to its pack directions; drain if needed,1.5,cup_dry,bulgur_cooked,865.9,0,3004.85,0.36,0.87,43.3,38.97,26.67,"USDA sr legacy 170287: Bulgur, cooked","1.5 cups dry, entered at the cooked weight (x 4.12, see foods.csv)"
+77,main,Green cabbage (1 small head); slice cabbage thinly,714,g,cabbage,714.0,1,735.42,0.24,22.85,128.52,17.85,9.14,"USDA sr legacy 169975: Cabbage, raw",USDA: small head = 714 g
+77,main,Carrots (1 bag); slice carrots thinly,1,lb,carrot,453.6,1,784.71,0.15,21.5,312.98,12.7,4.22,"USDA sr legacy 170393: Carrots, raw",bag size not stated: 1 lb assumed (the bag size the same app lists in rows 91 and 99)
+77,main,Low-sodium soy sauce (use 3 tbsp): 2 tbsp (roast) + 1 tbsp (dressing),3,tbsp,soy_sauce_low_sodium,42.6,0,100.96,0.01,0.21,1532.75,0.3,3.86,"USDA sr legacy 172473: Soy sauce made from soy and wheat (shoyu), low sodium",
+77,main,Rice vinegar (1 bottle (use 2 tbsp)); stir 1 tbsp soy sauce with rice vinegar,2,tbsp,vinegar,29.8,0,22.65,0.0,0.01,0.6,0.0,0.0,"USDA sr legacy 172237: Vinegar, distilled",amount from the shopping list
+77,main,and 2 tbsp water (dressing),2,tbsp,water,29.6,0,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),
+77,main,mince 3 garlic cloves,3,clove,garlic,9.0,1,56.07,0.01,0.09,1.53,0.19,0.57,"USDA sr legacy 169230: Garlic, raw",
+77,main,Canola oil (use 1 tbsp); toss tofu and vegetables with 1 tbsp oil,1,tbsp,oil_vegetable,13.6,0,503.06,2.13,0.0,0.0,0.0,0.0,"USDA sr legacy 171411: Oil, soybean, salad or cooking",
+78,main,"Firm tofu (2 blocks (14 oz each), drained and cubed)",28,oz,tofu_firm,793.8,0,2833.82,5.64,3.18,261.95,7.14,86.68,USDA sr legacy 173788: HOUSE FOODS Premium Firm Tofu,
+78,main,"Broccoli (2 large crowns (about 2 lb), cut into florets)",2,lb,broccoli,907.2,1,1279.13,1.03,15.42,299.37,23.59,25.58,"USDA sr legacy 170379: Broccoli, raw",the weight the recipe gives for the two large crowns
+78,main,Buckwheat soba noodles (1 package (about 8 oz)); cook soba per package directions; drain,8,oz,soba_dry,770.2,0,3188.75,0.15,4.16,462.14,8.16,38.97,"USDA sr legacy 168907: Noodles, japanese, soba, cooked",
+78,main,"Peanut butter, unsalted (2 tbsp)",2,tbsp,peanut_butter_unsalted,32.0,1,800.32,3.3,3.36,5.44,1.6,7.11,"USDA sr legacy 172470: Peanut butter, smooth style, without salt",
+78,main,Reduced-sodium soy sauce (2 tbsp),2,tbsp,soy_sauce_low_sodium,28.4,0,67.31,0.01,0.14,1021.83,0.2,2.57,"USDA sr legacy 172473: Soy sauce made from soy and wheat (shoyu), low sodium",
+78,main,"Fresh ginger (1 inch piece, grated)",1,inch,ginger,6.0,1,19.98,0.01,0.1,0.78,0.12,0.11,"USDA sr legacy 169231: Ginger root, raw",
+78,main,"Lime (1, juiced)",1,lime,lime_juice,44.0,1,45.76,0.0,0.74,0.88,0.18,0.18,"USDA sr legacy 168156: Lime juice, raw",
+78,main,3 tbsp warm water (sauce),3,tbsp,water,44.4,0,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),
+78,excluded,Add broccoli and 1/4 cup water; cover 3-4 minutes,,,,,,,,,,,,,water that only steams
+79,main,Plain potato gnocchi (3 x 16 oz packs),48,oz,gnocchi,1360.8,0,9334.92,0.0,8.3,6096.28,16.33,57.7,custom entry (see note),
+79,main,Boneless skinless chicken breast (1 lb),1,lb,chicken_breast,453.6,0,2272.5,2.55,0.0,204.12,0.0,102.06,"USDA sr legacy 171077: Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+79,main,"Cannellini beans, no-salt-added (2 x 15 oz cans); drain/rinse the beans",2,can15,cannellini_nosalt_drained,508.0,1,2951.48,0.46,1.73,30.48,32.0,49.43,"USDA sr legacy 175203: Beans, white, mature seeds, cooked, boiled, without salt",drained
+79,main,Diced tomatoes (1 x 14.5 oz can),14.5,oz,tomatoes_diced_canned,411.1,1,283.64,0.14,10.48,472.73,7.81,3.25,"USDA sr legacy 170051: Tomatoes, red, ripe, canned, packed in tomato juice",
+79,main,Baby spinach (1 x 5 oz bag),5,oz,spinach,141.7,1,137.5,0.09,0.6,111.98,3.12,4.05,"USDA sr legacy 168462: Spinach, raw",
+79,main,Lemon (1): fold in lemon zest and juice -- juice,1,lemon,lemon_juice,48.0,1,43.68,0.02,1.21,0.48,0.14,0.17,"USDA sr legacy 167747: Lemon juice, raw",
+79,main,lemon zest,1,tbsp,lemon_peel,6.0,1,11.82,0.0,0.25,0.36,0.64,0.09,"USDA sr legacy 167749: Lemon peel, raw",zest of one lemon
+79,main,Shredded parmesan (1/2 cup),0.5,cup,parmesan_grated,50.0,0,878.5,7.69,0.04,902.0,0.0,14.21,"USDA sr legacy 171247: Cheese, parmesan, grated",shredded parmesan entered as grated (1 cup = 100 g)
+79,main,Garlic (2 cloves),2,clove,garlic,6.0,1,37.38,0.01,0.06,1.02,0.13,0.38,"USDA sr legacy 169230: Garlic, raw",
+79,main,Dried oregano (1 tsp),1,tsp,oregano_dried,1.0,0,11.07,0.02,0.04,0.25,0.42,0.09,"USDA sr legacy 171328: Spices, oregano, dried",
+79,main,"Stir in tomatoes, beans, gnocchi and 1 cup water. Cover and simmer",1,cup,water,236.6,0,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),
+79,excluded,Add chicken with 2 tbsp water; stir-cook until browned,,,,,,,,,,,,,water that only steams off
+80,main,Boneless skinless chicken breast (1.5 lb),1.5,lb,chicken_breast,680.4,0,3408.74,3.83,0.0,306.17,0.0,153.09,"USDA sr legacy 171077: Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+80,main,Dry quinoa (1.25 cups (about 8 oz)); start it in a pot with 2.5 cups water,1.25,cup,quinoa_dry,650.2,0,3270.38,1.5,5.66,45.51,18.2,28.61,"USDA sr legacy 168917: Quinoa, cooked",first-listed amount; cooked by absorption
+80,main,"No-salt-added black beans (2 cans (15 oz each)); stir in drained, rinsed beans",2,can15,black_beans_nosalt_drained,508.0,1,2804.16,0.71,1.63,5.08,44.2,45.01,"USDA sr legacy 173735: Beans, black, mature seeds, cooked, boiled, without salt",drained
+80,main,Bell peppers (2 medium),2,medium,bell_pepper_green,238.0,1,199.92,0.14,5.71,7.14,4.05,2.05,"USDA sr legacy 170427: Peppers, sweet, green, raw",colour not stated
+80,main,Yellow onion (1 medium),1,medium,onion,110.0,1,182.6,0.05,4.66,4.4,1.87,1.21,"USDA sr legacy 170000: Onions, raw",
+80,main,Limes (2): finish with lime juice,2,lime,lime_juice,88.0,1,91.52,0.01,1.49,1.76,0.35,0.37,"USDA sr legacy 168156: Lime juice, raw",
+80,main,Fresh garlic (3 cloves),3,clove,garlic,9.0,1,56.07,0.01,0.09,1.53,0.19,0.57,"USDA sr legacy 169230: Garlic, raw",
+80,main,Ground cumin (1 tsp); cook chicken with cumin and chili powder,1,tsp,cumin,2.1,0,32.91,0.03,0.05,3.53,0.22,0.37,"USDA sr legacy 170923: Spices, cumin seed",amount from the shopping list (the steps give none)
+80,main,Chili powder (1 tsp),1,tsp,chili_powder,2.7,0,31.83,0.07,0.19,77.41,0.94,0.36,"USDA sr legacy 171319: Spices, chili powder",amount from the shopping list (the steps give none)
+80,excluded,Fresh cilantro (1 small bunch); finish with chopped cilantro,,,,,,,,,,,,,a bunch of herb whose amount the steps do not give
+81,main,Long-grain white rice (1 1/4 cups dry); cook with package-specified water; serve over rice,1.25,cup,rice_white_dry,649.1,0,3531.19,0.5,0.32,6.49,2.6,17.46,"USDA sr legacy 169757: Rice, white, long-grain, regular, unenriched, cooked without salt",
+81,main,Extra-firm tofu (2 x 14 oz blocks),28,oz,tofu_extra_firm,793.8,0,2770.31,7.29,5.64,31.75,7.94,79.22,"USDA sr legacy 174290: Tofu, extra firm, prepared with nigari",
+81,main,Vegan kimchi (1 1/2 cups (about 12 oz)); fold in kimchi,1.5,cup,kimchi,225.0,1,146.25,0.15,2.38,1120.5,3.6,2.48,"USDA sr legacy 170392: Cabbage, kimchi","first-listed amount (USDA: 1 cup = 150 g); 'about 12 oz' reads as the volume, 1 1/2 cups = 12 fl oz"
+81,main,Green cabbage (1/2 medium head (about 1 lb)),1,lb,cabbage,453.6,1,467.2,0.15,14.51,81.65,11.34,5.81,"USDA sr legacy 169975: Cabbage, raw",half a USDA medium head (908 g) is the same 1 lb
+81,main,Carrots (2 medium),2,medium,carrot,122.0,1,211.06,0.04,5.78,84.18,3.42,1.13,"USDA sr legacy 170393: Carrots, raw",
+81,main,Garlic (3 cloves),3,clove,garlic,9.0,1,56.07,0.01,0.09,1.53,0.19,0.57,"USDA sr legacy 169230: Garlic, raw",
+81,main,Low-sodium soy sauce (1 tbsp),1,tbsp,soy_sauce_low_sodium,14.2,0,33.65,0.0,0.07,510.92,0.1,1.29,"USDA sr legacy 172473: Soy sauce made from soy and wheat (shoyu), low sodium",
+81,main,Gochujang (1 tbsp),1,tbsp,gochujang,20.0,0,167.36,0.0,3.0,480.0,1.0,1.0,custom entry (see note),
+81,main,Canola oil (1 tbsp),1,tbsp,oil_vegetable,13.6,0,503.06,2.13,0.0,0.0,0.0,0.0,"USDA sr legacy 171411: Oil, soybean, salad or cooking",
+82,main,"Broccoli crowns (about 1.5 lb, use all)",1.5,lb,broccoli,680.4,1,959.35,0.78,11.57,224.53,17.69,19.19,"USDA sr legacy 170379: Broccoli, raw",
+82,main,Whole-wheat spaghetti (1 lb); cook pasta to package directions; drained pasta,1,lb,spaghetti_ww_dry,1067.6,0,6672.34,2.59,8.01,42.7,41.64,63.95,"USDA sr legacy 168910: Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",
+82,main,Extra-firm tofu (2 blocks),28,oz,tofu_extra_firm,793.8,0,2770.31,7.29,5.64,31.75,7.94,79.22,"USDA sr legacy 174290: Tofu, extra firm, prepared with nigari","block size not stated: 14 oz each (the size given in rows 92, 96 and 99)"
+82,main,Reduced-sodium soy sauce (1 tbsp),1,tbsp,soy_sauce_low_sodium,14.2,0,33.65,0.0,0.07,510.92,0.1,1.29,"USDA sr legacy 172473: Soy sauce made from soy and wheat (shoyu), low sodium",
+82,main,Garlic (1 bulb (use 2 cloves)); minced garlic,2,clove,garlic,6.0,1,37.38,0.01,0.06,1.02,0.13,0.38,"USDA sr legacy 169230: Garlic, raw",
+82,main,Fresh ginger (1 thumb-sized piece); stir in finely grated ginger,1,inch,ginger,6.0,1,19.98,0.01,0.1,0.78,0.12,0.11,"USDA sr legacy 169231: Ginger root, raw",a thumb-sized piece taken as a 1-inch piece
+82,main,soy sauce with 2 tablespoons water,2,tbsp,water,29.6,0,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),
+82,excluded,"Add broccoli and 1/3 cup water to the skillet, cover and steam",,,,,,,,,,,,,water that only steams
+83,main,Shelf-stable potato gnocchi (1 kg),1,kg,gnocchi,1000.0,0,6860.0,0.0,6.1,4480.0,12.0,42.4,custom entry (see note),
+83,main,Boneless skinless chicken breast (680 g (1.5 lb)),680,g,chicken_breast,680.0,0,3406.8,3.83,0.0,306.0,0.0,153.0,"USDA sr legacy 171077: Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+83,main,Cherry tomatoes (1 pint (about 280 g)); halve the tomatoes,1,pint_cherry,tomato_raw,298.0,1,220.52,0.08,7.84,14.9,3.58,2.62,"USDA sr legacy 170457: Tomatoes, red, ripe, raw, year round average","first-listed amount (1 pint = 298 g), as in row 48"
+83,main,Baby spinach (1 bag (142 g / 5 oz)); stir in spinach until wilted,142,g,spinach,142.0,1,137.74,0.09,0.6,112.18,3.12,4.06,"USDA sr legacy 168462: Spinach, raw",
+83,main,Lemon (1): add lemon zest and juice -- juice,1,lemon,lemon_juice,48.0,1,43.68,0.02,1.21,0.48,0.14,0.17,"USDA sr legacy 167747: Lemon juice, raw",
+83,main,lemon zest,1,tbsp,lemon_peel,6.0,1,11.82,0.0,0.25,0.36,0.64,0.09,"USDA sr legacy 167749: Lemon peel, raw",zest of one lemon
+83,main,Garlic (1 head (use 4 cloves)); mince 4 garlic cloves,4,clove,garlic,12.0,1,74.76,0.01,0.12,2.04,0.25,0.76,"USDA sr legacy 169230: Garlic, raw",
+83,main,add gnocchi and 180 ml water. Cover and simmer,180,ml,water,180.0,0,0.0,0.0,0.0,0.0,0.0,0.0,custom entry (see note),
+83,excluded,Flat-leaf parsley (1 small bunch); chop the parsley,,,,,,,,,,,,,a bunch of herb whose amount the steps do not give
+83,excluded,add a splash of water if it sticks,,,,,,,,,,,,,no quantity given
+84,main,Extra-firm tofu (2 x 14 oz blocks),28,oz,tofu_extra_firm,793.8,0,2770.31,7.29,5.64,31.75,7.94,79.22,"USDA sr legacy 174290: Tofu, extra firm, prepared with nigari",
+84,main,"Whole-wheat spaghetti (1 x 12 oz package); cook per package directions, then drain",12,oz,spaghetti_ww_dry,800.7,0,5004.25,1.95,6.01,32.03,31.23,47.96,"USDA sr legacy 168910: Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",
+84,main,Green cabbage (1 small head (about 2 lb)),2,lb,cabbage,907.2,1,934.4,0.31,29.03,163.29,22.68,11.61,"USDA sr legacy 169975: Cabbage, raw",the weight the recipe gives
+84,main,Carrots (1 x 1 lb bag); slice the carrots,1,lb,carrot,453.6,1,784.71,0.15,21.5,312.98,12.7,4.22,"USDA sr legacy 170393: Carrots, raw",
+84,main,Reduced-sodium soy sauce (1 bottle (use about 2 tbsp)),2,tbsp,soy_sauce_low_sodium,28.4,0,67.31,0.01,0.14,1021.83,0.2,2.57,"USDA sr legacy 172473: Soy sauce made from soy and wheat (shoyu), low sodium",amount from the shopping list
+84,main,Rice vinegar (1 bottle (use about 2 tbsp)),2,tbsp,vinegar,29.8,0,22.65,0.0,0.01,0.6,0.0,0.0,"USDA sr legacy 172237: Vinegar, distilled",amount from the shopping list
+84,main,Canola oil (1 bottle (use about 1 tbsp)); heat the oil,1,tbsp,oil_vegetable,13.6,0,503.06,2.13,0.0,0.0,0.0,0.0,"USDA sr legacy 171411: Oil, soybean, salad or cooking",amount from the shopping list
+84,excluded,Scallions (1 bunch); finish with scallions,,,,,,,,,,,,,no quantity in the steps; a bunch bought (as in row 62)
+84,excluded,Garlic (1 bulb); Fresh ginger (1 small piece (about 2 oz)); mince the garlic and ginger,,,,,,,,,,,,,no quantities in the steps; a bulb and a piece of root bought (as in rows 53 and 62)

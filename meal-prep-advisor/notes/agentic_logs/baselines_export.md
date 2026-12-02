@@ -5,7 +5,8 @@
 - Columns A to L follow the sheet.
   - User comes from the new Name setting and User anon ID from User ID.
   - Scenario description is the craving text.
-  - Baseline Method is "Meal Prep Advisor".
+  - Baseline Method is `Meal Prep Advisor with {harness} and {model}`, using
+    each session's saved identifiers for end-of-study collection.
   - Time-to-decision runs from clicking Suggest to clicking Cook this, both
     stamped by the server. It is written as M:SS, which the sheet reads as h:mm
     exactly like the baseline rows.

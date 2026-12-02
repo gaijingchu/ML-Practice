@@ -1,0 +1,544 @@
+row,judge,llm_tastiness,raw
+3,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+4,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+5,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+6,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+7,anthropic/claude-sonnet-5.5,4,"The recipe is a classic beef stroganoff. Fillet steak, mushrooms, crème fraîche and mustard make a reliably tasty dish, and caramelised onions add depth.
+
+It has some weaknesses for this request. It is meant to be a meal prep recipe, and fillet steak can overcook when reheated. It also has no paprika or wine, so the flavor is a little simple. Without the pasta or rice, it may not be very filling. Calories should be about 450 per serving, or about 600 with the sides.
+
+Overall, people would probably cook it again.
+
+{""tastiness"": 4}"
+8,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+9,anthropic/claude-sonnet-5.5,4,"The recipe is a standard turkey bolognese with whole-wheat pasta. It uses a soffritto base, simmers the sauce, and meets the calorie request. The flavor should be decent, though lean turkey with jarred marinara can come out a bit bland. Whole-wheat pasta also divides opinion. Reheating works well, so it suits meal prep.
+
+The calorie claim is roughly accurate. The pasta is 10 oz dry, which is about 1000 cal, or 200 per serving. The turkey is about 85 cal per oz at 93% lean, so 1 lb is roughly 680 cal, or 136 per serving. The olive oil is 240 cal, or 48 per serving. The marinara is about 300 cal and the vegetables add some more, so the total is about 2600 cal, or about 520 per serving. That checks out.
+
+Overall it is solid and reliable, though not exciting. I'd say it is a recipe someone would likely make again.
+
+{""tastiness"": 4}"
+10,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+11,anthropic/claude-sonnet-5.5,4,"The recipe is a Mediterranean shrimp and farro bowl with feta, lemon, and oregano. It's a solid, appealing combination, and it fits the request: it's a seafood dish under 600 calories per serving. Shrimp is shellfish rather than fish in the strict sense, but most people would accept it.
+
+The macros look roughly plausible. The recipe lists 450 calories per serving, and shrimp (1.5 lb is about 36g protein per serving), farro, oil, and feta come to about that.
+
+Weak points are a few minor flaws. The shrimp seasoning is simple, and reheated shrimp can turn rubbery. The meal-prep notes are helpful, though, and the dressing is bright.
+
+I'd expect this to be a recipe people would cook again.
+
+{""tastiness"": 4}"
+12,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+13,anthropic/claude-sonnet-5.5,3,"The recipe fits the request on several points. It has no beef, it is high in fiber and protein, and the wraps are American-style. It is not low fat, though. It uses mayonnaise, walnuts, and avocado, and the yogurt is whole-milk. That mismatch would bother someone who asked for low fat.
+
+On flavor, the combination is a bit unusual. Cinnamon, cumin, turmeric, raisins, and chicken salad together resemble a Moroccan-spiced or coronation chicken salad. Many people like that, but others find it odd. Overall it is probably decent, but the fat content works against the request.
+
+{""tastiness"": 3}"
+14,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+15,anthropic/claude-sonnet-5.5,3,"Kochupata Chingri is an authentic Bengali dish and is usually delicious. The recipe has a few problems for this request:
+
+- It contains only shrimp, with no chicken and no fish, and the request asked for vegetables, chicken, and fishes.
+- Taro leaves may be hard to find in Pittsburgh, though Asian groceries do sell them. They must be cooked thoroughly or they cause itching.
+- One cup of mustard oil is excessive, though much of it would be left behind.
+- Boiling the leaves for only 5 minutes is probably fine, since they are cooked further afterward.
+
+The dish itself should taste good, with its mustard, coconut and poppy seed flavors. The mismatch with the request and the hard-to-find ingredient would lower enjoyment somewhat, though the rating is mainly about taste. The excess oil and the lack of a meal-prep angle also count against it. Overall I'd rate it a 3 to 4, and I settle on 3.
+
+{""tastiness"": 3}"
+16,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+17,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+18,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+19,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+20,anthropic/claude-sonnet-5.5,3,"The recipe is a solid, traditional Bengali chicken curry. It would likely taste good, and the flavors are well balanced. However, the request asked for vegetables, chicken, and fish. This recipe has no fish and few vegetables beyond potatoes, onions, and tomatoes. It also makes no real effort at being ""healthy,"" and mustard oil may be harder to find in Pittsburgh, though Indian groceries there stock it. Because it misses part of the request, the person would probably enjoy it less than a recipe that covered everything.
+
+{""tastiness"": 3}"
+21,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+22,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+23,anthropic/claude-sonnet-5.5,3,"The recipe is an orange chicken, which is American-Chinese takeout rather than northern Chinese food, and it is not scaled for one person. It uses 1.5 lb of chicken, which makes about 3-4 servings, although the leftovers note makes it workable as meal prep. The dish itself is tasty, with crispy fried chicken in a sweet-tangy sauce. It doesn't match the request, but the person would probably still enjoy eating it.
+
+The sauce is well balanced, and the cooking method is sound. The main drawbacks are that the dish doesn't fit northern Chinese cuisine and the quantity is too large for one person.
+
+I rate it a 3.
+
+{""tastiness"": 3}"
+24,anthropic/claude-sonnet-5.5,4,"This is a tomato and egg stir-fry, a classic Chinese home dish. It is simple and tasty, and it fits the request for Chinese food. The recipe makes about 2-3 servings, so it is somewhat large for a single person, but it is easy to scale down or to eat as leftovers. Southeast China is a slightly looser fit, though tomato egg is eaten all over the country. The seasoning is reasonable, with sugar, white pepper and bouillon. The soft-scrambled eggs and the tomatoes cooked until just softened should give a good result.
+
+{""tastiness"": 4}"
+25,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+26,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+27,anthropic/claude-sonnet-5.5,4,"The recipe is a classic Taiwanese dish, Three Cup Chicken, which fits the request for Taiwan dishes. It is written for 4 servings, but it includes a 1/2x scaling option, which gets close to a single portion. It isn't truly a single-person recipe, though.
+
+The flavor should be good, since it combines ginger, garlic, basil, soy sauce, and rice wine. A few details are off:
+
+- The sesame oil amount is ½ cup, which is a lot. Traditional versions use about 1 tablespoon per ""cup"", so this much would be greasy. It is 45g fat per serving.
+- Using ½ cup of sesame oil for 1.5 lb of chicken is heavy-handed, but the dish would still taste good.
+- The sugar is fine.
+- The 20-minute simmer is reasonable.
+
+Overall it should taste good but be oily, and it isn't scaled for one person.
+
+{""tastiness"": 4}"
+28,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+29,anthropic/claude-sonnet-5.5,4,"The recipe is a classic Cantonese claypot rice. It is single-serving and suits the request for southeast China food. The flavors are well balanced: sweet and savory sausage, mushrooms, greens, and a soy sauce, with a crispy rice bottom.
+
+There are a few small issues. The water ratio of 150 ml to 90 g rice is fine for claypot. Cooking times total about 16–20 minutes, plus the rest. The instruction to add the sausage and mushrooms after 8–10 minutes is standard. The egg timing is a bit confusing, since the egg is added during the last 5 minutes but the greens come afterward. The Fujian peanut butter variation is odd but optional. Overall the recipe is solid and likely to be enjoyed.
+
+{""tastiness"": 4}"
+30,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+31,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+32,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+33,anthropic/claude-sonnet-5.5,3,"The recipe is a simple chicken burrito bowl: baked chicken seasoned only with salt, pepper and garlic powder, rice with a little cumin, and cold toppings. It is easy, uses no frozen or highly processed food, and has decent protein, which fits the request. Weaknesses in the taste:
+
+- The seasoning is minimal, so the chicken will be bland.
+- There are no beans or lime, and little acid or spice beyond the jarred salsa.
+- Avocado chopped ahead for meal prep will brown by day 5.
+- Chicken breast baked and then reheated tends to dry out.
+
+Overall it should come out as an okay but unremarkable lunch.
+
+{""tastiness"": 3}"
+34,anthropic/claude-sonnet-5.5,3,"Considering the recipe against the request: it is a Korean-inspired bibimbap-style bowl with tofu, rice, spinach, cucumber, carrots, and kimchi. It's vegetarian and uses no frozen or highly processed ingredients, aside from the sauces. It doesn't use TVP, but that was optional. The prep is moderate: rice, tofu, cucumber, and spinach, plus the carrots. The flavors are sriracha, soy, agave, and hoisin tofu, with sesame spinach and quick-pickled cucumber, which should taste good.
+
+There are flaws. The recipe makes only 3 servings, not 5. The base ingredients are only enough for about 3 portions: 3/4 cup rice and one 14 oz tofu block. That doesn't meet the 5-lunch request. It also calls for 2 carrots but never says when to prepare them. The kimchi is optional, though the person asked for kimchi. The eggs are cooked fresh, which is a minor inconvenience. Cooking the tofu takes 10-15 minutes, and the whole recipe takes a moderate amount of time.
+
+The dish would probably taste decent, so I'd say 3 or 4. Because of the mismatch with the request (3 servings, not 5), I lean toward 3.
+
+{""tastiness"": 3}"
+35,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+36,anthropic/claude-sonnet-5.5,4,"The dish is broccoli fried rice with egg, edamame, and a turmeric-tahini sauce. Those flavors should taste good together. It is vegetarian and quick, and it keeps well for meal prep.
+
+Some parts don't fit the request. The edamame is frozen and thawed, which breaks the ""no frozen"" rule, although the person could skip it or swap in something else. The recipe also doesn't use TVP, and it isn't scaled for 5 lunches, since 3 cups of rice makes about 3 servings. These are fit issues, though, and the question is mostly about how much they would enjoy eating it.
+
+The tahini sauce adds some variety. Fried rice reheats reasonably well, and it will likely be fine at lunch. Overall it is a decent, tasty recipe, and I'd expect them to cook it again.
+
+```json
+{""tastiness"": 4}
+```"
+37,anthropic/claude-sonnet-5.5,3,"The recipe is a one-pan tomato gnocchi with mozzarella and parmesan. It's tasty and quick. For the person's constraints, there are some problems. The gnocchi is ""uncooked potato gnocchi,"" which is shelf-stable or refrigerated and not frozen, though it is somewhat processed. It's not scaled to 5 lunches, since 1 pound serves about 3-4, so they'd use the 2x scaling. No TVP is included, but that's optional. The recipe says ""serve immediately,"" and reheated gnocchi in a thick sauce can get a bit gummy, but it's generally okay when reheated with a splash of water. Cheese melted in will reheat fine.
+
+For enjoyment, it's a comforting dish, a decent flavor profile, and simple. Reheated gnocchi texture is a risk. I'd say 3 to 4.
+
+{""tastiness"": 3}"
+38,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+39,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+40,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+41,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+42,anthropic/claude-sonnet-5.5,3,"The recipe is a simple gnocchi and TVP bolognese. The flavors are standard and should taste fine, but it has some weaknesses.
+
+- **Constraints:** The ingredients are mostly unprocessed, though shelf-stable gnocchi and TVP are somewhat processed. The person accepted TVP, and no frozen food is used. The recipe is quick and uses one pot, though it also needs a separate pot for boiling the gnocchi.
+- **Flavor:** The sauce has onion, garlic, herbs, and passata but no tomato paste, no umami boost such as soy sauce, mushrooms, or a splash of wine, and the TVP is rehydrated in plain water, which could taste bland. The ""no added seasoning"" passata also leans bland. It will probably be an okay, slightly bland dish.
+- **Meal prep:** Gnocchi reheated from the fridge can turn gummy or hard, and 1 kg of gnocchi against 700 ml of sauce is a very high gnocchi-to-sauce ratio. That makes the dish dry and starchy, so the sauce will be scarce across 5 portions.
+- **Clarity:** The recipe contains some confusing text about avoiding additives or making your own gnocchi.
+
+Overall it is okay but not something they'd keep making.
+
+{""tastiness"": 3}"
+45,anthropic/claude-sonnet-5.5,3,"The recipe is a simple, conventional chicken, broccoli and rice bowl with a sesame-ginger sauce. It would be pleasant enough but plain. The sauce is a decent mix of soy, vinegar, sesame oil, ginger and garlic, and the chicken is seared, which helps. Several things hold it back:
+
+- There is no sweetener, so the sauce may be sharp.
+- The quantities are unspecified.
+- Lean chicken breast reheated from frozen tends to dry out.
+- The steps are confusing. There is no clear amount for the sauce, and the freezing and refrigeration schedule is odd.
+
+It's okay but not exciting. It would likely be a 3, and it's repetitive meal prep.
+
+{""tastiness"": 3}"
+46,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+47,anthropic/claude-sonnet-5.5,3,"The recipe is a chicken, chickpea and tomato stew. It's a decent, hearty dish that reheats well. But the person asked for green onions and ginger, and the recipe only says to garnish with ""green onion/ginger you have"", and doesn't buy any. So those ingredients are effectively missing, and the flavor profile doesn't build on ginger at all. The stew itself would be pleasant but plain: there are no spices beyond seasoning, and 3 cups of dry rice for 6 portions works out to about 1 cup of cooked rice per portion, which is fine.
+
+The calorie count is probably around 600 or more per portion. Chicken thighs with skin at 3 lb, plus rice, chickpeas and oil, put it near 600-700. That is borderline.
+
+Taste-wise it's okay, but it ignores the request, so I'd rate it a 3.
+
+{""tastiness"": 3}"
+48,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+49,anthropic/claude-sonnet-5.5,3,"The recipe is a standard chicken soup with quinoa and vegetables. Browning skin-on thighs and then using the fond to sauté the aromatics builds flavor, and thigh meat keeps the soup moist. The kale and quinoa add texture, and it's filling.
+
+Weaknesses:
+- Seasoning is thin: only thyme, a bay leaf and garlic, with no salt mentioned, no lemon or acid, and no parsley.
+- Bone-in thighs are shredded, but the recipe never says to remove the bones.
+- Skin removal is awkward. The recipe has the cook remove it after browning, which is fine, but the skin is discarded and the fat isn't addressed.
+- The 2.5 cups per portion is large, so the soup may feel watery. Quinoa also gets mushy when reheated and frozen.
+- The calorie figure of about 480 is plausible. Roughly 2.5 lb of bone-in thighs yields about 1.2 lb of meat, around 900 calories after the skin is removed. One cup of dry quinoa adds about 640, and the vegetables add about 200. That totals around 1,800 calories, or about 300 per portion, so the true figure may be lower. The portions may feel less filling than claimed, but they're still fine.
+
+Overall this is a decent, comforting soup that people would likely make again, though it's not remarkable.
+
+{""tastiness"": 3}"
+50,anthropic/claude-sonnet-5.5,3,"Judging from the text alone, this recipe is a plausible one-pan chicken and lentil meal. It uses simple seasoning (lemon, thyme, garlic powder, pepper), and the lentils cook in broth, which gives them flavour.
+
+Problems that would hurt enjoyment:
+- It has no onion or fresh garlic, and the seasoning is bland overall.
+- The ingredient list leaves out salt even though the steps call for it.
+- Lentils baked for 70 minutes in only 2 cups of broth with 1.5 cups of dry lentils may come out dry or undercooked. They need roughly 3 cups of liquid or more, and the sweet potatoes and carrots add some moisture but not enough.
+- Skinless chicken thighs baked for that long, covered, will be tender but not browned.
+- Reheating after freezing will make the dish mushy.
+- The meal is not particularly ""American"" in character.
+
+It does meet the dietary request: high protein, high fibre, low fat, and no beef.
+
+Overall it is an okay meal-prep dish that someone would eat, but probably not one they would keep making.
+
+{""tastiness"": 3}"
+51,anthropic/claude-sonnet-5.5,3,"The request asked for chicken and rice, but the recipe uses salmon and quinoa. That is a mismatch. The dish itself is reasonable, with lemon, dill, and garlic on salmon, quinoa, and green beans. The problems are that reheated salmon is often fishy and dry, and the seasoning is minimal. The recipe also uses a small amount of oil, and the quinoa is unseasoned. A person who wanted chicken and rice may be disappointed, though the dish is healthy and suits bodybuilding. There are also errors: 1 cup dry quinoa yields about 3 cups cooked, yet 1 lb of dry quinoa is about 2.5 to 3 cups, and the recipe doesn't scale to 7 portions clearly. Overall it is okay but not something they would keep making.
+
+{""tastiness"": 3}"
+52,anthropic/claude-sonnet-5.5,3,"The request asked for vegetables, chicken, and fishes. This recipe has no chicken, and it uses tilapia only. The vegetables are limited to potatoes, tomatoes, and onions. Eating it all week is also repetitive.
+
+The flavor base is simple but reasonable: cumin, coriander, turmeric, ginger, and chilli. The recipe has no mustard oil, panch phoron, or nigella, so it is not very Bengali. Tilapia in a thin curry with potatoes and lentils would be fine, and some people would find it bland.
+
+The quantities are odd. The recipe lists 70 g of each spice and 750 g of salt but uses only a tablespoon or so. The chilli and ginger amounts are also modest. The potato quantity, 1.5 kg, is high relative to the fish. Fish reheated from frozen in the microwave tends to turn rubbery.
+
+Overall it would be okay, but it misses the chicken request and the cooking is not exciting.
+
+{""tastiness"": 3}"
+53,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+54,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+55,anthropic/claude-sonnet-5.5,4,"The recipe fits the request well: pork and cabbage dumplings are a classic northern Chinese dish, and the vinegar-soy dip is authentic. The boil-then-pan-crisp method is also sound.
+
+It has some flaws. The cabbage is not salted and squeezed, so the filling could turn watery. The recipe also says to freeze the dumplings raw and then thaw them, which is inconsistent. Freezing raw dumplings is fine, but thawing them first tends to make them soggy and sticky, and they should be cooked from frozen. Cooking is also awkward because 11 dumplings is a modest portion, and the filling-to-wrapper numbers don't quite add up. Some steps contradict each other too: the notes say ""cabbage stays crisp-tender,"" and 18 g of filling per wrapper is reasonable.
+
+Overall it should still be tasty and enjoyable, though the work of hand-folding 22 dumplings is a lot for one person.
+
+{""tastiness"": 4}"
+56,anthropic/claude-sonnet-5.5,4,"Evaluating the recipe: Hong shao rou is a classic dish, but it is more Shanghai/Hunan than Fujian. Fujian is in southeast China, so the framing roughly fits the request.
+
+There are some problems in the recipe:
+- It buys 1 lb of pork and 1 cup of dry rice, which is a lot for one person, yet the recipe says it portions 1 bowl. The leftovers are handled only loosely.
+- The step list is inconsistent. It says to keep the bone, then to discard it. It says to trim the fat, which removes much of the flavor of red-braised pork.
+- The braise is thin on flavor, with only 1 tbsp soy, 1 tbsp sugar, and 2 cups water. There is no Shaoxing wine, and the pork sits in a lot of water. Reducing to 1/2 cup will give a decent sauce, though.
+- Searing without caramelizing the sugar is a simplification, but the dish would still taste good.
+- Brown rice with braised pork and garlicky bok choy is a solid combination.
+
+Overall it would turn out okay and probably tasty: tender pork, a savory-sweet sauce, and garlicky greens. Some flavor depth is missing, but the person would probably cook it again.
+
+{""tastiness"": 4}"
+57,anthropic/claude-sonnet-5.5,3,"The recipe is a standard chicken and vegetable stir-fry with ginger, garlic, and soy sauce, so the flavors should work. It also matches the request: lots of vegetables, lean protein, and low sodium.
+
+Several things pull the rating down:
+- The seasoning is thin. Beyond pepper, ginger, garlic, and soy sauce there is no cornstarch, rice vinegar, or sauce to bind it, so it may taste a bit plain.
+- The steps are inconsistent. Portions says 1, but step 7 says half the rice and half the stir-fry. The recipe also calls for 4 oz of dry rice, which is a lot for one serving.
+- It uses only 1 tsp of sesame oil, and the chicken is unmarinated, so it could turn out dry.
+- Storage is awkward. It keeps only 1 day, and the instruction to reheat in a pan is odd.
+
+Overall it should be an okay meal that someone dieting would eat but probably wouldn't be excited to cook again.
+
+{""tastiness"": 3}"
+58,anthropic/claude-sonnet-5.5,3,"The recipe is a plausible, simple US-style chicken and broccoli stir-fry, but the sauce is thin. It is only soy sauce, cornstarch and water, with no sweetness, acidity, sesame oil or oyster sauce. It would taste salty and flat. The method is otherwise sound: the chicken is seared, the broccoli steamed, and the garlic and ginger added at the end. Soy sauce is the only seasoning, and the chicken is unseasoned and uncoated, so it is not velveted. The result is okay but plain, and many people would want to improve it. That puts it at about 3.
+
+{""tastiness"": 3}"
+59,anthropic/claude-sonnet-5.5,3,"The recipe is a reasonable take on three-cup chicken, with chicken thighs, ginger, garlic, soy, rice wine, sesame oil and basil. Several details work against it:
+
+- **Portioning is inconsistent.** It is labeled as 1 portion, but step 7 says to eat half the chicken.
+- **Shopping is oversized.** A single portion requires buying 11 items, including whole bottles and bags.
+- **Sugar and aromatics are light.** Only 1 tsp of sugar and 1 tbsp of ginger are used. Traditional versions use a lot more ginger and garlic, often 10 or more cloves and several slices of ginger.
+- **The green bell pepper is non-traditional.** It is not harmful, but it is not authentic.
+- **The method is simplified.** Simmering covered for 8 minutes leaves less reduction than the classic version, where the sauce reduces almost completely and glazes the chicken. It also uses only 1 tbsp of sesame oil as the cooking fat, which is fine.
+- **Basil gets only 1 cup and wilts when reheated.** Three-cup chicken usually uses a lot of basil added at the end.
+
+The flavor profile should still be decent: savory, gingery and garlicky over rice. It would be an okay, probably tasty dish, though not the best version.
+
+{""tastiness"": 3}"
+60,anthropic/claude-sonnet-5.5,3,"The recipe is a one-pot rice and lentil base with roasted sweet potato, black beans, corn, and lime. The flavor is a plausible Mexican-style combination, but the seasoning is thin: cumin, chili powder, and salt, with no fresh cilantro, salsa, avocado, cheese, or hot pepper.
+
+It also has problems that would lower enjoyment:
+
+- **Inconsistent steps.** The recipe contradicts itself on timing. It says to simmer for 20 minutes, then notes that rice and lentils need about 35 minutes.
+- **Texture.** Brown rice and lentils cooked together can turn mushy, and the black beans and corn go in at the end.
+- **Draining.** Step 4 says to drain the pot, which doesn't make sense after cooking rice in a measured amount of water.
+- **Protein.** It is moderate, around 20 g per portion, which is decent but not especially high. The person did mention TVP, but it isn't used here.
+- **Messy text.** The leftover notes make the recipe feel unpolished.
+
+It meets the other constraints: no frozen or highly processed food, minimal time in the kitchen, and meal-prep friendly. Overall it would be okay but somewhat bland and not something they'd keep making.
+
+{""tastiness"": 3}"
+61,anthropic/claude-sonnet-5.5,4,"Evaluating: the recipe is Kimchi fried rice with TVP, edamame, carrots, eggs. It generally fits the request. Issues: the ingredient list says ""fresh edamame"" but fresh edamame is usually sold frozen, which conflicts with the no-frozen requirement. The recipe mentions peas in the description but not in the ingredients. It also says to freeze portion 5, which is fine. Soy sauce and sesame oil are not on the shopping list, and neither is gochujang. The egg is split inconsistently: 3 eggs scrambled and set aside, then 2 more eggs scrambled into the rice. Flavor-wise, kimchi fried rice is tasty, and TVP absorbs the flavors. Reheating works well. The recipe is a bit sloppy but would likely taste good.
+
+I'd rate it a 4 since kimchi fried rice is reliably good, though the inconsistencies pull it down slightly. Risks: it may be dry, and the brown rice texture is less ideal. I'll go with 4.
+
+{""tastiness"": 4}"
+62,anthropic/claude-sonnet-5.5,3,"Considering the recipe: tofu and broccoli with a soy-ginger sauce over brown rice. It's simple and fits the request, though it has some flaws. Soy sauce isn't in the shopping list, though it's presumably a pantry item. Searing 4-5 min per side in one pan for 28 oz of tofu is tight, and in practice it would need batches. The 25-minute total is optimistic. The sauce is thin, with no sweetener or cornstarch, so it's fairly salty and flat. Reheated broccoli can get mushy and sulfurous. The recipe also suggests freezing one portion, which is a little odd given the ""no frozen"" preference, though that only concerns buying frozen food.
+
+Flavor-wise it's a decent, basic dish. It's probably okay and some people would repeat it, but it's not exciting. Eating the same lunch five days in a row is also a downside.
+
+I'd rate it a 3.
+
+{""tastiness"": 3}"
+63,anthropic/claude-sonnet-5.5,3,"Evaluating the recipe: it is broccoli-based, vegetarian, one pot, and uses no frozen or highly processed food (canned goods are fine). Quick to make, at roughly 30-40 minutes.
+
+Problems:
+- Step 8 says to freeze portion 5. The person said not to buy frozen food, but freezing your own is a different matter, so this is fine.
+- Soy sauce is used but not in the ingredients list. It's a minor omission.
+- Salt is missing. The tomatoes are no-salt-added and the only salt comes from soy sauce, so it may taste bland. Lentil curry with broccoli is a solid combination, though.
+- Spice is only curry powder with onion. There's no garlic or ginger, so the flavor is a bit plain but still decent.
+- Broccoli cooked for 6 minutes in a curry that then sits all week will go soft, though the curry will still be okay.
+- Quinoa is 1 cup dry, giving about 3 cups cooked. Five portions at 1/2 cup need 2.5 cups, so that works.
+- The lentil quantity isn't specified, since the bag is 1 lb. Water is 2 cups for lentils plus tomatoes and coconut milk. If the lentils are 1 cup, that is fine.
+
+Overall it is a reasonable, somewhat bland curry. I'd rate it around 3 to 3.5.
+
+{""tastiness"": 3}"
+64,anthropic/claude-sonnet-5.5,3,"Looking at the recipe: crispy gnocchi, chickpeas, spinach, garlic and lemon. The flavors are good, and it's quick and fits the constraints (shelf-stable gnocchi, no frozen food). Several things work against it, though.
+
+- It is fairly one-note and carb-heavy, with little protein beyond the chickpeas.
+- Crispy gnocchi goes soft when refrigerated and microwaved, and spinach gets watery on reheating.
+- The oil is thin for 2 lb of gnocchi (3 tbsp), so it may stick or brown unevenly. Frying that much gnocchi in batches in one pan also takes longer than 8 minutes.
+- Salt is the only seasoning other than the garlic and lemon, with soy sauce as a backup.
+- The lemon juice will make the gnocchi soggy as it sits.
+
+Overall it would be okay and edible, and some people would like it, but as reheated meal-prep lunches it would likely be mediocre.
+
+{""tastiness"": 3}"
+65,anthropic/claude-sonnet-5.5,3,"The recipe is simple, with plain tofu roasted without oil or seasoning and frozen stir-fry vegetables. The peanut-lime sauce is decent but has no garlic, ginger, sweetener or chili, so it will be fairly bland. Nonstick pans with no oil mean the tofu and vegetables may come out dry. Frozen vegetables roasted at high heat are fine but can be watery. Overall it is edible and healthy, but unlikely to be exciting. The calorie target is met, at roughly 450–500 per bowl.
+
+{""tastiness"": 3}"
+66,anthropic/claude-sonnet-5.5,3,"Looking at the recipe: turkey, whole-wheat penne, passata, frozen spinach, and Parmesan. It is simple, with only one onion, two garlic cloves, and 1 tsp Italian seasoning. There is no salt, no olive oil, and no herbs beyond the dried seasoning. The flavor will probably be bland: 93% lean turkey with little fat, and 12 oz of spinach to 1 lb of turkey. Parmesan at 5 oz is generous, which helps. The calories work out to roughly 1 lb turkey (~700) + 16 oz whole-wheat penne (~1600) + passata (~150) + spinach (~80) + Parmesan 5 oz (~550) = ~3100, or about 520 per portion, so it fits under 600.
+
+It is a decent weeknight meal-prep dish, but it is basic and likely a bit bland, though the Parmesan and tomato help. Whole-wheat pasta reheated is okay. I'd rate it a 3.
+
+{""tastiness"": 3}"
+67,anthropic/claude-sonnet-5.5,3,"The recipe is a simple chicken fried rice with no added oil, no egg, and very little seasoning beyond soy sauce, ginger, and green onions. Cooking the chicken in water and using only 3 tablespoons of soy sauce for about 26 oz of rice and 20 oz of vegetables would make it bland and somewhat steamed. The frozen vegetables and microwave rice are fine, but the result is likely mediocre. It is edible and meets the calorie and ingredient constraints, but it probably isn't something they'd keep making.
+
+{""tastiness"": 3}"
+68,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+69,anthropic/claude-sonnet-5.5,3,"The recipe is a standard turkey chili. It's filling and reheats well, and the calories look to be under 600 per portion. Taste is the weak spot. It uses only chili powder and cumin, with no garlic, no tomato paste, and no real depth-builders. Lean 93% turkey can come out dry, though simmering in the chili helps. The seasoning is also thin at 2 tbsp chili powder for 2 lb of turkey plus beans, which is acceptable, but the salt at 1/2 tsp is low for that volume, so the chili may taste bland.
+
+It would be edible and decent for meal prep, but probably not a recipe someone craves. I'd rate it 3, maybe 3.5, and I'm rounding down to 3.
+
+{""tastiness"": 3}"
+70,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+71,anthropic/claude-sonnet-5.5,3,"The recipe is a sensible, lean bolognese. Turkey, lentils, tomatoes, carrots, onion and spinach make a hearty sauce, and the meal-prep and food-safety instructions are good. The weak points are flavor: it uses only 1 tbsp of oil, 1 tsp of Italian seasoning and 2 cloves of garlic. There is no salt, no tomato paste, no wine, no cheese and no real depth-builders. Lean turkey with lentils can taste bland, and the recipe never says to season with salt. The calories come out under 600 per portion, at roughly 400 to 450. Overall it is okay and functional, but likely a bit bland.
+
+{""tastiness"": 3}"
+72,anthropic/claude-sonnet-5.5,2,"The request asked for green onions and ginger, and the recipe uses neither. It also gives no calorie count, though it is probably under 600 per portion. The dish itself is a plain fajita bowl: taco-seasoned chicken, frozen peppers, black beans, rice and salsa. It would be decent to eat, but the missed requirements lower how much this person would enjoy it. I rate it a 2 or 3, and settle on 2.
+
+{""tastiness"": 2}"
+73,anthropic/claude-sonnet-5.5,2,"{""tastiness"": 2}"
+74,anthropic/claude-sonnet-5.5,3,"The recipe has no oil or fat for roasting the potatoes and broccoli, and its seasoning is only garlic powder, salt and lemon. That makes the potatoes dry and the broccoli likely to dry out, and salmon reheated from the fridge or freezer tends to be dry and fishy. Meal-prepped salmon is also a weak spot in general. The calories are fine, at roughly 500 per portion, and the meal is filling. Even so, the flavor is bland and the texture mediocre, so it's okay but not something they would keep making. I'd rate it a 3, possibly a 2.
+
+{""tastiness"": 3}"
+75,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+76,anthropic/claude-sonnet-5.5,3,"Evaluating the recipe against the request:
+
+- **Vegetarian:** Eggs are included, which fits a vegetarian diet. The user mentioned TVP as a meat substitute, so they are likely lacto-ovo vegetarian or at least fine with eggs, though that isn't certain.
+- **Kimchi:** It is included, and vegan kimchi is specified.
+- **Quick:** It is a one-pan stir-fry, which suits the time limit.
+- **No frozen or highly processed food:** The ingredients are fine, but the recipe says to freeze portions 4–5. The user only said not to buy frozen food, so freezing at home is acceptable.
+- **Flavor:** Seasoning is thin: 1 tbsp soy sauce, kimchi, and garlic across 1 lb of pasta. There is no sesame oil, gochujang, or scallions. It will be somewhat bland, though kimchi adds flavor.
+- **Texture:** Whole-wheat spaghetti with scrambled eggs works, but reheated noodles and eggs are mediocre. Freezing and thawing noodles with eggs and cabbage makes it worse.
+- **Authenticity:** It is a loose Korean-inspired dish rather than a true Korean one, but it is acceptable.
+
+Overall it is okay but unlikely to be cooked again.
+
+{""tastiness"": 3}"
+77,anthropic/claude-sonnet-5.5,3,"Considering the recipe: it's tofu, cabbage, carrots and bulgur with soy, garlic and rice vinegar. It's simple and plausible, but the flavor is fairly bland, with only 3 tbsp soy sauce and 3 garlic cloves for 28 oz of tofu, a head of cabbage and 1.5 cups of bulgur. There is no sesame oil, ginger or sweetness, so it will probably taste flat. Roasting cabbage gives some caramelization, which helps. The tofu is roasted without cornstarch, so it will be chewy, which is fine.
+
+The storage guidance is inconsistent. It says to refrigerate for up to 1 day and freeze the rest, but the person wants 5 lunches this week and didn't want frozen food. That is a practical flaw, though the freezing applies to their own cooked food and not to purchased ingredients. Reheated, the dish would be okay but not exciting.
+
+I'd rate it a 3.
+
+{""tastiness"": 3}"
+78,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+79,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+80,anthropic/claude-sonnet-5.5,3,"The recipe fits most of the request. It is high in protein, Mexican-inspired, quick, and uses no highly processed ingredients. Freezing portions 4 and 5 at the end is a small mismatch, since the person only said not to buy frozen food, and freezing leftovers is a reasonable prep step.
+
+The flavor is on the simple side. It uses only 1 tsp each of cumin and chili powder for 1.5 lb of chicken and a lot of quinoa and beans, and the recipe has no salt. Chicken breast also tends to dry out when reheated. Lime and cilantro help, but the bowl is still likely to taste somewhat bland. Overall it is decent but unremarkable, and probably a 3.
+
+{""tastiness"": 3}"
+81,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+82,anthropic/claude-sonnet-5.5,2,"The recipe has real flavor problems. It uses only 1 tbsp soy sauce for 1 lb of pasta, 2 blocks of tofu, and 1.5 lb of broccoli, and it has no oil, no sesame oil, and no acid, so it would be quite bland and probably dry. The tofu is browned in a nonstick skillet with no oil. Whole-wheat spaghetti with ginger and soy is edible, but it would be mediocre.
+
+It also conflicts with the request in places. The person said they don't want frozen food, and the recipe tells them to freeze the day 5 portion. That is only a storage step, not a frozen ingredient, so it matters less. The recipe is quick and uses fresh ingredients, and broccoli is the base.
+
+Overall it's bland and probably dry, so I'd call it okay but not something they'd keep making.
+
+{""tastiness"": 2}"
+83,anthropic/claude-sonnet-5.5,3,"The recipe has no oil or butter, so the chicken is cooked dry in a nonstick pan, which will hurt flavor. There is also no salt or pepper. Skillet gnocchi cooked in only 180 ml of water will have little sauce, so the dish may come out dry. Lemon, garlic, tomato, and spinach would still make it fresh and pleasant, but the seasoning is thin and chicken breast tends to dry out when reheated.
+
+The recipe also fits the request only partly. Shelf-stable gnocchi is arguably processed, and the user said no highly processed food. The recipe is quick, but it uses chicken rather than TVP, which is acceptable since TVP was optional. It also tells them to freeze one portion, which is fine.
+
+The result would probably be edible but bland, so I rate it a 3.
+
+{""tastiness"": 3}"
+84,anthropic/claude-sonnet-5.5,3,"The recipe matches the request: it is tofu and soy sauce based, quick, and uses no frozen or highly processed food. The flavor is a simple ginger-soy stir-fry, which is pleasant but plain. It has only 2 tbsp of soy sauce and 2 tbsp of vinegar for a large amount of noodles, tofu, and cabbage, so it may come out bland and dry. There is little oil and no sesame oil or sauce, so the noodles could be dry when reheated. The advice to use it within 1 day also doesn't fit a 5-lunch prep. Overall it's okay but not exciting.
+
+{""tastiness"": 3}"
+90,anthropic/claude-sonnet-5.5,3,"The recipe is a simple chicken, broccoli, carrot and brown rice bowl with a ginger-soy flavor. It is healthy and under 600 calories, since roughly 1/4 cup dry rice, about 3 oz of chicken and vegetables per portion comes to around 350 calories.
+
+Its weaknesses are flavor and texture:
+- The seasoning is minimal, with no sweetener, gochujang or sesame seeds, so the ""Korean-style"" label is a stretch.
+- Frozen broccoli roasted at 425°F will turn soggy rather than crisp.
+- Chicken breast reheated after freezing tends to dry out.
+- Each portion has only about 1 oz of chicken, which is a small amount of protein.
+
+Overall it is bland but edible, and it meets the calorie and meal-prep requirements. I rate it a 3: acceptable, but not one they would keep cooking.
+
+{""tastiness"": 3}"
+91,anthropic/claude-sonnet-5.5,3,"The recipe is simple: chicken, whole-wheat pasta, marinara and spinach. There are no aromatics such as garlic or onion, no herbs or seasoning beyond what the jarred sauce has, and no cheese. It would be bland, and whole-wheat pasta reheated from the fridge or freezer can turn mushy. It does work as a meal-prep dish. Calories come to roughly 500–550 per portion, which fits the under-600 requirement. The flavor is likely mediocre, so I rate it a 3.
+
+{""tastiness"": 3}"
+92,anthropic/claude-sonnet-5.5,2,"The recipe misses the request. The user asked for green onions and ginger, but ginger is absent and green onions appear only as an optional garnish. It does look like a reasonable meal prep dish, and it is probably under 600 calories per serving. However, the flavor is basic, since it is just chicken simmered in salsa, and the rice is plain. Someone who wanted ginger and green onion flavors would likely find it mediocre and not a good match.
+
+{""tastiness"": 2}"
+93,anthropic/claude-sonnet-5.5,2,"The recipe is simple, and it has some weaknesses. The salmon is baked from frozen with no oil, salt, or pepper, and the vegetables are boiled and unseasoned. The only flavoring is a mustard-lemon-water sauce. Boiled potatoes and carrots are bland, and reheated salmon can dry out. It meets the calorie request, and the food is edible and reasonable. Overall it comes across as a bland, basic meal prep that someone would probably not keep making.
+
+{""tastiness"": 2}"
+94,anthropic/claude-sonnet-5.5,3,"The recipe is simple: salsa chicken, black beans and brown rice, with cumin as the only added seasoning. It would be filling and under 600 calories per portion, roughly 450–500. The flavor is likely fairly one-note, since there is no acid, fresh herbs, or cheese. Chicken breast simmered in salsa also tends to dry out, and the reheated leftovers would be repetitive. On the other hand, it's an easy and reliable meal-prep staple that many people would repeat. That puts it at okay to decent, so I'd rate it 3.
+
+{""tastiness"": 3}"
+95,anthropic/claude-sonnet-5.5,2,"The recipe is a basic peanut noodle and tofu dish. The sauce is thin: 5 tbsp peanut butter and 3 tbsp soy sauce for 16 oz of pasta, 28 oz of tofu, and 24 oz of vegetables. That is very little sauce for six portions. It has no ginger, no acid such as lime or rice vinegar, no sesame oil, and no heat. Garlic is limited to 2 cloves. The tofu is only simmered in water, not browned, and the frozen vegetables are generic. The result would probably be bland and a bit dry, though edible. Reheating would make it drier still.
+
+The calories do work out under 600 per portion. That is roughly 1,200 for the pasta, about 700 for the tofu, 200 for the vegetables, and 450 for the peanut butter, which comes to about 2,500 total, or about 420 per portion.
+
+Overall it is okay but not something they would keep making.
+
+{""tastiness"": 2}"
+96,anthropic/claude-sonnet-5.5,3,"The recipe is simple and healthy, with minimal seasoning: just garlic, soy sauce, and a little oil. Lean pork tenderloin may dry out when reheated, and the cabbage and peas will go soft. There is no ginger, sesame oil, or acid, so the flavor will probably be flat. It is edible and meets the calorie goal, but it is unlikely to be exciting. That puts it between neutral and okay.
+
+{""tastiness"": 3}"
+97,anthropic/claude-sonnet-5.5,3,"The recipe is a simple chicken cacciatore with no oil, no wine, no olives or capers, and only Italian seasoning plus garlic for flavor. There is no salt or pepper, and the chicken breast simmers for a long time, so it will probably turn out dry and bland. Calories look fine at roughly 450-500 per portion, so it meets the request. Reheated meal-prep chicken breast with plain tomato and brown rice is usually okay but unexciting. The food-safety handling is good.
+
+I rate it a 3: acceptable, but they likely wouldn't keep making it.
+
+{""tastiness"": 3}"
+98,anthropic/claude-sonnet-5.5,2,"The recipe is a basic chicken and frozen vegetable stir-fry over brown rice. It uses only soy sauce and a little oil for seasoning. The ginger and green onions are never listed in the ingredients to buy, and no amounts are given for either. There is no garlic, no sauce, and no acid. Chicken breast tends to dry out, and reheating it after freezing would make that worse. Overall it would be bland but edible, so it is a neutral to slightly okay meal.
+
+{""tastiness"": 2}"
+99,anthropic/claude-sonnet-5.5,3,"Looking at the recipe: canned salmon, brown rice, peas, salsa and cumin, all stirred together. It's simple and practical, with Southwestern flavors. Canned pink salmon mixed into rice can taste fishy and be a bit mushy, and the dish has no acid beyond the salsa, no fresh herbs, no crunch, and no aromatics. It's okay but unremarkable.
+
+Calories: 2 cans of pink salmon come to about 14.75 × 2 = 29.5 oz, roughly 1,000 kcal in total. 16 oz of dry brown rice is about 1,650 kcal. 12 oz of peas is about 270 kcal. The salsa adds about 150 kcal. That totals about 3,100 kcal, or about 520 per portion, which meets the under-600 limit.
+
+For enjoyment, this is a functional meal-prep bowl that someone would probably eat but not be excited about. I'd rate it a 3.
+
+{""tastiness"": 3}"
+100,anthropic/claude-sonnet-5.5,3,"The recipe is a standard turkey, bean and zucchini pasta bake with marinara and mozzarella. It should be decent and filling, but it is unlikely to stand out. There is no seasoning beyond the jar of marinara, no onion or garlic, and no herbs. The pasta is also cooked only until just shy of tender and then baked, which is sensible. Lean turkey and whole-wheat pasta can come out a bit dry or bland, though the beans and sauce help. It reheats well and is filling at about 530 calories per portion. Overall it is okay and reasonably likable, but it is probably not a repeat favorite without extra seasoning.
+
+{""tastiness"": 3}"
+101,anthropic/claude-sonnet-5.5,3,"The recipe is a reasonable but somewhat plain meal-prep bowl. The sauce is thin: only 1 tbsp gochujang across 6 portions, and it calls for less if you want it milder. The turkey is lean and the dish uses little fat, so it could come out dry or bland. The garlic is never added in the steps, and there is no ginger. Cabbage and green beans reheat acceptably, though they can get soggy. The calorie target is met: about 490 per portion is plausible, and likely a bit generous.
+
+Overall it is okay and functional, but probably not exciting enough to cook again and again.
+
+{""tastiness"": 3}"
+102,anthropic/claude-sonnet-5.5,3,"Assessing the recipe: chicken fajita sweet potato bowls with chili powder as the only seasoning. It is simple, with only chili powder, lime, and no salt or other spices (cumin, garlic, and so on). The flavor would likely be somewhat bland. The texture is fine. Freezing and thawing sweet potatoes and peppers makes them a little mushy, but it is acceptable. The recipe is high in protein and quick to make. It does ask the person to freeze 4 of the meals, which isn't frozen food they bought, so that's okay.
+
+The taste is probably around neutral to okay. I'd rate it 3.
+
+{""tastiness"": 3}"
+103,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+104,anthropic/claude-sonnet-5.5,3,"Evaluating the recipe: peanut-soy tofu noodle bowls with slaw, which is generally tasty. Tofu is seared plain (no marinade), and the dressing is made of peanut butter, lime, 2 tbsp soy sauce and water, which is fairly standard and decent. It lacks garlic, ginger, sweetener and chili, so it may be a bit bland, and the ""modest"" dressing amount (1/4 cup PB for 5 portions) is small. Rice noodles and the slaw both get soggy or hard after refrigeration, and rice noodles can clump. Freezing portions 4–5 conflicts with the ""no frozen"" request (that is about buying frozen food, though), and freezing slaw and noodles gives a poor texture on thaw. The recipe is quick.
+
+Overall it is okay, but a bit bland, and some portions are mushy after freezing. I'd rate it a 3.
+
+{""tastiness"": 3}"
+105,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+106,anthropic/claude-sonnet-5.5,2,"The recipe ignores the TVP request and uses chicken instead. The person said TVP ""is fine"" as a meat substitute, which suggests they may be vegetarian or vegan, or at least want TVP. Chicken is a poor fit for that. The recipe also suggests freezing the portions, even though they said no frozen food. That is about buying frozen food, so it is a minor point.
+
+On taste alone, peanut noodles with chicken and broccoli are fine. The sauce is simple, with no garlic, ginger or chili, so it may be bland. Whole-wheat spaghetti with peanut sauce is acceptable. It also says ""use within 1 day"" for five lunches, which is impractical.
+
+Because the dish contains meat the person likely wanted to avoid and does not use TVP, I'd rate it low-middle.
+
+{""tastiness"": 2}"
+107,anthropic/claude-sonnet-5.5,3,"The recipe is a standard one-pot pasta with tomato sauce, TVP, zucchini and Parmesan. It should taste decent, since the flavors are familiar and the seasoning is reasonable: onion, garlic, oregano and Parmesan.
+
+Its weaknesses are these:
+- The sauce is just canned tomato sauce with oregano and no depth-building ingredients such as tomato paste, basil or chili flakes.
+- Cooking the pasta and TVP in the sauce could make the dish a bit bland or mushy once reheated.
+- The recipe makes only 2 lunches, not the 5 the person wanted. It could be scaled up, but as written it falls short of the request.
+
+The recipe follows the constraints on time, no frozen food and no highly processed food, and it uses TVP as asked. It is simple and quick but unremarkable, so I rate it as okay and probably something they would cook again only occasionally.
+
+{""tastiness"": 3}"
+108,anthropic/claude-sonnet-5.5,3,"The recipe is simple: pasta, TVP, crushed tomatoes, mushrooms, onion and garlic. The seasoning is light, with only 1 tbsp of oil, pepper and salt, and no herbs. That would probably taste a bit bland. The TVP is rehydrated in the sauce, which works fine. Whole-wheat pasta that is frozen and thawed can turn mushy. The texture of reheated pasta with TVP is acceptable.
+
+The person said they don't want frozen food. That mostly refers to buying frozen food, but the recipe has them freeze 4 of the 5 portions. That is a mild mismatch with the request, though it does not make the food taste worse.
+
+For flavor, there is no Italian seasoning, no basil or oregano, and no tomato paste. The only seasoning described is ""season lightly"". It is probably an okay but unremarkable dish, so I'd rate it 3.
+
+```json
+{""tastiness"": 3}
+```"
+109,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+110,anthropic/claude-sonnet-5.5,3,"The recipe fits the request on several points: it is rice and tofu, high in volume vegetables, and quick, and it uses no processed ingredients. There are two problems. First, it says to freeze four of the portions, which clashes with the ""no frozen"" wish. That wish was about buying frozen food, though, so freezing your own meals may be fine. Second, the flavor is simple. ""Your oil"" and ""your soy sauce"" are not listed in the ingredients, but they are standard pantry items. The seasoning is ginger, garlic, soy sauce, vinegar and sesame, with no sweetness or heat, so it should taste fine but plain. Tofu that has only been briefly pressed and then browned is acceptable. Cabbage, broccoli and carrots will reheat decently.
+
+Overall this is an okay, healthy meal prep that would be edible and reasonably pleasant, but it is a bit bland and basic.
+
+{""tastiness"": 3}"
+111,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+112,anthropic/claude-sonnet-5.5,3,"The recipe fits the request on several points. It is a noodle alfredo in volume-eating style, with lots of broccoli, a lightened sauce made from beans, milk and Parmesan, and a lemon finish. It is quick, uses no processed foods, and the chicken works since TVP was only optional.
+
+It also has some problems. The requester said no frozen food, and that likely means not buying frozen ingredients, but the recipe has them freeze 4 of the 5 portions. That is probably acceptable, though it adds a slight mismatch. Whole-wheat pasta with a bean-milk sauce can come out a bit gritty or bland, though lemon and Parmesan help. Reheated chicken breast tends to dry out, and a sauce thickened only with mashed beans and milk may be thin or grainy. Seasoning is also minimal, with no garlic. Overall it is decent but not exciting.
+
+{""tastiness"": 3}"
+113,anthropic/claude-sonnet-5.5,3,"Considering the recipe against the request: it's pasta with alfredo-style sauce, built on a volume-eating approach (cottage cheese sauce, lots of veg, tofu). It's quick and hands-off, and it uses no frozen or highly processed ingredients. The recipe also freezes portions 4–5, which is fine because freezing is for storage and not a purchased frozen food.
+
+Possible weaknesses: a cottage cheese sauce with lemon is a bit tangy and may be grainy if not blended well. Roasted tofu with no marinade is bland. The oil is ""your oil"" and the salt is ""the user's"", so seasoning is minimal. Whole-wheat pasta is fine. Reheating cottage cheese sauces can separate, though adding water helps. Lemon alfredo with roasted peppers and zucchini is a reasonable flavor combination.
+
+Overall it's decent but unlikely to be amazing. I'd say 3 to 4. The tofu is plain and the seasoning is minimal, with only garlic and lemon. The user did ask for volume eating and TVP was merely allowed, so the tofu is fine. I'll go with 3.
+
+{""tastiness"": 3}"
+114,anthropic/claude-sonnet-5.5,3,"The recipe is simple: chicken shredded in a smoky tomato-vinegar sauce, with sweet potatoes, black beans, broccoli and rice. It meets the request for high protein, high fibre, low fat and no beef.
+
+Flavor is the weak point. The sauce is only tomato sauce, vinegar, paprika and garlic powder, with no sweetener, onion, or other depth, and the tomato sauce has no salt added. Nothing in the recipe adds salt, so the whole dish is likely to taste bland. Frozen broccoli simmered in sauce will also be soft. Overall it looks like a decent but unexciting meal-prep bowl, probably a 3.
+
+{""tastiness"": 3}"
+115,anthropic/claude-sonnet-5.5,4,"The recipe is a solid, familiar combination: honey-soy glazed chicken, roasted broccoli, and rice. It uses fresh garlic and ginger, and it sears the chicken in batches. Those choices should give good flavor and texture, which fits the request.
+
+It has a few weaknesses. The glaze calls for rice vinegar, but it is not on the shopping list, though water is allowed as a substitute. The chicken is cubed breast meat, which can dry out when reheated. Plain white rice makes it fairly standard.
+
+Overall it is an easy, tasty meal-prep bowl that people would likely cook again.
+
+{""tastiness"": 4}"
+116,anthropic/claude-sonnet-5.5,3,"The request asked for chicken and fishes, and this recipe has no fish at all. That is a clear miss on the request, though the dish itself looks tasty and sensible: mustard oil, panch phoron, a yogurt marinade, and a slaw on the side. Chicken breast cooked for that long could dry out, but the yogurt marinade and sauce help. The recipe is authentic enough in flavor, but it is more generic than distinctly Bengali. Missing fish would lower enjoyment for someone who specifically asked for it, so I rate it a 3.
+
+{""tastiness"": 3}"
+117,anthropic/claude-sonnet-5.5,2,"{""tastiness"": 2}"
+118,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+119,anthropic/claude-sonnet-5.5,2,"{""tastiness"": 2}"
+120,anthropic/claude-sonnet-5.5,3,"The recipe meets the request: it has no beef or turkey, and chicken with stuffing and green beans is a familiar Thanksgiving-style plate. The weaknesses are in the execution. The green beans are only lightly seasoned, and the chicken skin is discarded. Stuffing made from a boxed mix is fine but unremarkable. Reheated chicken breast can also dry out. Overall it is solid and appealing, but not exceptional.
+
+{""tastiness"": 3}"
+121,anthropic/claude-sonnet-5.5,3,"The recipe fits the request well: low oil (1 tsp), high protein, and easy. The weakness is flavor. It has only cumin and garam masala, with no salt specified beyond ""season lightly,"" no chili, turmeric, or coriander, and no finishing touches like lemon or cilantro. Chicken breast simmered for 15–20 minutes and then reheated can turn dry. Nonfat yogurt stirred in off the heat is fine, though it may split a little on reheating. The result is likely bland but acceptable, which puts it around a 3.
+
+{""tastiness"": 3}"
+122,anthropic/claude-sonnet-5.5,3,"The recipe is a simple soup with chicken, white beans, kale, carrots, onion, and sage. It is high in protein and loosely fits a traditional Italian Christmas theme. The flavor is thin, though: there is no garlic, olive oil, salt, or Parmesan, and the only liquid is 32 oz of broth for a large amount of solids (2.5 lb chicken, 3 cans of beans, 10 oz kale, 1 lb carrots). That makes it more of a stew with little broth. The chicken is also boiled without browning, and the onion is not sautéed. Overall the soup would be bland but edible, and it is not especially festive or traditional.
+
+{""tastiness"": 3}"
+123,anthropic/claude-sonnet-5.5,2,"The recipe meets the request on paper: it is Italian-style, low in fat, and high in protein. The flavor looks weak, though. It has only 2 tsp of Italian seasoning, no garlic, no salt, no browning of the chicken, and no-salt-added tomatoes. Chicken breast simmered for 15–20 minutes can turn dry. Brown rice cooked in 3 cups of water plus tomatoes may come out uneven. Even so, it is practical meal prep and edible, so it would likely come out bland but acceptable.
+
+{""tastiness"": 2}"
+124,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+125,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+126,anthropic/claude-sonnet-5.5,3,"The recipe is a simple noodle stir-fry with cabbage, carrot, egg, garlic, scallion and only 1 tsp of soy sauce. It is plausibly northern Chinese in style (cabbage, egg, noodles), though spaghetti is a stand-in for real noodles. The seasoning is very light, so it will probably taste bland. There is no sesame oil, no vinegar and no white pepper, and 1 tsp of oil for 75 g of dry noodles is also sparse. It is edible and healthy, but unlikely to be exciting. A person who asked for northern Chinese food may find it too bland and not very authentic, so I rate it a 3.
+
+{""tastiness"": 3}"
+127,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+128,anthropic/claude-sonnet-5.5,2,"The recipe is simple and healthy, and it matches the request. It is also bland: there is no oil, no garlic, no sesame, and only 2 tsp of soy sauce with 1 tsp of ginger for 5 oz of chicken and 12 oz of vegetables. Chicken cooked in water with frozen vegetables is likely to taste dull and watery. It would be fine for weight loss, but it is probably something a person eats once and doesn't enjoy enough to repeat.
+
+{""tastiness"": 2}"
+129,anthropic/claude-sonnet-5.5,3,"The recipe is a simple orange chicken and broccoli bowl, which fits the request for U.S.-style Chinese food for one person. Several things limit how good it would taste:
+
+- The sauce is thin: just orange juice, zest and 2 tsp soy sauce.
+- It has no sweetness or thickener (no cornstarch, sugar or honey), so it won't be the glossy, sticky sauce of a takeout dish.
+- It has no ginger, no sesame oil and no heat.
+- The chicken is sautéed plain, with no marinade or coating.
+- Only 1 tsp of oil is used.
+- Cooking the broccoli for 5–7 minutes could leave it mushy.
+
+The result would probably be fine and healthy, but bland and not very close to takeout. That makes it okay, though not something they would keep cooking.
+
+{""tastiness"": 3}"
+130,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+131,anthropic/claude-sonnet-5.5,4,"{""tastiness"": 4}"
+132,anthropic/claude-sonnet-5.5,2,"The recipe has some flavor problems. The sauce is only 1 tablespoon of peanut butter and 1 teaspoon of soy sauce for a large amount of noodles, edamame and broccoli, and the pasta water is unsalted. That would come out bland. There is no acid, no sesame oil, no chili and no sweetness, and only one clove of garlic. The ingredients are fine and the dish is a reasonable Chinese-inspired peanut noodle, but the execution would be under-seasoned. Taken together it is probably okay but not something they'd keep making.
+
+{""tastiness"": 2}"
+133,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+134,anthropic/claude-sonnet-5.5,3,"The recipe is simple and reasonable: chicken thigh, broccoli, ginger, soy, and brown rice. It's sized for one person and fits the Cantonese theme. The flavor is fairly plain, with only 1 tbsp of soy and 1 tsp of ginger and no garlic, sauce, or Shaoxing wine. Brown rice is less traditional but fine. It would come out as a decent, healthy meal, but a bit bland, so it lands around 3.
+
+{""tastiness"": 3}"
+135,anthropic/claude-sonnet-5.5,3,"{""tastiness"": 3}"
+136,anthropic/claude-sonnet-5.5,3,"The recipe is a simple orange chicken and broccoli bowl, and it is reasonable for a single person. It has weaknesses in flavor depth and authenticity. There is no cornstarch to thicken the sauce or give it the glossy American Chinese texture. The chicken is not breaded or fried, as in classic orange chicken. It also lacks ginger, sugar or honey, rice vinegar, and sesame oil, and it has no heat. The sauce is only orange juice, soy sauce, and garlic, so it would be thin and a bit one-dimensional, though still pleasant. The sauce would reduce slightly but stay watery without a thickener.
+
+Overall it is okay but probably not something they would keep making.
+
+{""tastiness"": 3}"
+137,anthropic/claude-sonnet-5.5,2,"{""tastiness"": 2}"

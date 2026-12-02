@@ -11,6 +11,18 @@
 !/meal-prep-advisor/
 !/results_ml/
 !/report_ml/
+!/Baselines_final.xlsx
+!/results_field/
+!/results_trial/
+!/results_judge/
+!/report_field/
+!/final_report/
+# private inputs of the final report (real user IDs, grades) and build leftovers
+/final_report/Baselines_12.1
+/final_report/J2IS Feedback.xlsx
+/final_report/requirement.md
+/final_report/pages/
+/final_report/build.log
 
 .DS_Store
 .env
@@ -25,3 +37,4 @@ __pycache__/
 *.log
 *.out
 *.synctex.gz
+*.toc

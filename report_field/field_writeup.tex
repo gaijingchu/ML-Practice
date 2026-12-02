@@ -1,0 +1,238 @@
+% !TEX program = pdflatex
+\input{preamble}
+
+\begin{document}
+\thispagestyle{plain}
+
+% ---------------------------------------------------------------- title
+{\sffamily\bfseries\fontsize{22}{26}\selectfont Meal Prep Advisor: field evaluation design and pilot\par}
+\vspace{5pt}
+{\sffamily\color{muted}Team J2IS: Jeremy, Jingchu, Ignacy, Souraja \quad\textperiodcentered\quad 10-718\par}
+\vspace{2pt}
+{\sffamily\small\color{muted}Code and data: \href{https://github.com/gaijingchu/ML-Practice}{\color{accent}github.com/gaijingchu/ML-Practice}
+\quad\textperiodcentered\quad agent in \href{https://github.com/gaijingchu/ML-Practice/tree/main/meal-prep-advisor}{\color{accent}\texttt{meal-prep-advisor/}},
+this analysis in \href{https://github.com/gaijingchu/ML-Practice/tree/main/code/field}{\color{accent}\texttt{code/field/}}\par}
+\vspace{7pt}
+{\color{accent}\hrule height 1.2pt}
+\vspace{8pt}
+
+\begin{tcolorbox}[note]
+\lead{In short}
+We now have one model metric and one task metric, built from the same formula.
+We added two GPT-6-Luna configurations to the model space and, holding out users, chose Codex Harness + GPT-6-Luna.
+We designed a crossover trial that compares it with what people do today: detecting the effect we expect would take about \PowN{} participants.
+A two-meal pilot ran end to end and showed where the model metric and the task metric part ways: real costs were far below our estimates.
+\end{tcolorbox}
+
+% ================================================================ Part 1
+\section{Revisions}
+
+\subsection{One model metric and one task metric}
+
+Last time we reported two model metrics, a per-scenario Pareto comparison and a preference score, and seven separate task metrics.
+We now use one of each, and they share one formula.
+
+\lead{Model metric}
+For a run by user $u$, each of the seven metrics $x_m$ is placed on a fixed scale and averaged with the user's own weights $w_{u,m}$
+(Very high 4, High 3, Medium 2, Low 1):
+\[
+  S \;=\; \frac{\sum_m w_{u,m}\, \tilde x_m}{\sum_m w_{u,m}},
+  \qquad
+  \tilde x_m = \frac{x_m - \mathrm{worst}_m}{\mathrm{best}_m - \mathrm{worst}_m},
+\]
+where $\mathrm{best}_m$ and $\mathrm{worst}_m$ are the best and worst values of metric $m$ among all 40 baseline runs (Table~\ref{tab:anchors}).
+A score of 1 means as good as the best baseline value on every metric, 0 as bad as the worst; values outside 0 to 1 are allowed.
+Last time each user's metrics were rescaled over that user's runs of every method, so adding a model changed every other model's score.
+Fixed anchors give each run a score that does not depend on what it is compared with, which is what sorting models needs.
+Pareto comparisons are still useful to describe trade-offs, but we no longer use them to choose a model.
+
+\lead{Task metric}
+The same formula applied to what happens in the week: measured shopping time and cooking time (app timers), the receipt total,
+tastiness after eating (0--5), the Ofcom score of the dish as cooked, whether the diet was broken, and time to decision.
+The unit is one person's prep session. The model metric is our offline estimate of this number.
+
+\begin{table}[!htb]
+\small\centering
+\begin{tabular}{@{} l r r l @{}}
+\toprule
+\rowcolor{tint} \hd{Metric} & \hd{Best (1)} & \hd{Worst (0)} & \hd{Unit} \\
+\midrule
+Grocery shopping time & 15 & 75 & minutes \\
+Meal preparation time & 17.5 & 75 & minutes \\
+Price & 15.00 & 66.50 & US\$ \\
+Tastiness & 5 & 1 & 0--5 \\
+Nutritional value & $-$10 & 5 & Ofcom score \\
+Diet violation & 0 & 1 & 0/1 \\
+Time to decision & 0:49 & 5:20 & min:sec \\
+\bottomrule
+\end{tabular}
+\caption{Fixed anchors of the metric: the best and worst value of each metric among the 40 baseline runs.}
+\label{tab:anchors}
+\end{table}
+
+\subsection{Model selection that matches deployment}
+
+In deployment the advisor meets people it has never seen, asking for meals we never tried.
+Nothing is trained and our prompts were not tuned on these scenarios, so the thing to hold out is the user.
+We compare the three advisor configurations on Users~1 and 4, the two users who ran all of them, leaving one user out:
+we pick on one user and check the pick on the other. The final choice is the configuration with the highest mean over both users.
+User~4's GPT-6-Luna runs have no shopping time, prep time or price, so for User~4 every method is scored on the four metrics
+recorded for all of them (tastiness, nutrition, diet violation, time to decision).
+
+\begin{table}[!htb]
+\small\centering
+\begin{tabular}{@{} l r r r @{}}
+\toprule
+\rowcolor{tint} \hd{Method} & \hd{User 1 (7 metrics)} & \hd{User 4 (4 metrics)} & \hd{Mean} \\
+\midrule
+\rowsfrom{generated/selection_rows}
+\bottomrule
+\end{tabular}
+\caption{Model metric, mean over each user's five scenarios (higher is better; best in bold). The two baselines are shown for reference.}
+\label{tab:selection}
+\end{table}
+
+For User~1, Codex Harness + GPT-6-Luna is clearly best and the Inkling configuration is last.
+For User~4 the three configurations are within 0.01 of each other, so its ranking says almost nothing:
+the pick made on User~1 is neither confirmed nor contradicted by User~4, and the pick made on User~4 (Inkling) is last for User~1.
+We choose Codex Harness + GPT-6-Luna. It has the highest mean (\SelChosenScore) and is the only configuration ahead of both baselines for both users.
+With two held-out users this is a weak choice, and it is the first thing the field trial should check.
+
+\subsection{Model space}
+
+\begin{table}[!htb]
+\small
+\begin{tabularx}{\linewidth}{@{} P{3.1cm} P{2.6cm} P{3.4cm} L @{}}
+\toprule
+\rowcolor{tint} \hd{Harness} & \hd{Model} & \hd{Runs} & \hd{Notes} \\
+\midrule
+DeepSeek Harness & Inkling (free) & 20: all four users & The configuration of our previous writeup \\
+DeepSeek Harness & GPT-6-Luna & 10: Users 1 and 4 & User 4's runs lack shopping time, prep time and price \\
+Codex Harness & GPT-6-Luna & 10: Users 1 and 4 & Same \\
+Codex Harness & Inkling & not run & The missing cell of the 2 $\times$ 2 grid \\
+\bottomrule
+\end{tabularx}
+\caption{Configurations of the Meal Prep Advisor that we ran.}
+\label{tab:space}
+\end{table}
+
+The space is a two-by-two grid of agent harness and foundation model, with one cell missing, on top of the six prompt and
+pipeline changes from our previous writeup. The number of recipes shown is left to the user (1 to 5).
+We did not search over sampling settings such as temperature, or over prompt wording, in a systematic way.
+
+% ================================================================ Part 2
+\section{Field evaluation design}
+
+\lead{1. Causal question}
+Does planning a meal prep with the Meal Prep Advisor improve the task metric for adults in Pittsburgh who meal prep,
+compared to finding a recipe the way they do today, with a web search or a chatbot?
+
+\lead{2. Unit of randomization}
+The person. Each participant plans two weekly preps in a row, one with the advisor and one in their usual way,
+and a coin decides the order (a two-period crossover). People differ a lot: our four users cook 1 to 7 portions, shop at
+different stores and keep different diets. Comparing each person with themselves removes that variation, and randomizing the
+order balances learning and week-to-week effects.
+
+\lead{3. Trial arms}
+Two arms. \emph{Treatment:} the selected advisor, Codex Harness + GPT-6-Luna, with its full flow (plan, pick, shopping list, timers, ratings).
+\emph{Control:} what happens today, a web search or chatbot of the participant's choice; the app is used only for its timers and rating forms.
+We test one advisor variant, because more arms would need a sample we cannot reach.
+
+\lead{4. Primary outcome}
+The task metric of the prep week (Part~1.1), with weights the participant gives at enrollment, before seeing any plan.
+
+\lead{5. Secondary outcomes}
+Each of the seven components on its own, whether the participant cooked the plan at all, portions thrown away,
+and whether they would use the same method again.
+
+\lead{6. Power}
+We take the expected effect from the advisor we would deploy: on Users~1 and 4 it scores \PowEffect{} higher than a baseline on the
+same scenario, on average over 20 pairs (higher in \PowWins{} of them). For the spread we use the widest data we have:
+the Inkling advisor against both baselines, over all four users and seven metrics, gives paired differences with standard deviation \SdPooled.
+We assume we can enroll five classmates and friends a week. With a paired analysis, two-sided 5\% and 80\% power:
+\begin{itemize}
+\item With the \PowNReal{} participants we can realistically recruit, the minimum detectable effect is \PowMDE.
+\item For the effect we expect, \PowEffect, we need \PowN{} participants.
+\end{itemize}
+\textbf{To detect a \PowEffect{} improvement in the task metric at 80\% power, we need \PowN{} participants, each contributing one
+week per arm, which at \PowRate{} new participants per week is \PowWeeks{} weeks.}
+If the deployed advisor's own, smaller spread (\PowSdOwn) holds, \PowNOpt{} participants and \PowWeeksOpt{} weeks would do.
+A trial of \PowNReal{} people can only detect an effect about two and a half times the one we expect.
+
+\noindent\begin{minipage}{\linewidth}
+\lead{7. Risks}\par\vspace{6pt}
+\small
+\begin{tabularx}{\linewidth}{@{} P{5.6cm} L @{}}
+\toprule
+\rowcolor{tint} \hd{Risk} & \hd{What we do about it} \\
+\midrule
+Participants skip the cooking or drop out & Analyse by assigned arm; record whether the plan was cooked; send reminders \\
+Times and costs are misreported & App timers; receipt photos instead of typed totals \\
+Tastiness is self-rated and not blind & Report the Ofcom score, computed by code, alongside; fix the rating question in advance \\
+The advisor week teaches recipes used in the control week & Random order; test the arm-by-period interaction, and use the first week only if it is large \\
+Weights chosen after seeing the plans & Collect weights at enrollment \\
+The model provider updates the model mid-trial & Pin the model version and log it with every plan \\
+Cost depends on what is already in the pantry & Record the pantry list; report cost per portion as a secondary outcome \\
+\bottomrule
+\end{tabularx}
+\captionsetup{hypcap=false}\captionof{table}{Threats to the validity of the trial.}\label{tab:risks}
+\end{minipage}
+
+% ================================================================ Part 3
+\FloatBarrier
+\section{Pilot}
+
+We ran the smallest version of the design that goes end to end: two team members each planned, shopped for, cooked and ate one meal-prep recipe.
+
+\lead{Question, unit and arms}
+As in Part~2, with two people and one prep each.
+Souraja (User~2) was in the advisor arm and cooked its Bengali fish and potato curry with red lentils and rice. The pilot used the
+configuration we had then, DeepSeek Harness + Inkling.
+Jingchu (User~3) was in the control arm and cooked the zero-shot DeepSeek recipe for General Tso's chicken.
+The arms were assigned by us, not at random.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[height=5.2cm]{figures/pilot_fish_curry.jpg}\hspace{4pt}%
+\includegraphics[height=5.2cm]{figures/pilot_frying_chicken.jpg}\hspace{4pt}%
+\includegraphics[height=5.2cm]{figures/pilot_general_tso.jpg}
+\caption{The pilot meals. Left: advisor arm, fish and potato curry with red lentils and rice.
+Middle and right: control arm, General Tso's chicken being fried and finished.}
+\label{fig:pilot}
+\end{figure}
+
+\lead{Primary and secondary outcomes}
+Table~\ref{tab:pilot} sets each measurement next to the offline estimate for the same recipe.
+Nutrition, diet violation and time to decision come from the original runs.
+
+\begin{table}[!htb]
+\small\centering
+\begin{tabular}{@{} l rr rr @{}}
+\toprule
+\rowcolor{tint} & \rowsfrom{generated/pilot_head} \\
+\rowcolor{tint} & \hd{Estimate} & \hd{Actual} & \hd{Estimate} & \hd{Actual} \\
+\midrule
+\rowsfrom{generated/pilot_rows}
+\bottomrule
+\end{tabular}
+\caption{Pilot measurements against the offline estimates. The last row is the model metric (from the estimates) and the task metric (from the measurements).}
+\label{tab:pilot}
+\end{table}
+
+\lead{Power}
+One prep per arm, so there is no test and no effect estimate. The two people, dishes and weights differ, so the two task-metric
+values cannot be compared with each other.
+
+\lead{What we learned}
+The measurement chain works: for both meals we collected every number the primary outcome needs. Three things need fixing before a real trial.
+\begin{itemize}
+\item \textbf{Price estimates are far off.} The advisor estimated \$56.82 and Souraja paid \$30; the control recipe was estimated at \$63
+and Jingchu paid \$11.02. Estimates price whole packages and whole batches, while people buy what their pantry lacks.
+This is where the model metric and the task metric part ways, so the trial must record the pantry and the cost per portion.
+\item \textbf{Time estimates held up better.} Cooking took 90 and 34 minutes against estimates of 100 and 40.
+Shopping was less predictable: 60 minutes against 35 for Souraja, 18 against 35 for Jingchu.
+\item \textbf{Logging must be automatic.} The recipe IDs typed into our log did not match the dishes, and times typed as minutes:seconds
+were read by the spreadsheet as hours. In the trial the app will record the plan ID and the timers itself.
+\end{itemize}
+
+\end{document}

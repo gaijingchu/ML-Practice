@@ -4,7 +4,7 @@ Inputs (data/):
     usda_per100g.csv    built by build_usda_table.py from USDA FoodData Central
     foods.csv           ingredient key -> USDA entry (or a documented custom entry), unit weights, FVN class
     recipes.csv         one line per ingredient of each recipe, with quantity and unit. Sheet rows 3..42 are
-                        the two baselines, rows 45..64 the Meal Prep Advisor (Baselines_10_29.xlsx)
+                        the two baselines, rows 45..84 the Meal Prep Advisor configurations (Baselines_final.xlsx)
     recipe_titles.csv   sheet row -> dish name
 
 Outputs (output/):
@@ -13,7 +13,7 @@ Outputs (output/):
     nutrition_report.md         the same results as a readable report
 
 Usage:
-    python compute_nutrition.py [--xlsx ../../Baselines_10_29.xlsx]
+    python compute_nutrition.py [--xlsx ../../Baselines_final.xlsx]
 The spreadsheet is only read for the user / method / scenario labels.
 """
 import argparse
@@ -28,8 +28,9 @@ DATA, OUT = HERE / "data", HERE / "output"
 NUTRIENTS = ["energy_kj", "sat_fat_g", "sugars_g", "sodium_mg", "fibre_g", "protein_g"]
 MASS_G = {"g": 1.0, "kg": 1000.0, "oz": 28.3495, "lb": 453.592}
 VOLUME_TSP = {"tsp": 1.0, "tbsp": 3.0, "fl_oz": 6.0, "cup": 48.0, "ml": 48.0 / 236.588}
-ROWS = list(range(3, 43)) + list(range(45, 65))     # baselines, then the Meal Prep Advisor
-METHODS = ("Google Search", "Zero-shot LLM", "Meal Prep Advisor")
+ROWS = list(range(3, 43)) + list(range(45, 85))     # baselines, then the Meal Prep Advisor configurations
+METHODS = ("Google Search", "Zero-shot LLM", "Advisor, DeepSeek Harness + Inkling",
+           "Advisor, DeepSeek Harness + GPT-6-Luna", "Advisor, Codex Harness + GPT-6-Luna")
 
 # Which ingredient lines each variant counts. "base" is the reported score.
 VARIANTS = {
@@ -162,12 +163,13 @@ def sheet_labels(xlsx):
     try:
         import openpyxl
         ws = openpyxl.load_workbook(xlsx, read_only=True)["Main"]
+        anon = {ws.cell(i, 2).value: ws.cell(i, 3).value for i in range(3, 43)}      # one anonymous ID per user
         for i in ROWS:
-            row = [ws.cell(i, c).value for c in range(1, 5)]
+            row = [ws.cell(i, c).value for c in range(2, 6)]                            # user, anon ID, scenario, method
             method = (row[3] or "").strip()
-            method = ("Google Search" if method.startswith("Google")
-                      else "Meal Prep Advisor" if method.startswith("Meal Prep") else "Zero-shot LLM")
-            labels[i] = dict(user=row[1] or "", method=method,
+            method = ("Google Search" if method.startswith("Google") else "Zero-shot LLM" if method.startswith("LLM")
+                      else "Advisor, " + method.replace("Meal Prep Advisor with ", "").replace(" and ", " + "))
+            labels[i] = dict(user=anon.get(row[0], row[1]) or "", method=method,
                              scenario=(row[2] or "").strip().strip('"“”'))
     except Exception as exc:                      # the scores do not depend on the sheet
         print(f"note: labels not read from {xlsx} ({exc})")
@@ -244,13 +246,13 @@ def write_report(results, recipes, excluded, foods, labels, titles):
             lh = sum(x >= 4 for x in s)
             add(f"| {method} | {n} | {sum(s) / n:.2f} | {med:g} | {s[0]} | {s[-1]} | {lh} of {n} |")
         add("\n| User | " + " | ".join(f"{m} (mean)" for m in METHODS) + " |")
-        add("|---|---|---|---|")
+        add("|---" * (len(METHODS) + 1) + "|")
         for user in dict.fromkeys(labels[row]["user"] for row in sorted(results)):
             cells = []
             for method in METHODS:
                 s = [results[row]["base"]["res"].score for row in results
                      if labels[row]["user"] == user and labels[row]["method"] == method]
-                cells.append(f"{sum(s) / len(s):.1f}")
+                cells.append(f"{sum(s) / len(s):.1f}" if s else "–")
             add(f"| {user} | " + " | ".join(cells) + " |")
         add("")
 
@@ -333,7 +335,7 @@ def write_report(results, recipes, excluded, foods, labels, titles):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--xlsx", default=str(HERE.parent.parent / "Baselines_10_29.xlsx"))
+    ap.add_argument("--xlsx", default=str(HERE.parent.parent / "Baselines_final.xlsx"))
     args = ap.parse_args()
 
     foods = load_foods()

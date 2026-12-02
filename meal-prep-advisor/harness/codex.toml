@@ -1,0 +1,17 @@
+model_provider = "openrouter"
+model_reasoning_effort = "medium"
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+web_search = "disabled"
+
+[model_providers.openrouter]
+name = "OpenRouter"
+base_url = "https://openrouter.ai/api/v1"
+wire_api = "responses"
+env_key = "OPENROUTER_KEY"
+
+[mcp_servers.store_browser]
+enabled = false
+required = true
+command = "playwright-mcp"
+args = ["--headless", "--isolated", "--executable-path", "/usr/bin/chromium", "--no-sandbox", "--save-session", "--output-dir", ".store-pages"]

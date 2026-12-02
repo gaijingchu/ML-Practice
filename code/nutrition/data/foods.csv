@@ -190,3 +190,11 @@ corn_canned_nosalt,169345,,1,can15=264,,,,,,,,"no-salt-added canned corn, draine
 tomatoes_diced_canned_nosalt,170138,,1,,,,,,,,,
 yogurt_greek_lowfat,170903,,0,cup=245,,,,,,,,cup weight as for yogurt_greek_nonfat
 farro_dry,169746,169745,0,,sat_fat_g=0.152;sugars_g=2.56,,,,,,,"dry farro entered at its cooked weight (x 2.67), with 'Spelt' as the USDA stand-in. Fills as for farro_cooked"
+peanut_butter,174266,,1,tbsp=16;cup=258,,,,,,,,"smooth peanut butter, with salt; USDA: 2 tbsp = 32 g, 1 cup = 258 g. Ground peanuts: counted as nuts, like peanuts"
+chili_powder,171319,,0,tsp=2.7;tbsp=8,,,,,,,,"US chili powder (a blend with salt and cumin), not cayenne (red_pepper_flakes); USDA: 1 tsp = 2.7 g, 1 tbsp = 8 g"
+kidney_beans_nosalt_drained,175194,,1,can15=254;cup=177,,,,,,,,"no-salt-added canned red kidney beans, drained and rinsed: 'cooked, boiled, without salt'; a 15-oz can drains to 254 g (USDA figure for canned chickpeas)"
+cannellini_nosalt_drained,175203,,1,can15=254;cup=179,,,,,,,,"no-salt-added canned cannellini beans, drained and rinsed: 'Beans, white, mature seeds, cooked, boiled, without salt' (USDA has no cannellini entry); a 15-oz can drains to 254 g"
+tortilla_corn,175036,,0,each=24,,,,,,,,USDA: 1 tortilla = 24 g (a standard 6-inch corn tortilla)
+bulgur_cooked,170287,,0,cup=182;cup_dry=577.3,,,,,,,,"cup_dry = 1 cup dry bulgur (140 g, FDC 170688) at its cooked weight: x 4.12, the energy ratio 1431/347 used for rice (rule 6). Given as a unit because compute_nutrition.py caps a dry_fdc_id factor at 4"
+peanut_butter_unsalted,172470,,1,tbsp=16;cup=258,,,,,,,,"'Peanut butter, smooth style, without salt'; ground peanuts, counted as nuts like peanuts"
+gochujang,,,0,tbsp=20,,836.8,0.0,15.0,2400,5.0,5.0,"USDA Branded Foods FDC 2113732 (Chung Jung One Sunchang Gochujang hot pepper paste, 200 kcal; label serving 1 tbsp = 20 g)"
