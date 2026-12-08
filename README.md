@@ -23,7 +23,8 @@ Earlier assignments: [baselines](report/baselines_writeup.pdf), [ML solution](re
 | [`code/field/`](code/field/) | Model metric with fixed anchors, offline comparison, model screen, power calculation, pilot |
 | [`code/trial/`](code/trial/) | Module 2: the blinded, randomized trial (fixed effects, EMMs, randomization tests) |
 | [`code/judge/`](code/judge/) | An LLM judge's tastiness ratings against ours |
-| [`results_ml/`](results_ml/), [`results_field/`](results_field/), [`results_trial/`](results_trial/), [`results_judge/`](results_judge/) | Every result in readable Markdown |
+| [`code/price/`](code/price/) | Human-verified prices against the LLM estimates, and every result recomputed with consistent prices |
+| [`results_ml/`](results_ml/), [`results_field/`](results_field/), [`results_trial/`](results_trial/), [`results_judge/`](results_judge/), [`results_price/`](results_price/) | Every result in readable Markdown |
 | [`final_report/`](final_report/) | The final report and the script that gathers its generated tables |
 | [`Baselines.xlsx`](Baselines.xlsx), [`Baselines_10_29.xlsx`](Baselines_10_29.xlsx), [`data/`](data/), [`code/results/`](code/results/), [`results/`](results/), [`report/`](report/), [`report_ml/`](report_ml/), [`report_field/`](report_field/) | Data, code and writeups of the earlier assignments |
 
@@ -53,6 +54,7 @@ cd code/evaluation && python analyze.py && cd ../..                             
 cd code/field && python analyze_field.py && cd ../..                                       # model metric, comparison, screen, power, pilot -> results_field/, report_field/generated/
 cd code/trial && python analyze_trial.py && cd ../..                                       # Module 2 -> results_trial/, final_report/generated/, final_report/figures/
 cd code/judge && python analyze_judge.py && cd ../..                                       # LLM judge vs our ratings (cached; judge_tastiness.py re-asks, needs a key)
+cd code/price && python analyze_price.py && cd ../..                                       # price checks and results with consistent prices -> results_price/
 cd final_report && python collect.py && pdflatex final_report && pdflatex final_report
 ```
 
@@ -74,7 +76,8 @@ Columns: user, anonymous ID, request, method, the recipe chosen, time to decisio
 tastiness (0-5), nutrition (Ofcom score), diet violation (0/1), portions. How raw cells become numbers (times typed as
 minutes:seconds, ranges, whole-bag prices) is documented at the top of [`code/field/load_field.py`](code/field/load_field.py).
 Sheet *Preferences* holds each user's weights (Very high 4, High 3, Medium 2, Low 1), *Nov19_IRL_Evals* the two
-pilot meals, *Baselines* the protocol we followed for the baselines.
+pilot meals, *Baselines* the protocol we followed for the baselines, *LLM validation (price)* 15 human-verified
+prices, and *Main with consistent LLM price* every run re-priced by one LLM with one prompt (see [`code/price/`](code/price/)).
 
 ## Earlier assignments
 

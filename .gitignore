@@ -15,6 +15,7 @@
 !/results_field/
 !/results_trial/
 !/results_judge/
+!/results_price/
 !/report_field/
 !/final_report/
 # private inputs of the final report (real user IDs, grades) and build leftovers

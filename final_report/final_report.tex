@@ -21,11 +21,13 @@ analyses in \href{https://github.com/gaijingchu/ML-Practice/tree/main/code}{\col
 \lead{In short}
 We built an agent that turns one free-text request into meal-prep recipes, a shopping list and cooking timers.
 Offline, on 20 requests from our four users, its first version made healthier recipes than Google Search and a zero-shot chatbot
-but took much longer to cook, and on our model metric it was not clearly better overall (\MeanAdv{} against \MeanDeep{} and \MeanGoo).
+but took much longer to cook, and on our model metric it was not clearly better overall (\MeanAdv{} against \MeanDeep{} and \MeanGoo),
+and fell behind DeepSeek once prices were estimated consistently.
 For Module~2 we built a blinded, randomized trial into the app and ran \TrialN{} plans.
 The base model mattered and the harness did not: GPT-6-Luna beat GPT-6.1-Terra by \TrialLunaTerra{} on the model metric,
 mostly through tastiness (\LTTaste{} points), while the two harnesses were \TrialHarness{} apart.
-A two-meal field pilot ran end to end and showed that price estimates are 2 to 6 times too high.
+A two-meal pilot ran end to end and showed our prices were far off; priced with one fixed protocol, \PriceConsWithin{} of \PriceN{}
+human-verified dishes came within 20\%.
 We recommend a field trial of GPT-6-Luna, starting with users who care most about nutrition, and not trusting its prices yet.
 \end{tcolorbox}
 
@@ -231,13 +233,13 @@ The first configuration, DeepSeek Harness + Inkling, ran on all 20 requests (Tab
 \bottomrule
 \end{tabular}
 \caption{Means over the 20 requests (best in bold). The bars count requests in which the advisor is better (\key{advisor}{left}),
-tied (\key{tie}{grey}) or worse than the baseline (right).}
+tied (\key{tie}{grey}) or worse than the baseline (right). Prices as recorded in our sheet; Appendix~\ref{app:price} re-estimates them consistently.}
 \label{tab:scorecard}
 \end{table}
 
 The advisor's recipes are healthier (Ofcom \NutrAdv{} against \NutrDeep{} and \NutrGoo, healthier in \NutrWinVsDeep{} and \NutrWinVsGoo{}
-of 20 requests) and rated tastier, but take much longer to cook (\PrepAdv{} minutes against about 40). They also look cheaper,
-but mostly because User~3 asked for single portions.
+of 20 requests) and rated tastier, but take much longer to cook (\PrepAdv{} minutes against about 40). They look cheaper with our sheet's prices, but priced consistently (Part~\ref{sec:field}) they need the
+cheapest shopping (\$\PriceCheckoutAdv{} in whole packages against \$\PriceCheckoutDeep{} and \$\PriceCheckoutGoo) and cost the most per portion (\$\PricePortionAdv{} against \$\PricePortionDeep{} and \$\PricePortionGoo).
 Google's top results are popular, broadly written recipes, which is why they are quick to cook.
 On the model metric (Table~\ref{tab:compare}) these trade-offs nearly cancel.
 
@@ -257,6 +259,7 @@ On the model metric (Table~\ref{tab:compare}) these trade-offs nearly cancel.
 Over the 20 requests the advisor is \DiffGoo{} above Google Search (95\% bootstrap interval \CiGooLo{} to \CiGooHi) and \DiffDeep{} above
 DeepSeek (\CiDeepLo{} to \CiDeepHi). Both intervals include zero. It depends on the user: it wins all five requests for User~3 and loses all ten comparisons for User~1, who weights cooking time
 very high and got long recipes.
+With consistently estimated prices it falls behind DeepSeek (\PriceAdvCons{} against \PriceDeepCons; Appendix~\ref{app:price}).
 This first version was not good enough to deploy.
 
 \subsection{Model selection}
@@ -333,7 +336,7 @@ power calculation than our offline runs.
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.82\linewidth]{figures/trial_emm.pdf}
+\includegraphics[width=0.74\linewidth]{figures/trial_emm.pdf}
 \caption{Model metric by arm, user-adjusted (EMM) with 95\% intervals. Six parts of the metric; nutrition is not yet scored for the trial recipes.}
 \label{fig:emm}
 \end{figure}
@@ -371,7 +374,8 @@ The naive arm has only 5 runs, and without User~3 the gap disappears (Appendix~\
 \lead{Checks}
 Every user drew every advisor arm at least once (1 to 5 times); only the naive arm is missing for one user (Appendix~\ref{app:results}).
 The ranking is the same with the z-score composite we showed in our presentation, with tastiness alone, and without User~3, whose runs
-showed one recipe and used the app's own estimates. The GPT-6-Luna advantage is there in all three ($p$ from 0.013 to 0.056).
+showed one recipe and used the app's own estimates. The GPT-6-Luna advantage is there in all three ($p$ from 0.013 to 0.056),
+and with consistently estimated prices it is \PriceLTCons{} ($p=\PriceLTConsP$; Appendix~\ref{app:price}).
 
 \lead{Could an LLM rate taste instead of us?}
 We asked \JudgeModel{} to rate all \JudgeN{} recipes from the same request and recipe text, without the method (Appendix~\ref{app:judge}).
@@ -457,9 +461,12 @@ We assigned the arms, not at random.
 \lead{What we learned}
 The measurement chain works: we collected every number the primary outcome needs. Cooking times were close to the estimates
 (90 against 100 minutes, 34 against 40), and tastiness after eating was within one point of the rating from the text.
-Prices were not: \$56.82 estimated against \$30 paid, and \$63 against \$11.02, because estimates price whole packages and people buy
-only what their pantry lacks. Shopping time varied either way (60 against 35, 18 against 35). So the model metric tracks the task metric
-for time and taste but not for price. Our hand-typed log also had wrong recipe IDs and misread times, which is why the app now records
+Prices were not: \$56.82 estimated against \$30 paid, and \$63 against \$11.02, because the estimates priced whole packages and people
+buy only what their pantry lacks. Shopping time varied either way (60 against 35, 18 against 35).
+Our offline prices, made in different ways by different users, had the same problem. Against the cost of the amount used, worked out
+by a human from store prices for \PriceN{} recipes (Appendix~\ref{app:price}), they were off by \$\PriceSheetMAE{} on average and within 20\% for
+\PriceSheetWithin{} of dishes. One LLM with one fixed prompt (no web search, amount used, Aldi first) was off by \$\PriceConsMAE{} and within 20\%
+for \PriceConsWithin. So the model metric tracks the task metric for time and taste, and for price only if it is estimated this way. Our hand-typed log also had wrong recipe IDs and misread times, which is why the app now records
 the plan, the arm and the timers itself.
 
 % ================================================================ Part 6
@@ -472,8 +479,9 @@ the plan, the arm and the timers itself.
 but its gain over a plain chatbot is not established.
 \item \textbf{Start with users who care most about nutrition.} The clearest offline advantage is health: healthier recipes than Google
 in \NutrWinVsGoo{} of 20 requests and than DeepSeek in \NutrWinVsDeep.
-\item \textbf{Do not rely on its prices.} In the pilot the receipts came to \$30 and \$11 against estimates of \$57 and \$63. Users should
-check prices at the store until the app reads real ones.
+\item \textbf{Fix how prices are estimated before trusting them.} In the pilot the receipts came to \$30 and \$11 against estimates of
+\$57 and \$63. Pricing the amount used with one fixed protocol came within 20\% of human-verified prices for \PriceConsWithin{} of dishes.
+Until the app does this or reads real store prices, users should check prices at the store.
 \item \textbf{Decision rule for the trial.} Deploy if the task metric is no worse than the usual way and most participants choose the
 advisor again in week~3.
 \end{itemize}
@@ -484,28 +492,27 @@ advisor again in week~3.
 \item \textbf{Small, internal sample.} Four evaluators, all on the team; one city; two cooked meals.
 \item \textbf{Estimates, not measurements.} Shopping time, cooking time and cost are LLM estimates, and offline tastiness is rated from text.
 In the trial the estimates came from different sources for different users (User~3's from the app itself); the user effects absorb a
-shift per user but not more.
+shift per user but not more. Re-estimated consistently, prices change the offline comparison but not the model choice or the trial
+(Appendix~\ref{app:price}).
 \item \textbf{Nutrition is missing from the trial,} where the advisor's offline advantage was largest.
 \item \textbf{Few runs per arm.} 5 to 15 per arm, and only 5 for the naive arm, none of them for User~1.
-\item \textbf{Untested settings.} One prompt, never reworded; live prices off in every run; no browser tool in the evaluation.
+\item \textbf{Untested settings.} One prompt, never reworded; live prices off; no browser tool.
 \item \textbf{Data entry.} The shopping, cooking and price cells of User~4's offline GPT-6-Luna runs repeat those of their trial runs,
 so we do not use them (Part~3.5).
 \end{itemize}
 
 \subsection{Ethical risks and what we do about them}
 
-The model can favour common cuisines. We report results per user (the first version served User~3 far better than User~1), the trial
-will report them per participant, and users can steer the agent through their preferences file. The app is not medical advice:
-the diet is treated as a hard constraint and its violation rate is reported, but we do not cover medical diets. Prices and nutrition can be
-made up, so the app marks every price as estimated unless it read it from the store's page. Fridge photos are stored only in the app's local folder
-and sent to the model provider only as part of the request, and our data uses anonymous user IDs.
+The model can favour common cuisines, so we report results per user (the first version served User~3 far better than User~1),
+as the trial will per participant, and users can steer the agent through their preferences file. The app is not medical advice:
+the diet is a hard constraint and its violation rate is reported, but we do not cover medical diets. The app marks every price as
+estimated unless it read it from the store's page. Fridge photos stay in the app's local folder and go to the model provider only with
+the request; our data uses anonymous user IDs.
 
 \subsection{Next steps}
 
-Read verified prices from the user's store with a browser tool, and price only the portions cooked minus what is at home.
-Score the trial recipes for nutrition. Compare speed and cost between the two harnesses with GPT-6-Luna.
-Test prompt wording. Learn each user's weights from their ratings instead of asking for them.
-Then run the field trial.
+Verified store prices through a browser tool, priced for what is cooked; nutrition scores for the trial recipes; harness speed and cost;
+prompt wording; weights learned from ratings. Then the field trial.
 
 % ================================================================ Appendix
 \clearpage
@@ -660,6 +667,58 @@ constraints. An LLM judge can therefore compare models that share our prompt, bu
 built to make, so it cannot replace the people who eat the food.
 
 \clearpage
+\section{Prices: human-verified checks and consistent estimates}
+\label{app:price}
+
+Code: \texttt{code/price}. Two sheets were added at the end. In \emph{LLM validation (price)}, for \PriceN{} recipes of Users 1 and 4,
+a human looked up online store prices and worked out the cost of the amount the recipe uses, prorating packages (2.5\,lb of rice from a
+3\,lb bag costs five sixths of the bag). In \emph{Main with consistent LLM price}, one LLM without web search re-priced all 128 runs with
+one prompt: each ingredient at Aldi if Aldi sells it, else at Giant Eagle, else elsewhere, reporting the cost of the amount used,
+the whole-package checkout and the cost per portion. Each checked dish is matched to its run by its text; \PriceMismatched{} of them carry the
+ID of another recipe in the sheet, so we use the name. The sheet price is compared only for the \PriceOwnN{} dishes whose sheet price is
+their own, since rows 75--84 repeat other rows' prices.
+
+\begin{table}[H]
+\small\centering
+\caption{LLM estimates against the human-verified price of the amount used. Mean ratio is estimate over human.}
+\label{tab:price}
+\begin{tabular}{@{} l r r r r r r @{}}
+\toprule
+\rowcolor{tint} \hd{Estimate} & \hd{n} & \hd{MAE (\$)} & \hd{Median abs.\ error} & \hd{Within 20\%} & \hd{$r$} & \hd{Mean ratio} \\
+\midrule
+\rowsfrom{generated/price_val_rows}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/price_validation.pdf}
+\caption{LLM estimate against the human-verified price. The grey band is within 20\%.}
+\label{fig:price}
+\end{figure}
+
+\begin{table}[H]
+\small\centering
+\caption{Main results with the prices in our sheet and with every price replaced by the consistent estimate (cost of the amount used;
+price anchors recomputed from the 40 baseline runs). Trial $p$ from 5{,}000 within-user permutations.}
+\label{tab:pricerobust}
+\begin{tabular}{@{} l l l @{}}
+\toprule
+\rowcolor{tint} \hd{Result} & \hd{Sheet prices} & \hd{Consistent prices} \\
+\midrule
+\rowsfrom{generated/price_robust_rows}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\lead{What it shows}
+The consistent estimate fits the human-verified prices far better than the prices we had, and is about \PriceConsRatio{} low.
+It changes one conclusion. The first advisor, which looked slightly better than both baselines, falls behind DeepSeek: its recipes need
+fewer packages but use more of them, so they cost the most per portion. The model choice and the trial results do not change, and the
+GPT-6-Luna advantage becomes significant at 5\%. Fifteen dishes from two users is a small check, so the 20\% figure is rough.
+
+\clearpage
 \section{Power calculations}
 \label{app:power}
 
@@ -755,7 +814,8 @@ Zero-shot DeepSeek: the same, with the request typed into the DeepSeek web chat 
 \lead{Source}
 \texttt{Baselines\_final.xlsx} in the repository: our shared sheet with the group members' IDs replaced by User~1 to User~4.
 Sheet \emph{Main} has one row per run; \emph{Preferences} the weights; \emph{Nov19\_IRL\_Evals} the two pilot meals;
-\emph{Baselines} the baseline protocol.
+\emph{Baselines} the baseline protocol; \emph{LLM validation (price)} the \PriceN{} human-verified prices; \emph{Main with consistent LLM
+price} every run re-priced by one LLM (cost of the amount used, whole-package checkout, cost per portion).
 
 \begin{table}[H]
 \small
@@ -819,6 +879,7 @@ Demo video: \href{https://github.com/gaijingchu/ML-Practice/blob/main/final_repo
 \texttt{code/field/} & Model metric, offline comparison and screen (Tables \ref{tab:compare}, \ref{tab:selection}), field power, pilot \\
 \texttt{code/trial/} & Module~2: EMMs, contrasts, randomization tests, figure (Part 4, Appendix~\ref{app:results}) \\
 \texttt{code/judge/} & LLM judge against our tastiness ratings (Appendix~\ref{app:judge}); its ratings are cached, so no API key is needed to rerun the analysis \\
+\texttt{code/price/} & Human-verified prices against the LLM estimates, and every result recomputed with consistent prices (Appendix~\ref{app:price}) \\
 \texttt{final\_report/} & This report; \texttt{collect.py} gathers the generated tables \\
 \bottomrule
 \end{tabularx}
@@ -832,6 +893,7 @@ cd code/evaluation \&\& python analyze.py \&\& cd ../..
 cd code/field \&\& python analyze\_field.py \&\& cd ../..
 cd code/trial \&\& python analyze\_trial.py \&\& cd ../..
 cd code/judge \&\& python analyze\_judge.py \&\& cd ../..   (judge\_tastiness.py re-asks the judge; needs a key)
+cd code/price \&\& python analyze\_price.py \&\& cd ../..
 cd final\_report \&\& python collect.py \&\& pdflatex final\_report \&\& pdflatex final\_report
 \end{tcolorbox}
 
